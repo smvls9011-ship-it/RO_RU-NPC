@@ -1,0 +1,1398 @@
+//===== rAthena Script =======================================
+//= Квест профессии Танцовщица
+//===== By: ==================================================
+//= Kalen — оригинальный jAthena
+//= Fredzilla — конвертация, Lupus
+//===== Current Version: =====================================
+//= 3.7a
+//===== Compatible With: =====================================
+//= rAthena Project
+//===== Description: =========================================
+//= [Официальная конвертация]
+//= Квест профессии для классов танцовщиц
+//===== Additional Comments: =================================
+//= 3.2 Переписан по стандартам Aegis 10.3. [L0ne_W0lf]
+//=     Больше не использует функцию "F_BlockHigh"
+//= 3.2a Удалены неиспользуемые переменные. [Samuray22]
+//= 3.3 Обновлена комната ожидания. (Удалена глобальная переменная) [L0ne_W0lf]
+//= 3.4 Исправлены некорректные переменные, bugreport:1685 [Brainstorm]
+//= 3.5 Небольшие правки скрипта. (bugreport:1766) [L0ne_W0lf]
+//= 3.6 Применено исправление бага с циклом for. [L0ne_W0lf]
+//= 3.6a Исправлен небольшой эксплойт, позволявший ломать квест таймаутом. (bugreport:2252) [Samuray22]
+//= 3.7 Добавлены команды журнала квестов. [Kisuka]
+//= 3.7a Исправлено исполнение метки. [Euphy]
+//============================================================
+
+comodo,180,153,4	script	Sonotora#1	90,{
+	mes "[Афина Сонотора]";
+	mes "Говорят, знаменитая";
+	mes "школа танцев здесь, в Комодо,";
+	mes "скоро откроется.";
+	next;
+	mes "[Афина Сонотора]";
+	mes "Ах...";
+	mes "Стать примадонной";
+	mes "под софитами!";
+	next;
+	mes "[Афина Сонотора]";
+	mes "Я тоже хочу записаться,";
+	mes "но требования такие";
+	mes "специфические. Интересно,";
+	mes "может, всё же попробовать...";
+	close;
+}
+
+comodo,193,151,4	script	Bor Robin#1	86,{
+	mes "[Бор Робин]";
+	mes "Ах....";
+	mes "Примадонна";
+	mes "под софитами!";
+	mes "Я смогу воочию увидеть, как они становятся танцовщицами...!";
+	next;
+	mes "[Бор Робин]";
+	mes "В наши дни быть";
+	mes "мужчиной — прекрасно! Да здравствует театр Комодо!";
+	next;
+	mes "[Бор Робин]";
+	mes "Мм?";
+	mes "Ты тоже";
+	mes "хочешь туда?";
+	mes "Отличный шанс посмотреть испытание на звание танцовщицы.";
+	next;
+	if (select("Идти к месту испытания:Отмена") == 1) {
+		mes "[Бор Робин]";
+		mes "Уааа~~";
+		mes "Пойдём!";
+		close2;
+		warp "job_duncer",70,49;
+		end;
+	}
+	mes "[Бор Робин]";
+	mes "Ох...";
+	mes "Ну, ничего не";
+	mes "поделать, если ты";
+	mes "не хочешь составить мне компанию.";
+	close;
+}
+
+job_duncer,43,93,4	script	Aile#da	724,{
+	if (Upper == 1) {
+		mes "[Айл]";
+		mes "Раз-два-три-четыре,";
+		mes "два-два-три-четыре,";
+		mes "три-четыре, три-четыре,";
+		mes "один-два-три-четыре.";
+		mes "Хм?";
+		next;
+		mes "[Айл]";
+		mes "Простите, но вы мешаете моей репетиции, глядя на меня как-то странно.";
+		next;
+		mes "[Айл]";
+		mes ".......";
+		mes ".....Слушай, мы разве не встречались раньше?";
+		next;
+		mes "[Айл]";
+		mes "Э-э...";
+		mes "Странно, никак не вспомню, где я тебя видела.";
+		close2;
+		cutin "",255;
+		end;
+	}
+	if (BaseJob != Job_Archer) {
+		if (BaseJob == Job_Bard) {
+			cutin "job_dancer_eir01",2;
+			mes "[Айл]";
+			mes "Добро пожаловать~!";
+			mes "Сообщите нам, если";
+			mes "у вас появятся новые песни. Новая музыка к нашим выступлениям всегда пригодится.";
+			close2;
+			cutin "",255;
+			end;
+		}
+		else if (BaseJob == Job_Dancer) {
+			cutin "",2;
+			mes "[Айл]";
+			mes "Добро пожаловать~!";
+			mes "Как ваши";
+			mes "дела?";
+			mes "Многим людям нравится";
+			mes "ваше выступление?";
+			close2;
+			cutin "",255;
+			end;
+		}
+		cutin "job_dancer_eir03",2;
+		mes "[Айл]";
+		mes "Добро пожа—Хм?";
+		mes "Эй, вход сюда только для персонала. Далеко не каждый может попасть в школу танцев.";
+		next;
+		mes "[Айл]";
+		mes "Если хотите посмотреть, идите на танцевальную сцену в городе.";
+		close2;
+		cutin "",255;
+		end;
+	}
+	if (DANC_Q == 0 && Sex == SEX_FEMALE && BaseJob == Job_Archer) {
+		cutin "job_dancer_eir01",2;
+		mes "[Айл]";
+		mes "Добро пожаловать~!";
+		mes "Это";
+		mes "«школа танцев Комодо»,";
+		mes "где мы обучаем различным танцам разных стран. Мы развлекаем путешественников со всего мира.";
+		next;
+		mes "[Айл]";
+		mes "Мы также даём начинающим танцовщицам шанс стать знаменитыми на всё королевство Рун-Мидгардс! Разве не великолепно танцевать под софитами?";
+		next;
+		mes "[Айл]";
+		mes "Справедливости ради скажу: наша школа с отбором. Мы не берём учениц, у которых нет таланта к танцу.";
+		next;
+		cutin "job_dancer_eir02",2;
+		mes "[Айл]";
+		mes "Что скажете?";
+		mes "Хотите записаться? Нужно лишь заполнить пару граф в анкете, и можно один-два раза сходить на занятия и попробовать.";
+		next;
+		cutin "job_dancer_eir01",2;
+		mes "[Айл]";
+		mes "Так что вы";
+		mes "хотите делать~?";
+		next;
+		if (select("Заполнить анкету.:Откажусь.") == 1) {
+			if (JobLevel > 39) {
+				cutin "job_dancer_eir02",2;
+				mes "[Айл]";
+				mes "Отличный выбор!!";
+				mes "Просто заполните анкету прямо там.";
+				next;
+				mes "...";
+				next;
+				mes "...";
+				mes "......";
+				next;
+				mes "^3355FF*Шорох шорох*^000000";
+				next;
+				cutin "job_dancer_eir01",2;
+				mes "[Айл]";
+				mes "Вас зовут";
+				mes "" + strcharinfo(0) + "?";
+				mes "Ух ты! Какое красивое имя! Секундочку, я должна показать это директору, так что приходите чуть позже, хорошо?";
+				close2;
+				cutin "",255;
+				set DANC_Q,1;
+				setquest 7000;
+				end;
+			}
+			else {
+				cutin "job_dancer_eir01",2;
+				mes "[Айл]";
+				mes "Хмм...";
+				mes "Похоже, вы пока";
+				mes "не совсем готовы";
+				mes "поступить в нашу школу.";
+				mes "Вам нужен как минимум уровень профессии 40.";
+				next;
+				mes "[Айл]";
+				mes "Что ж, надеюсь,";
+				mes "вы подадите заявку снова,";
+				mes "когда выполните";
+				mes "требования.";
+				close2;
+				cutin "",255;
+				end;
+			}
+		}
+		cutin "job_dancer_eir01",2;
+		mes "[Айл]";
+		mes "Ой~";
+		mes "Подумайте об этом.";
+		mes "Не забудьте вернуться,";
+		mes "если передумаете.";
+		close2;
+		cutin "",255;
+		end;
+	}
+	else if (Sex == SEX_MALE) {
+		cutin "job_dancer_eir03",2;
+		mes "[Айл]";
+		mes "Добро пожа—Хм?";
+		mes "Эй, это место только для персонала. Если хотите петь, вам лучше посмотреть в сторону профессии барда.";
+		next;
+		mes "[Айл]";
+		mes "Не все лучники";
+		mes "могут стать танцовщицами.";
+		mes "Во всяком случае, не без некоторой смены пола~";
+		close2;
+		cutin "",255;
+		end;
+	}
+	else if (DANC_Q == 1) {
+		cutin "job_dancer_eir01",2;
+		mes "[Айл]";
+		mes "Хорошо.";
+		mes "Раз вы уже записались, расскажу, что нужно принести на занятия.";
+		next;
+		mes "[Айл]";
+		mes "У нас не хватает некоторых припасов, но они понадобятся вам самим. Считайте это частью платы за обучение, так что не переживайте.";
+		next;
+		set .@item_nd,rand(1,10);
+		if (.@item_nd > 0 && .@item_nd < 3) {
+			set DANC_Q,2;
+			changequest 7000,7001;
+			mes "[Айл]";
+			mes "Во-первых, плата за обучение — ^CD688910 000 зени^000000. Затем вам понадобится около ^CD688920 штук липкой слизи^000000 для полировки туфель.";
+			next;
+			mes "[Айл]";
+			mes "Затем принесите ^CD68893 штуки желе^000000 и ^CD68895 красных зелий^000000 для мази. И конечно, вам понадобится пара ^CD6889обуви^000000.";
+			next;
+			mes "[Айл]";
+			mes "Итак, ещё раз:";
+			mes "^CD688910 000 зени^000000,";
+			mes "^CD688920 штук липкой слизи^000000,";
+			mes "^CD68893 штуки желе^000000,";
+			mes "^CD68895 красных зелий^000000 и";
+			mes "^CD68891 пара обуви^000000.";
+		}
+		else if (.@item_nd == 4) {
+			set DANC_Q,3;
+			changequest 7000,7002;
+			mes "[Айл]";
+			mes "Во-первых, плата за обучение — ^CD688910 000 зени^000000. Затем принесите ^CD68895 штук червячной кожи^000000 для полировки пола и, конечно, пару ^CD6889ботинок^000000.";
+			next;
+			mes "[Айл]";
+			mes "Итак, ещё раз:";
+			mes "^CD688910 000 зени^000000,";
+			mes "^CD68895 штук червячной кожи^000000 и ";
+			mes "^CD68891 пара ботинок^000000.";
+		}
+		else {
+			set DANC_Q,4;
+			changequest 7000,7003;
+			mes "[Айл]";
+			mes "Во-первых, плата за обучение — ^CD688910 000 зени^000000. Затем принесите ^CD68892 штуки раковин моллюска^000000 для костюма, ^CD68895 жёлтых зелий^000000 и ^CD688920 штук желе^000000 для лечения травм стоп.";
+			next;
+			mes "[Айл]";
+			mes "Также нужно принести ^CD688910 штук чёрных волос^000000, чтобы сделать парики для выступлений, и, конечно, пару ^CD6889сандалий^000000. Итак, ещё раз...";
+			next;
+			mes "[Айл]";
+			mes "^CD688910 000 зени^000000,";
+			mes "^CD68892 штуки раковин моллюска^000000,";
+			mes "^CD68895 жёлтых зелий^000000,";
+			mes "^CD688920 штук желе^000000,";
+			mes "^CD688910 штук чёрных волос^000000 и";
+			mes "^CD6889сандалии^000000.";
+		}
+		next;
+		mes "[Айл]";
+		mes "Когда соберёте всё необходимое, возвращайтесь — и мы начнём занятия, хорошо?";
+		close2;
+		cutin "",255;
+		end;
+	}
+	else if (DANC_Q >= 2 && DANC_Q <= 4) {
+		switch(DANC_Q) {
+		case 2: 
+			setarray .@item[0], 938,909,501,2403;
+			setarray .@count[0], 20,3,5,1;
+			break;
+		case 3: 
+			setarray .@item[0], 1055,2405;
+			setarray .@count[0], 5,1;
+			break;
+		case 4: 
+			setarray .@item[0], 965,503,909,1020,2401;
+			setarray .@count[0], 2,5,20,10,1;
+			break;
+		}
+		set .@size, getarraysize(.@item);
+		for( set .@i, 0; .@i < .@size; set .@i,.@i+1 ) {
+			if( countitem(.@item[.@i]) < .@count[.@i] ) {
+				break;
+			}
+		}
+		if( .@i == .@size && Zeny > 9999 ) {
+			cutin "job_dancer_eir02",2;
+			mes "[Айл]";
+			mes "О...!";
+			mes "Вы принесли";
+			mes "всё!";
+			mes "Хорошо, тогда";
+			mes "позвольте принять";
+			mes "плату за обучение.";
+			next;
+			cutin "job_dancer_eir01",2;
+			set Zeny, Zeny-10000;
+			mes "[Айл]";
+			mes "Теперь идите к ^CD6889Биджу^000000 — она отвечает за собеседование. У неё будет пара вопросов к вам.";
+			set DANC_Q,5;
+			if(checkquest(7001) != -1) {
+				changequest 7001,7004;
+			}
+			else if(checkquest(7002) != -1) {
+				changequest 7002,7004;
+			}
+			else {
+				changequest 7003,7004;
+			}
+			close2;
+			cutin "",255;
+			end;
+		}
+		else {
+			cutin "job_dancer_eir01",2;
+			mes "[Айл]";
+			mes "Хмм...?";
+			mes "У вас ещё";
+			mes "не всё собрано?";
+			mes "Напомню, чтобы";
+			mes "в следующий раз вы";
+			mes "принесли то, что нужно.";
+			next;
+			mes "[Айл]";
+			mes "Принесите...";
+			mes "^CD688910 000 зени^000000,";
+			if (DANC_Q == 2) {
+				mes "^CD6889"+.@count[0]+" "+getitemname(.@item[0])+"^000000,";
+				mes "^CD6889"+.@count[1]+" "+getitemname(.@item[1])+"^000000,";
+				mes "^CD6889"+.@count[2]+" "+getitemname(.@item[2])+"^000000 и";
+				mes "^CD6889"+.@count[3]+" "+getitemname(.@item[3])+"^000000.";
+			}
+			else if (DANC_Q == 3) {
+				mes "^CD6889"+.@count[0]+" "+getitemname(.@item[0])+"^000000 и";
+				mes "^CD6889"+.@count[1]+" "+getitemname(.@item[1])+"^000000.";
+			}
+			else {
+				mes "^CD6889"+.@count[0]+" "+getitemname(.@item[0])+"^000000,";
+				mes "^CD6889"+.@count[1]+" "+getitemname(.@item[1])+"^000000,";
+				mes "^CD6889"+.@count[2]+" "+getitemname(.@item[2])+"^000000,";
+				mes "^CD6889"+.@count[3]+" "+getitemname(.@item[3])+"^000000 и";
+				mes "^CD6889"+.@count[4]+" "+getitemname(.@item[4])+"^000000.";
+			}
+			close2;
+			cutin "",255;
+			end;
+		}
+	}
+	else if (DANC_Q == 5) {
+		cutin "job_dancer_eir01",2;
+		mes "[Айл]";
+		mes "Хмм...?";
+		mes "Не удаётся найти";
+		mes "^CD6889Биджу^000000?";
+		next;
+		mes "[Айл]";
+		mes "Вам нужно поговорить с ней: она отвечает за собеседование. Не переживайте, она где-то здесь, в школе танцев.";
+		close2;
+		cutin "",255;
+		end;
+	}
+	else if (DANC_Q > 5) {
+		cutin "job_dancer_eir01",2;
+		mes "[Айл]";
+		mes "Буду ждать";
+		mes "великого выступления~";
+		close2;
+		cutin "",255;
+		end;
+	}
+	else {
+		cutin "job_dancer_eir03",2;
+		mes "[Айл]";
+		mes "Добро пожа—Хм?";
+		mes "Эй, сюда допускается";
+		mes "только персонал.";
+		next;
+		mes "[Айл]";
+		mes "Если хотите посмотреть — тихо и не мешайте выступающим. Все здесь усердно репетируют, чтобы стать прекрасными танцовщицами.";
+		close2;
+		cutin "",255;
+		end;
+	}
+}
+
+job_duncer,95,93,4	script	Bijou#da	101,{
+	if (SkillPoint) {
+		mes "[Биджу]";
+		mes "Нельзя сменить профессию,";
+		mes "пока у вас остались";
+		mes "очки навыков. Потратьте их";
+		mes "и возвращайтесь позже.";
+		close;
+	}
+	if (BaseJob != Job_Archer) {
+		if (BaseJob == Job_Bard) {
+			mes "[Биджу]";
+			mes "Добро пожаловать~";
+			mes "О, бард! Есть новые песни показать нам? Музыкальное сопровождение для наших танцев всегда пригодится.";
+			close;
+		}
+		else if (BaseJob == Job_Dancer) {
+			mes "[Биджу]";
+			mes "О боже...!";
+			mes "С возвращением~";
+			next;
+			mes "[Биджу]";
+			mes "Как ваши";
+			mes "дела?";
+			mes "Должно быть, много людей";
+			mes "любят смотреть,";
+			mes "как вы танцуете. Приятно";
+			mes "быть в свете софитов?";
+			close;
+		}
+		mes "[Биджу]";
+		mes "Ох~";
+		mes "Похоже, вы проделали немалый путь, чтобы посмотреть моё выступление.";
+		next;
+		mes "[Биджу]";
+		mes "Прошу прощения, но я на покое. Теперь я сосредоточена на обучении новых танцовщиц. Сходите на центральную сцену — там вы увидите моих учениц~";
+		close;
+	}
+	else if (DANC_Q < 5) {
+		mes "[Биджу]";
+		mes "Ох~";
+		mes "Вы хотите";
+		mes "стать танцовщицей,";
+		mes "не так ли?";
+		next;
+		mes "[Биджу]";
+		mes "Вижу, вы в восторге, но первый шаг — анкета. Пройдите на левую сторону сцены, там Айл вам поможет.";
+		close;
+	}
+	else if (DANC_Q > 4 && DANC_Q < 7) {
+		if (DANC_Q == 5) {
+			mes "[Биджу]";
+			mes "Ох~";
+			mes "Вы хотите";
+			mes "стать танцовщицей,";
+			mes "не так ли?";
+			next;
+			mes "[Биджу]";
+			mes "Б-боже!";
+			mes "Только посмотрите на этот животик!";
+			mes "Ладно, немного, так что скоро сгоните. Тем более что тренироваться с вами буду я~";
+			next;
+			mes "[Биджу]";
+			mes "И всё же...";
+			mes "Представление об идеальном";
+			mes "теле с моих юных лет, конечно, изменилось. Впрочем...";
+			next;
+			mes "[Биджу]";
+			mes "Начнём";
+			mes "с собеседования.";
+			mes "Я задам всего пару простых";
+			mes "вопросов, так что не бойтесь~";
+			next;
+			mes "[Биджу]";
+			mes "Итак...";
+			mes "Начнём.";
+			next;
+		}
+		else {
+			mes "[Биджу]";
+			mes "О, вы вернулись~";
+			mes "Подготовились?";
+			mes "Постарайтесь на этот раз пройти, хорошо?";
+			next;
+		}
+		switch(rand(1,3)) {
+		case 1:
+			mes "[Биджу]";
+			mes "1. Танец танцовщицы ^CD6889«Дамская удача»^000000";
+			mes "усиливает что из перечисленного?";
+			next;
+			if (select("Интеллект (INT):Ловкость (DEX):Живучесть (VIT):Скорость критических атак") == 4)
+				set .@da_score,.@da_score+10;
+			mes "[Биджу]";
+			mes "2. Что из перечисленного";
+			mes "нельзя назвать";
+			mes "танцем?";
+			next;
+			switch(select("Танго:Чечётка:Хип-хоп:Пляска бёдрами:Молния")) {
+			default:
+				set .@da_score,.@da_score-10;
+				break;
+			case 5:
+				set .@da_score,.@da_score+10;
+				break;
+			}
+			mes "[Биджу]";
+			mes "3. Что из перечисленного";
+			mes "лучше всего описывает танцовщицу?";
+			next;
+			if (select("Человек, который кричит.:Громкий человек.:Человек, который танцует.:Человек, который поёт.") == 3)
+				set .@da_score,.@da_score+10;
+			mes "[Биджу]";
+			mes "4. Что из перечисленного";
+			mes "не относится к Комодо?";
+			next;
+			if (select("Город у пляжа.:Смена профессии на танцовщицу.:Всегда темно, как ночью.:Подземелья в трёх направлениях.:Много воров.") == 5)
+				set .@da_score,.@da_score+10;
+			mes "[Биджу]";
+			mes "5. Как назывался регион к северо-востоку от острова с маяком Фараона до основания Комодо?";
+			next;
+			if (select("Плато Эльмет:Пляж Комуко:Пляж Комодо:Болото Гинай") == 3)
+				set .@da_score,.@da_score+10;
+			mes "[Биджу]";
+			mes "6. Кто самая красивая танцовщица?";
+			next;
+			switch(select("" + strcharinfo(0) + ":Биджу:Айл:Бонжур")) {
+			case 1:
+				mes "[Биджу]";
+				mes "...";
+				mes "Это...";
+				mes "^660000полностью неверно^000000.";
+				mes "Вы других вариантов";
+				mes "не видели?!";
+				mes "Минус балл...!";
+				set .@da_score,.@da_score-10;
+				next;
+				break;
+			case 2:
+				set .@da_score,.@da_score+10;
+				break;
+			default:
+				break;
+			}
+			mes "[Биджу]";
+			mes "7. Кто из перечисленных";
+			mes "может выступать";
+			mes "в паре с танцовщицей?";
+			next;
+			if (select("Ассасин:Бард:Алхимик:Мудрец") == 2)
+				set .@da_score,.@da_score+10;
+			mes "[Биджу]";
+			mes "8. Что из перечисленного";
+			mes "не является специализацией Комодо?";
+			next;
+			if (select("Берсерк-зелье:Раковина моллюска:Панцирь краба:Сияющий камень") == 4)
+				set .@da_score,.@da_score+10;
+			mes "[Биджу]";
+			mes "9. Кто управляет";
+			mes "казино Комодо?";
+			next;
+			if (select("Юу:Му:Хун:Рууль") == 2)
+				set .@da_score,.@da_score+10;
+			mes "[Биджу]";
+			mes "10. Кто принимает заявки";
+			mes "на смену профессии";
+			mes "на танцовщицу?";
+			next;
+			if (select("Биджу:Айл:Афина:Сонотора") == 2)
+				set .@da_score,.@da_score+10;
+			break;
+		case 2:
+			mes "[Биджу]";
+			mes "1. Каков эффект";
+			mes "комбинированного навыка";
+			mes "^CD6889«Чувствование разума»^000000?";
+			next;
+			if (select("Мгновенная смерть монстра.:Двойной урон.:Повышенный опыт.:Повышенная скорость атаки.") == 3)
+				set .@da_score,.@da_score+10;
+			mes "[Биджу]";
+			mes "2. Что считается";
+			mes "дурным тоном на танцплощадке";
+			mes "после танца?";
+			next;
+			if (select("Поблагодарить партнёра.:Похвалить танец партнёра.:Предложить станцевать другой танец.:Критиковать партнёра.") == 4)
+				set .@da_score,.@da_score+10;
+			mes "[Биджу]";
+			mes "3. Что не является";
+			mes "должной реакцией, когда";
+			mes "кто-то ошибается, пока";
+			mes "вы танцуете";
+			mes "вместе?";
+			next;
+			if (select("Улыбнуться друг другу и продолжить танец.:Указать на ошибку.:Проигнорировать, если танцор не заметил.:Улыбнуться им.") == 2)
+				set .@da_score,.@da_score+10;
+			mes "[Биджу]";
+			mes "4. В каком городе";
+			mes "можно сменить профессию";
+			mes "на танцовщицу?";
+			next;
+			if (select("Кокомо:Сандарман:Кумудо:Комодо") == 4)
+				set .@da_score,.@da_score+10;
+			mes "[Биджу]";
+			mes "5. Сколько подземелий";
+			mes "напрямую связано";
+			mes "с Комодо?";
+			next;
+			if (select("1:2:3:4") == 3)
+				set .@da_score,.@da_score+10;
+			mes "[Биджу]";
+			mes "6. Кто из перечисленных";
+			mes "не является монстром-питомцем?";
+			next;
+			if (select("Изис:Аргиопа:Добэби:Девиручи") == 2)
+				set .@da_score,.@da_score+10;
+			mes "[Биджу]";
+			mes "7. Кто самая грациозная танцовщица?";
+			next;
+			switch(select("" + strcharinfo(0) + ":Биджу:Изис:Мерси Бокоу")) {
+			case 1:
+				mes "[Биджу]";
+				mes "...";
+				mes "Это...";
+				mes "^660000полностью неверно^000000.";
+				mes "Вы других вариантов";
+				mes "не видели?!";
+				mes "Минус балл...!";
+				set .@da_score,.@da_score-10;
+				next;
+				break;
+			case 2:
+				set .@da_score,.@da_score+10;
+				break;
+			default:
+				break;
+			}
+			mes "[Биджу]";
+			mes "8. Как точно называется";
+			mes "Кафра в Комодо?";
+			next;
+			if (select("Штаб Кафры:Западный штаб Кафры:Служба Кафры:Штаб Кафры: Западное отделение") == 4)
+				set .@da_score,.@da_score+10;
+			mes "[......]";
+			mes "9. Как меня зовут?";
+			next;
+			if (select("Боржюи:Буржуа:Биджу:Беруберу") == 3)
+				set .@da_score,.@da_score+10;
+			mes "[Биджу]";
+			mes "10. Каков эффект";
+			mes "^CD6889«Колыбельной»^000000?";
+			next;
+			if (select("Накладывает слепоту в области.:Погружает в сон в области.:Накладывает эффект ночи на область.:Замораживает область.") == 2)
+				set .@da_score,.@da_score+10;
+			break;
+		case 3:
+			mes "[Биджу]";
+			mes "1. Каков эффект";
+			mes "навыка ^CD6889«Уроки танца»^000000?";
+			next;
+			switch(select("Повышает INT:Усиливает эффект танцевальных навыков:Повышает урон кнутов.:Накладывает ошеломление на область вокруг использующего.")) {
+			default:
+				break;
+			case 2:
+			case 3:
+				set .@da_score,.@da_score+10;
+				break;
+			}
+			mes "[Биджу]";
+			mes "2. Какой танец использует обувь,";
+			mes "созданную для того, чтобы";
+			mes "издавать звук, когда танцор";
+			mes "катает стопы и выстукивает";
+			mes "ритм по полу?";
+			next;
+			if (select("Чечётка:Улучшение концентрации:Танго:Двойной выстрел") == 1)
+				set .@da_score,.@da_score+10;
+			mes "[Биджу]";
+			mes "3. Что из перечисленного";
+			mes "не является особенностью танцовщицы?";
+			next;
+			if (select("Использует танцевальные навыки. :Атакует на расстоянии.:Использует кнуты.:Использует двуручные мечи.") == 4)
+				set .@da_score,.@da_score+10;
+			mes "[Биджу]";
+			mes "4. В каком городе";
+			mes "больше всего танцовщиц?";
+			next;
+			if (select("Аль Де Баран:Юно:Моррок:Комодо") == 4)
+				set .@da_score,.@da_score+10;
+			mes "[Биджу]";
+			mes "5. Кто из перечисленных";
+			mes "танцует прекраснее всех?";
+			next;
+			switch(select("" + strcharinfo(0) + ":Биджу:Изис:Гутон Так")) {
+			case 1:
+				mes "[Биджу]";
+				mes "...";
+				mes "Это...";
+				mes "^660000полностью неверно^000000.";
+				mes "Вы других вариантов";
+				mes "не видели?!";
+				mes "Минус балл...!";
+				set .@da_score,.@da_score-10;
+				next;
+				break;
+			case 2:
+				set .@da_score,.@da_score+10;
+				break;
+			default:
+				break;
+			}
+			mes "[Биджу]";
+			mes "6. В чём танцовщица";
+			mes "лучше прочих";
+			mes "профессий?";
+			next;
+			if (select("Здоровье:Актёрство:Танец:Магия ") == 3)
+				set .@da_score,.@da_score+10;
+			mes "[Биджу]";
+			mes "7. Кто управляет";
+			mes "казино Комодо?";
+			next;
+			if (select("Рю:Му:Рууль:Хун") == 2)
+				set .@da_score,.@da_score+10;
+			mes "[Биджу]";
+			mes "8. Какой предмет";
+			mes "не может надеть";
+			mes "танцовщица?";
+			next;
+			if (select("Кошачий ошейник :Двуручный меч:Сандалии:Серьги") == 2)
+				set .@da_score,.@da_score+10;
+			mes "[Биджу]";
+			mes "9. Как вы думаете,";
+			mes "можно ли сказать, что";
+			mes "эта викторина раздражает";
+			mes "и утомляет?";
+			next;
+			select("Да:Нет");
+			set .@da_score,.@da_score+10;
+			mes "[Биджу]";
+			mes "10. Кто из перечисленных";
+			mes "не является джазовым музыкантом?";
+			next;
+			if (select("Арт Блэйки:Билли Холидей:Луи Армстронг:Бад Пауэлл:Древний ивовый прут ") == 5)
+				set .@da_score,.@da_score+10;
+		}
+		mes "[Биджу]";
+		mes "Молодец~";
+		mes "Похоже, вы";
+		mes "ответили на все";
+		mes "вопросы~";
+		next;
+		mes "[Биджу]";
+		mes "Посмотрим...";
+		mes "Ваш результат —";
+		mes "" + .@da_score + " баллов...";
+		if (.@da_score == 100) {
+			set DANC_Q,7;
+			mes "Великолепно!";
+			mes "Идеальный результат!";
+			next;
+			mes "[Биджу]";
+			mes "Немногие подают заявку на звание танцовщицы с такими знаниями. Прошу прощения, что судила вас по внешности~";
+			next;
+			mes "[Биджу]";
+			mes "Уф~";
+			mes "Теперь у вас только танцевальное испытание. Пока мы готовим его, отдохните немного. Хо-хо-хо~";
+			close;
+		}
+		else if (.@da_score > 70) {
+			set DANC_Q,7;
+			mes "Не идеально, но я позволю вам пройти.";
+			close;
+		}
+		else {
+			set DANC_Q,6;
+			mes "Вы.. Вы провалились!";
+			next;
+			mes "[Биджу]";
+			mes "Слишком сложно?";
+			mes "В мои годы каждый знал хотя бы достаточно, чтобы пройти этот тест. Подучитесь и возвращайтесь, хорошо?";
+			close;
+		}
+	}
+	else if (DANC_Q == 7) {
+		mes "[Биджу]";
+		mes "Итак...";
+		mes "Вы готовы";
+		mes "к танцевальному испытанию?";
+		mes "Если хотите, могу";
+		mes "объяснить правила.";
+		next;
+		if (select("Послушать правила.:Идти к месту испытания.") == 1) {
+			mes "[Биджу]";
+			mes "Во-первых, каждому даётся ^CD68891 минута^000000 на испытание, и все танцуют ^CD6889по очереди^000000. Не бойтесь, если раньше не танцевали~";
+			next;
+			mes "[Биджу]";
+			mes "Попав на место испытания, вы увидите сцену. Сначала ^CD6889поверните камеру так, чтобы она смотрела вперёд^000000. Обычно это получается, если ^CD6889дважды щёлкнуть правой кнопкой мыши^000000.";
+			next;
+			mes "[Биджу]";
+			mes "Если не сбросите угол камеры, можно перепутать команды ^CD6889«вверх, вниз, влево, вправо»^000000.";
+			next;
+			mes "[Биджу]";
+			mes "Ждите своей очереди в ^CD6889комнате ожидания^000000. Если человек перед вами провалится или подойдёт ваша очередь, испытание начнётся.";
+			next;
+			mes "[Биджу]";
+			mes "Если людей много, в комнате ожидания могут поместиться не все. Тогда просто постройте аккуратную очередь~";
+			next;
+			mes "[Биджу]";
+			mes "Когда испытание начнётся, будет объявлена музыка, а также направление движения. Просто следуйте инструкциям и двигайте ногами.";
+			next;
+			mes "[Биджу]";
+			mes "Помните: ^CD6889вы будете дисквалифицированы, если выполните шаги не в такт^000000. Осторожно, испытание очень строгое~";
+			close;
+		}
+		mes "[Биджу]";
+		mes "Ну что ж~";
+		mes "Удачи...!!";
+		changequest 7004,7005;
+		set DANC_Q,8;
+		close2;
+		warp "job_duncer",105,109;
+		end;
+	}
+	else if (DANC_Q == 8) {
+		mes "[Биджу]";
+		mes "О боже...";
+		mes "В прошлый раз";
+		mes "не получилось?";
+		mes "Не переживайте,";
+		mes "просто почувствуйте ритм~";
+		close2;
+		warp "job_duncer",105,109;
+		end;
+	}
+	else if (DANC_Q == 9) {
+		if (SkillPoint) {
+			mes "[Биджу]";
+			mes "Нельзя сменить профессию,";
+			mes "пока у вас остались";
+			mes "очки навыков. Потратьте их";
+			mes "и возвращайтесь позже.";
+			close;
+		}
+		mes "[Биджу]";
+		mes "О боже...";
+		mes "Я видела";
+		mes "ваш танец.";
+		mes "Это было здорово!";
+		next;
+		mes "[Биджу]";
+		mes "Ваше выступление показывает, что вы более чем достойны стать танцовщицей. Итак, сменю вашу профессию.";
+		next;
+		mes "[Биджу]";
+		mes "С благословения нашей богини вы возродитесь как танцовщица. Отныне никто не покинет вашего присутствия без улыбки~";
+		next;
+		set .@jlevel,JobLevel;
+		mes "[Биджу]";
+		completequest 7006;
+		callfunc "Job_Change",Job_Dancer;
+		callfunc "F_ClearJobVar";
+		mes "О...!";
+		mes "Вы чудесно";
+		mes "выглядите";
+		mes "как танцовщица~";
+		mes "Поздравляю!";
+		next;
+		mes "[Биджу]";
+		mes "Вот небольшой";
+		mes "подарок от меня.";
+		mes "Пожалуйста, возьмите.";
+		mes "Пусть ваши выступления всегда радуют зрителей~";
+		if (.@jlevel == 50)
+			getitem 1953,1; //Кнут «Линия»
+		else
+			getitem 1950,1; //Кнут «Верёвка»
+		close;
+	}
+} 
+
+// Комната ожидания
+//============================================================ 
+job_duncer,32,154,1	script	Waiting Room#dance	66,{
+	end;
+
+OnInit:
+	waitingroom "Комната ожидания",20,"Waiting Room#dance::OnStartArena",1;
+	enablewaitingroomevent;
+	end;
+
+OnStartArena:
+	disablenpc "dance#up";
+	disablenpc "dance#down";
+	disablenpc "dance#left";
+	disablenpc "dance#right";
+	disablenpc "dance#cen";
+	donpcevent "dance#return::OnDisable";
+	warpwaitingpc "job_duncer",69,110,1;
+	donpcevent "Bijou#dance_timer::OnEnable";
+	disablewaitingroomevent;
+	end;
+
+OnEnable:
+	enablewaitingroomevent;
+	end;
+}
+
+job_duncer,32,154,1	script	Waiting Room#click	66,{
+	mes "[Пьоргин]";
+	mes "Прошу подождать";
+	mes "в комнате ожидания.";
+	mes "Нажмите на рамку чат-комнаты, чтобы войти.";
+	next;
+	mes "[Пьоргин]";
+	mes "Кстати, тем, кто";
+	mes "хочет узнать больше";
+	mes "об испытании, можно";
+	mes "посмотреть за кулисами.";
+	close;
+}
+
+// Таймер танца
+//============================================================ 
+job_duncer,69,105,0	script	Bijou#dance_timer	-1,{
+OnEnable:
+	initnpctimer;
+	end;
+
+OnDisable:
+	stopnpctimer;
+	end;
+
+OnTimer2000:
+	mapannounce "job_duncer","Хорошо, начнём. Расслабьтесь, испытание длится 1 минуту~",bc_map;
+	end;
+
+OnTimer5000:
+	mapannounce "job_duncer"," Вверх!",bc_map;
+	end;
+
+OnTimer7000:
+	disablenpc "dance#up";
+	enablenpc "dance#down";
+	enablenpc "dance#left";
+	enablenpc "dance#right";
+	enablenpc "dance#cen";
+	end;
+
+OnTimer8000:
+	donpcevent "Backdancer#1::OnSmile";
+	disablenpc "dance#up";
+	disablenpc "dance#down";
+	disablenpc "dance#left";
+	disablenpc "dance#right";
+	disablenpc "dance#cen";
+	mapannounce "job_duncer"," Вниз!",bc_map;
+	end;
+
+OnTimer11000:
+	enablenpc "dance#up";
+	disablenpc "dance#down";
+	disablenpc "dance#left";
+	disablenpc "dance#right";
+	disablenpc "dance#cen";
+	end;
+
+OnTimer12000:
+	donpcevent "Backdancer#1::OnSmile";
+	disablenpc "dance#up";
+	disablenpc "dance#down";
+	disablenpc "dance#left";
+	disablenpc "dance#right";
+	disablenpc "dance#cen";
+	mapannounce "job_duncer"," Влево~!",bc_map;
+	end;
+
+OnTimer15000:
+	enablenpc "dance#up";
+	enablenpc "dance#down";
+	disablenpc "dance#left";
+	disablenpc "dance#right";
+	disablenpc "dance#cen";
+	end;
+
+OnTimer16000:
+	donpcevent "Backdancer#1::OnSmile";
+	disablenpc "dance#up";
+	disablenpc "dance#down";
+	disablenpc "dance#left";
+	disablenpc "dance#right";
+	disablenpc "dance#cen";
+	mapannounce "job_duncer"," Влево, потом вправо~!",bc_map;
+	end;
+
+OnTimer19000:
+	enablenpc "dance#up";
+	enablenpc "dance#down";
+	enablenpc "dance#left";
+	disablenpc "dance#right";
+	enablenpc "dance#cen";
+	end;
+
+OnTimer20000:
+	donpcevent "Backdancer#1::OnSmile";
+	disablenpc "dance#up";
+	disablenpc "dance#down";
+	disablenpc "dance#left";
+	disablenpc "dance#right";
+	disablenpc "dance#cen";
+	mapannounce "job_duncer"," Обратно в центр~ !",bc_map;
+	end;
+
+OnTimer23000:
+	enablenpc "dance#up";
+	enablenpc "dance#down";
+	enablenpc "dance#left";
+	enablenpc "dance#right";
+	disablenpc "dance#cen";
+	end;
+
+OnTimer23500:
+	donpcevent "Backdancer#1::OnSmile";
+	mapannounce "job_duncer"," Замрите на месте... ",bc_map;
+	end;
+
+OnTimer27000:
+	donpcevent "Backdancer#1::OnSmile";
+	mapannounce "job_duncer"," Замрите и «Улучшение концентрации!»",bc_map;
+	end;
+
+OnTimer28500:
+	mapannounce "job_duncer"," Внимание! ",bc_map;
+	end;
+
+OnTimer30000:
+	donpcevent "Backdancer#1::OnSmile";
+	disablenpc "dance#up";
+	disablenpc "dance#down";
+	disablenpc "dance#left";
+	disablenpc "dance#right";
+	disablenpc "dance#cen";
+	mapannounce "job_duncer"," Влево!",bc_map;
+	end;
+
+OnTimer34000:
+	enablenpc "dance#up";
+	enablenpc "dance#down";
+	disablenpc "dance#left";
+	enablenpc "dance#right";
+	enablenpc "dance#cen";
+	end;
+
+OnTimer35000:
+	donpcevent "Backdancer#1::OnSmile";
+	disablenpc "dance#up";
+	disablenpc "dance#down";
+	disablenpc "dance#left";
+	disablenpc "dance#right";
+	disablenpc "dance#cen";
+	mapannounce "job_duncer"," Вниз!",bc_map;
+	end;
+
+OnTimer38500:
+	mapannounce "job_duncer"," Вниз, потом вправо~ ",bc_map;
+	end;
+
+OnTimer40000:
+	enablenpc "dance#up";
+	enablenpc "dance#down";
+	enablenpc "dance#left";
+	disablenpc "dance#right";
+	enablenpc "dance#cen";
+	mapannounce "job_duncer"," Замрите~",bc_map;
+	end;
+
+OnTimer43000:
+	donpcevent "Backdancer#1::OnSmile";
+	disablenpc "dance#up";
+	disablenpc "dance#down";
+	disablenpc "dance#left";
+	disablenpc "dance#right";
+	disablenpc "dance#cen";
+	mapannounce "job_duncer"," Влево, центр, вправо, вверх!",bc_map;
+	end;
+
+OnTimer49000:
+	disablenpc "dance#up";
+	enablenpc "dance#down";
+	enablenpc "dance#left";
+	enablenpc "dance#right";
+	enablenpc "dance#cen";
+	end;
+
+OnTimer50000:
+	donpcevent "Backdancer#1::OnSmile";
+	disablenpc "dance#up";
+	disablenpc "dance#down";
+	disablenpc "dance#left";
+	disablenpc "dance#right";
+	disablenpc "dance#cen";
+	mapannounce "job_duncer"," Вправо!",bc_map;
+	end;
+
+OnTimer53000:
+	enablenpc "dance#up";
+	enablenpc "dance#down";
+	enablenpc "dance#left";
+	disablenpc "dance#right";
+	enablenpc "dance#cen";
+	end;
+
+OnTimer54000:
+	donpcevent "Backdancer#1::OnSmile";
+	disablenpc "dance#up";
+	disablenpc "dance#down";
+	disablenpc "dance#left";
+	disablenpc "dance#right";
+	disablenpc "dance#cen";
+	mapannounce "job_duncer"," Влево, центр, вниз, вверх~! ",bc_map;
+	end;
+
+OnTimer60000:
+	disablenpc "dance#up";
+	enablenpc "dance#down";
+	enablenpc "dance#left";
+	enablenpc "dance#right";
+	enablenpc "dance#cen";
+	end;
+
+OnTimer61000:
+	donpcevent "Backdancer#1::OnSmile";
+	disablenpc "dance#up";
+	disablenpc "dance#down";
+	disablenpc "dance#left";
+	disablenpc "dance#right";
+	disablenpc "dance#cen";
+	mapannounce "job_duncer"," Ещё раз~ Влево, центр, вниз, вверх~ ! ",bc_map;
+	end;
+
+OnTimer66000:
+	disablenpc "dance#up";
+	enablenpc "dance#down";
+	enablenpc "dance#left";
+	enablenpc "dance#right";
+	enablenpc "dance#cen";
+	end;
+
+OnTimer67000:
+	donpcevent "Backdancer#1::OnSmile";
+	disablenpc "dance#up";
+	disablenpc "dance#down";
+	disablenpc "dance#left";
+	disablenpc "dance#right";
+	disablenpc "dance#cen";
+	mapannounce "job_duncer"," Вниз~!",bc_map;
+	end;
+
+OnTimer69000:
+	enablenpc "dance#up";
+	disablenpc "dance#down";
+	enablenpc "dance#left";
+	enablenpc "dance#right";
+	enablenpc "dance#cen";
+	end;
+
+OnTimer70000:
+	donpcevent "Backdancer#1::OnSmile";
+	disablenpc "dance#up";
+	disablenpc "dance#down";
+	disablenpc "dance#left";
+	disablenpc "dance#right";
+	disablenpc "dance#cen";
+	mapannounce "job_duncer"," Влево!",bc_map;
+	end;
+
+OnTimer74000:
+	enablenpc "dance#up";
+	enablenpc "dance#down";
+	disablenpc "dance#left";
+	enablenpc "dance#right";
+	enablenpc "dance#cen";
+	end;
+
+OnTimer75000:
+	donpcevent "Backdancer#1::OnSmile";
+	disablenpc "dance#up";
+	disablenpc "dance#down";
+	disablenpc "dance#left";
+	disablenpc "dance#right";
+	disablenpc "dance#cen";
+	mapannounce "job_duncer"," Центр!",bc_map;
+	end;
+
+OnTimer80000:
+	enablenpc "dance#up";
+	enablenpc "dance#down";
+	enablenpc "dance#left";
+	enablenpc "dance#right";
+	disablenpc "dance#cen";
+	end;
+
+OnTimer81000:
+	donpcevent "Backdancer#1::OnSmile";
+	disablenpc "dance#up";
+	disablenpc "dance#down";
+	disablenpc "dance#left";
+	disablenpc "dance#right";
+	disablenpc "dance#cen";
+	mapannounce "job_duncer"," Хорошо, финиш~ «Дождь стрел!»",bc_map;
+	end;
+
+OnTimer82000:
+	donpcevent "dance#poring::OnEnable";
+	end;
+
+OnTimer89000:
+	donpcevent "dance#poring::OnDisable";
+	donpcevent "dance#return::OnEnable";
+	end;
+}
+
+job_duncer,69,110,0	script	dance#return	-1,1,4,{
+OnTouch_:
+	mapannounce "job_duncer","Отлично! Молодец! Возвращайтесь к Биджу!",bc_map;
+	set DANC_Q,9;
+	changequest 7005,7006;
+	warp "comodo",188,162;
+	end;
+
+OnDisable:
+	disablenpc "dance#return";
+	donpcevent "dance#return#2::OnDisable";
+	donpcevent "dance#return#3::OnDisable";
+	end;
+
+OnEnable:
+	enablenpc "dance#return";
+	donpcevent "dance#return#2::OnEnable";
+	end;
+}
+
+job_duncer,66,110,0	script	dance#return#2	-1,1,1,{
+OnTouch_:
+	set DANC_Q,9;
+	warp "comodo",188,162;
+	end;
+
+OnDisable:
+	disablenpc "dance#return#2";
+	end;
+
+OnEnable:
+	enablenpc "dance#return#2";
+	donpcevent "dance#return#3::OnEnable";
+	end;
+}
+
+job_duncer,72,110,0	script	dance#return#3	-1,1,1,{
+OnTouch_:
+	set DANC_Q,9;
+	warp "comodo",188,162;
+	end;
+
+OnDisable:
+	disablenpc "dance#return#3";
+	end;
+
+OnEnable:
+	enablenpc "dance#return#3";
+	donpcevent "Bijou#dance_timer::OnDisable";
+	donpcevent "Waiting Room#dance::OnEnable";
+	end;
+}
+
+// Триггеры танцевальных шагов
+//============================================================ 
+-	script	dancestep::StepTrigger	-1,1,1,{
+OnTouch_:
+	donpcevent "Backdancer#1::OnOmg";
+	mapannounce "job_duncer"," " + strcharinfo(0) + ", вам не хватает чувства ритма... Вы опоздали с шагом!",bc_map;
+	set DANC_Q,8;
+	donpcevent "Bijou#dance_timer::OnDisable";
+	donpcevent "Waiting Room#dance::OnEnable";
+	warp "comodo",188,162;
+	end;
+}
+
+job_duncer,69,113,0	duplicate(StepTrigger)	dance#up	-1,1,1
+job_duncer,69,107,0	duplicate(StepTrigger)	dance#down	-1,1,1
+job_duncer,66,110,0	duplicate(StepTrigger)	dance#left	-1,1,1
+job_duncer,72,110,0	duplicate(StepTrigger)	dance#right	-1,1,1
+job_duncer,69,110,0	duplicate(StepTrigger)	dance#cen	-1,1,1
+
+job_duncer,10,10,0	script	dance#poring	-1,{
+OnEnable:
+	areamonster "job_duncer",68,105,70,107,"Поринг",1002,1,"dance#poring::OnMyMobDead";
+	end;
+
+OnMyMobDead:
+	mapannounce "job_duncer"," Отлично! Молодец! ",bc_map;
+	end;
+
+OnDisable:
+	killmonsterall "job_duncer";
+	end;
+
+}
+
+// Поддерживающие танцовщицы
+//============================================================ 
+job_duncer,63,110,4	script	Backdancer#1	724,{
+	end;
+
+OnSmile:
+	emotion ET_BEST;
+	donpcevent "Backdancer#2::OnSmile";
+	donpcevent "Backdancer#3::OnSmile";
+	donpcevent "Backdancer#4::OnSmile";
+	end;
+
+OnOmg:
+	emotion ET_HUK;
+	donpcevent "Backdancer#2::OnOmg";
+	donpcevent "Backdancer#3::OnOmg";
+	donpcevent "Backdancer#4::OnOmg";
+	end;
+}
+
+job_duncer,66,113,4	script	Backdancer#2	724,{
+	end;
+
+OnSmile:
+	emotion ET_BEST;
+	end;
+
+OnOmg:
+	emotion ET_HUK;
+	end;
+}
+
+job_duncer,72,113,4	script	Backdancer#3	724,{
+	end;
+
+OnSmile:
+	emotion ET_BEST;
+	end;
+
+OnOmg:
+	emotion ET_HUK;
+	end;
+}
+
+job_duncer,75,110,4	script	Backdancer#4	724,{
+	end;
+
+OnSmile:
+	emotion ET_BEST;
+	end;
+
+OnOmg:
+	emotion ET_HUK;
+	end;
+}
+
+//============================================================
+// Старый ченджлог
+//============================================================
+//= 1.1 Убрал случайно оставленный варп, добавил проверку
+//=     на использование «Улучшения концентрации» и «Дождя стрел» —
+//=     люди могли выкрутиться [Fredzilla]
+//= 1.0 Я старался сохранить максимум от японской версии,
+//=     что вышло непросто, но в целом скрипт тот же.
+//=     Добавил кое-что новое и поменял некоторые команды,
+//=     заодно оптимизировав. [Fredzilla]
+//= 1.5 Добавлена поддержка детского класса [Fredzilla]
+//= 1.6 Добавлена функция, не дающая улучшенным классам
+//=     проходить квесты 2-й профессии снова. Она также
+//=     направляет улучшенные классы, куда идти. [Lupus]
+//= 2.0 Числа заменены константами. [Vicious]
+//= 2.1 Проверка скрипта №1. [Lance]
+//= 2.2 Исправлен непроходимый участок, спасибо Alis [Lupus]
+//= 2.3 Обновлён initnpctimer для привязки игрока к скрипту jobDq [Skotlex]
+//= 2.4 Привязан chrid, чтобы получать очки навыков игрока при
+//=     смерти мобов, немного оптимизировано [Lupus]
+//= 2.5 Финальное исправление проблем с chrid, «Improved
+//=     Concentration» заменено на «Attention Concentrate» [Lupus]
+//= 3.0 Оптимизация, опечатки, добавлены недостающие диалоги (на 4 Кб легче) [Lupus]
+//= 3.1 Реализован JOBLVL как в других квестах [Lupus]
+//============================================================
