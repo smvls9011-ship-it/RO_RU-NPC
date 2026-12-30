@@ -1,0 +1,834 @@
+//===== rAthena Script =======================================
+//= Splendide Town
+//===== By: ==================================================
+//= L0ne_W0lf
+//===== Current Version: =====================================
+//= 1.2
+//===== Compatible With: =====================================
+//= rAthena Project
+//===== Description: =========================================
+//= [Official Conversion]
+//= Городские NPC Сплендида.
+//===== Additional Comments: =================================
+//= 1.0 Первая версия.
+//= 1.1 Добавлены новые городские NPC
+//= 1.2 Добавлены новые городские NPC
+//============================================================
+
+// cat_enhance
+splendide,218,193,3	script	Fairy#ep13_1	441,{
+	if (isequipped(2782) == 1) {
+		mes "[Измученная фея]";
+		mes "Подождите, не подходите ближе. Я не выношу вашего запаха, от него у меня кружится голова.";
+		close;
+	}
+	else {
+		mes "[Измученная фея]";
+		mes "OdesKoUor Ko NuffSharUden Ko CyaVenah An NudNuffser An KoRivehAdor Mu LarseorAnu O DorNe";
+		close;
+	}
+}
+
+splendide,180,223,3	script	Fairy#ep13_2	440,{
+	if (isequipped(2782) == 1) {
+		mes "[Калуа]";
+		mes "Вы не выглядите утончённо, но, полагаю, вы лучше тех нецивилизованных типов, что бродят по снежным полям.";
+		close;
+	}
+	else {
+		mes "[Калуа]";
+		mes "AlahCyamah U MeKoser Ir TimaurRiveh Di LarsRasTi Di AgolKones Or AlahUdenAndu Ee FusRe";
+		close;
+	}
+}
+
+splendide,125,227,3	script	Fairy#ep13_3	444,{
+	if (isequipped(2782) == 1) {
+		mes "[Флоуа]";
+		mes "Без обид, я смотрела на вас вовсе не из сочувствия.";
+		mes "Мне просто стало любопытно, как вы вообще умудряетесь ходить с таким тяжёлым телом...";
+		close;
+	}
+	else {
+		mes "[Флоуа]";
+		mes "AnuFuloUor Ko CyaWosnes Ha WosAnuAsh O WosDuAno O ";
+		mes "FuloAndueo Ie WosGothLars Ee Tinarmaur Or AlahnahVa Or narAnuFulo So KoCya";
+		close;
+	}
+}
+
+// ep13_2_hiki
+splendide,159,164,3	script	Fairy#13_2_1	461,{
+	if ((isequipped(2782) == 1) && (ep13_2_rhea == 100)) {
+		mes "[Фея]";
+		mes "Как стыдно, что мне приходится возиться";
+		mes "с этими толстыми скотами.";
+		mes "Я слишком нежна, чтобы драться с ними.";
+		close;
+	}
+	else {
+		mes "[Фея]";
+		mes "RiniHirDieb Ie nahImanMe Di Mush";
+		mes "mahnarAsh So HirAnMod O Ras";
+		mes "neaLoDath Ha KoRivehWha So Thusnea";
+		close;
+	}
+}
+
+splendide,229,54,3	script	Fairy#13_2_2	439,{
+	if ((isequipped(2782) == 1) && (ep13_2_rhea == 100)) {
+		mes "[Фея]";
+		mes "Хм? Вы человек.";
+		mes "Вы лучше тех толстых Сафа, но всё равно вы тоже не краса.";
+		next;
+		mes "[Фея]";
+		mes "Как вы нашли это чудесное место?";
+		mes "Это утончённое место.";
+		mes "Не думаю, что вам можно быть здесь с нами.";
+		close;
+	}
+	else {
+		mes "[Фея]";
+		mes "ImanAnuUor Yee NeUorVer Ir RivehAshOsa";
+		mes "AdorserHir er OsaAlahAno Mu RivehDath";
+		next;
+		mes "[Фея]";
+		mes "LarsFuloSar Yu VilGotheor Yu nes";
+		mes "Anuneseor Ie remuSeDieb er ";
+		mes "WosLoNud Ko NuffDuIman Ir ";
+		close;
+	}
+}
+
+splendide,89,235,5	script	Fairy#13_2_3	446,{
+	if ((isequipped(2782) == 1) && (ep13_2_rhea == 100)) {
+		mes "[Фея]";
+		mes "Лалалалал~Лала~Лалала~";
+		mes "Споём песню~!";
+		mes "Мой голос просто великолепен!";
+		next;
+		mes "[Фея]";
+		mes "Даже не думайте подходить ко мне!";
+		close;
+	}
+	else {
+		mes "[Фея]";
+		mes "WehVeldHir Or ThusNorAnu";
+		mes "ReImanWos Yu marFuloNor Yee ";
+		mes "SharneaVrum Ir Ruff";
+		next;
+		mes "[Фея]";
+		mes "BurKoWeh Ie nesThusLu Ee ";
+		close;
+	}
+}
+
+splendide,245,243,3	script	Fairy#13_2_4	462,{
+	if ((isequipped(2782) == 1) && (ep13_2_rhea == 100)) {
+		mes "[Фея]";
+		mes "Эта земля была сплошной пустошью.";
+		mes "Здесь стоял лютый холод,";
+		mes "и ничто не могло здесь жить.";
+		mes "Но как только мы здесь поселились, она начала меняться день за днём.";
+		next;
+		mes "[Фея]";
+		mes "Теперь все проблемы ушли.";
+		mes "Если не считать этих уродливых толстых Сафа.";
+		mes "Как бы нам избавиться от этих существ?";
+		close;
+	}
+	else {
+		mes "[Фея]";
+		mes "DiebVohlWeh Ko RasVeldFar Ie AshVohl";
+		mes "neaAmanIman Ie DorDuMe No Hireo";
+		mes "tassermaur Yee DorAdorNud Ee ";
+		mes "NohThorVe O FusImanAman";
+		next;
+		mes "[Фея]";
+		mes "OsaVeldWeh U GothIyazVer Or ";
+		mes "LarsAnDor Yee TurVeldVil";
+		mes "LarsDanaFus An DiebImanmar er Dim";
+		mes "tasLoRini Ir WehAndu";
+		close;
+	}
+}
+
+splendide,230,142,3	script	Fairy#13_2_5	439,{
+	if ((isequipped(2782) == 1) && (ep13_2_rhea == 100)) {
+		mes "[Фея]";
+		mes "Ах-ха, я просто ослепительна.";
+		close;
+	}
+	else {
+		mes "[Фея]";
+		mes "AgolWhaNe O LoRini";
+		close;
+	}
+}
+
+splendide,274,203,3	script	Fairy#13_2_6	444,{
+	if ((isequipped(2782) == 1) && (ep13_2_rhea == 100)) {
+		mes "[Фея]";
+		mes "Эй, вы~! Человек! Как вы нас нашли?";
+		mes "Как выглядит ваш мир людей?";
+		mes "Там весело?";
+		close;
+	}
+	else {
+		mes "[Фея]";
+		mes "AnnarNor So marFarAno Di NudThusNei Ir Ir ";
+		mes "narVaTi Mu SharDimmaur Or Ano";
+		mes "WhaModKo Or eoNeiNor Di ImanDunah O O ";
+		close;
+	}
+}
+
+splendide,275,141,3	script	Fairy#13_2_7	447,{
+	if ((isequipped(2782) == 1) && (ep13_2_rhea == 100)) {
+		mes "[Фея]";
+		mes "Не говорите со мной. Что вам нужно?";
+		mes "Я ведь знаю: вы взвалите на меня какую-нибудь вину, так?";
+		next;
+		mes "[Фея]";
+		mes "Я не хочу никого слушать...";
+		mes "Я и так совершенна!";
+		close;
+	}
+	else {
+		mes "[Фея]";
+		mes "narnahNoh Di WehRiniLars Yee ModAnu";
+		mes "LuAlahNe Or FarAnduOsa No AgolKo";
+		next;
+		mes "[Фея]";
+		mes "LarsVilDim No WhaVilFus Ha Ash";
+		mes "ReLarsShar Mu AnduLoLon Ie Nufftas";
+		close;
+	}
+}
+
+splendide,224,230,3	script	Fairy#13_2_8	440,{
+	if ((isequipped(2782) == 1) && (ep13_2_rhea == 100)) {
+		mes "[Фея]";
+		mes "Слушайте внимательно и учитесь!";
+		mes "Споём и потанцуем!";
+		mes "Вы можете стать частью нас!";
+		mes "Покачивайте бёдрами!";
+		mes "Вау~Ву~Вау~";
+		mes "Танцуй~!";
+		close;
+	}
+	else {
+		mes "[Фея]";
+		mes "NuffMushLars Ra WehVilnah Ra DielWeh";
+		mes "RivehnarWos Ra YurSharRe";
+		mes "TalVaThor O VerWhatas";
+		mes "FuloDimIyaz Mu WhaNoreo U ";
+		mes "AlahNeLo Ra UorOsa";
+		mes "SeAnduMush Ur ";
+		close;
+	}
+}
+
+splendide,223,36,3	script	Fairy#13_2_9	462,{
+	if ((isequipped(2782) == 1) && (ep13_2_rhea == 100)) {
+		mes "[Фея]";
+		mes "Я вовсе не хочу их трогать.";
+		mes "Но они портят мои ягоды Иггдрасиля.";
+		mes "Больше не могу терпеть!";
+		next;
+		mes "[Фея]";
+		mes "Драться — не мой стиль...";
+		mes "Но ради нашей славы я буду драться!";
+		mes "Они должны чувствовать себя почтёнными, сражаясь с нами!";
+		close;
+	}
+	else {
+		mes "[Фея]";
+		mes "AshAmanNei Ir LonVeldremu O ";
+		mes "AnduSarHir No NudAnumaur Ha Veld";
+		mes "Semarmah U VeTingDieb Yu ";
+		mes "mahsertas Ra marAmanAdor Ir ";
+		next;
+		mes "[Фея]";
+		mes "TingAgolLu So MushAndumah U neseor";
+		mes "WhaDuFulo er ImanThusNe Di Tur";
+		mes "DathUornah Ir MemaurDeh Yu Fulo";
+		mes "CyaMeDor Ko VeLarsAgol";
+		close;
+	}
+}
+
+splendide,305,129,3	script	Fairy#13_2_10	436,{
+	if ((isequipped(2782) == 1) && (ep13_2_rhea == 100)) {
+		mes "[Фея]";
+		mes "Ху... клонит в сон.";
+		mes "Мне так скучно. Мне нечего делать.";
+		mes "Даже мои друзья сражаются с теми гигантами, но помогать им — вовсе не моя работа.";
+		next;
+		mes "[Фея]";
+		mes "Лучше я проверю макияж";
+		mes "в гримёрной.";
+		mes "А может, ещё немного поспать для красоты?";
+		close;
+	}
+	else {
+		mes "[Фея]";
+		mes "AnduNothUor O eomaurShar Mu AnduVeld";
+		mes "AdorFulotas Ko NorAlahAsh Ie Ala";
+		mes "KoOsaLon Ha AnuNeiNoh Di Ting";
+		mes "tasKoDiel O IyazGoth";
+		next;
+		mes "[Фея]";
+		mes "OdesmahHir Or mahneaLars So ";
+		mes "HirNudAman O AdorWosDu";
+		mes "DimYurVa So DanaRuYur";
+		close;
+	}
+}
+
+splendide,142,315,3	script	Fairy#13_2_11	462,{
+	if ((isequipped(2782) == 1) && (ep13_2_rhea == 100)) {
+		mes "[Фея]";
+		mes "Летать в небе непросто.";
+		mes "Но это лучше прогулки по земле.";
+		next;
+		mes "[Фея]";
+		mes "Вы человек? Бедняга...";
+		mes "У вас ведь нет этих прекрасных крыльев?";
+		mes "Жалкие существа.";
+		mes "Очевидно, лишь нам одним дано благословение.";
+		close;
+	}
+	else {
+		mes "[Фея]";
+		mes "WharemuLars Ur SharUdenWha Yu Agol";
+		mes "LontasSar Ra DathVeAlah Ee Noh";
+		mes "LarsLonnah Ko TalnesIman Ie Diel";
+		next;
+		mes "[Фея]";
+		mes "tasSarNuff Or WehFarDieb Ir FarRu";
+		mes "FusYurnah So MeAshnar O Noth";
+		mes "YurBurDu Yu VeldVaMush So Thor";
+		mes "AgolDiebUor No TurnahAla O ";
+		close;
+	}
+}
+
+splendide,181,107,5	script	Fairy#13_2_12	462,{
+	if ((isequipped(2782) == 1) && (ep13_2_rhea == 100)) {
+		mes "[Фея]";
+		mes "Аккуратность, опрятность и чистота!";
+		mes "Вот слова,";
+		mes "что описывают нас!";
+		mes "Все остальные такие грязные и неряшливые!";
+		close;
+	}
+	else {
+		mes "[Фея]";
+		mes "FusYurnah So M ";
+		mes "WehFarDieb Ir FarRu ";
+		mes "FusYurnah ";
+		mes "AgolDiebUor No Tur";
+		close;
+	}
+}
+
+// ep13_2_tre
+splendide,188,76,5	script	Splendide Soldier#tre1	461,{
+	if ((isequipped(2782) == 1) && (ep13_2_rhea == 100)) {
+		mes "[Солдат Сплендида]";
+		mes "Это Сплендид — гарнизонная база лафине.";
+		close;
+	}
+	else {
+		mes "[Солдат Сплендида]";
+		mes "SeAshLu Di YurDiebTing Ee VeModTur No NuffLarsVa No ";
+		close;
+	}
+}
+
+splendide,201,76,3	script	Splendide Soldier#tre2	461,{
+	if ((isequipped(2782) == 1) && (ep13_2_rhea == 100)) {
+		mes "[Солдат Сплендида]";
+		mes "Это Сплендид — гарнизонная база лафине.";
+		close;
+	}
+	else {
+		mes "[Солдат Сплендида]";
+		mes "SeAshLu Di YurDiebTing Ee VeModTur No NuffLarsVa No ";
+		close;
+	}
+}
+
+splendide,207,97,5	script	Middle-Ranked Laphine#1	443,{
+	if ((isequipped(2782) == 1) && (ep13_2_rhea == 100)) {
+		mes "[Лафине среднего ранга]";
+		mes "Хаап-!";
+		mes "Видите? Точь-в-точь как фонарный столб, верно?";
+		specialeffect EF_LEVEL99_4;
+		close;
+	}
+	else {
+		mes "[Лафине среднего ранга]";
+		mes "sehrVa";
+		mes "IyazAnman Di TurHirCya";
+		specialeffect EF_LEVEL99_4;
+		close;
+	}
+}
+
+splendide,210,95,3	script	Middle-Ranked Laphine#2	442,{
+	if ((isequipped(2782) == 1) && (ep13_2_rhea == 100)) {
+		mes "[Лафине среднего ранга]";
+		mes "Вау~ Великолепно!!";
+		emotion ET_BEST;
+		close;
+	}
+	else {
+		mes "[Лафине среднего ранга]";
+		mes "MushIyazTur Ee YurDana";
+		emotion ET_BEST;
+		close;
+	}
+}
+
+spl_in01,190,314,5	script	Security Officer#tre	461,{
+	if ((isequipped(2782) == 1) && (ep13_2_rhea == 100)) {
+		mes "[Офицер охраны]";
+		mes "Это подземная тюрьма Сплендида.";
+		mes "Здесь содержатся виновные и пленники.";
+		next;
+		mes "[Офицер охраны]";
+		mes "Если сделаете что-то подозрительное, вас тоже сюда заточат, так что лучше держите себя в руках!";
+		close;
+	}
+	else {
+		mes "[Офицер охраны]";
+		mes "GothremuAman Ha DimDielNuff";
+		mes "GothAnAsh er NohVaAgol Yee CyaOsaDor U Aman U ";
+		mes "TurOdesVrum Ir TalDathOsa Ie WosAgolVrum Ha neaNudHir Ha SeAnVil Di narAlahLars Yu";
+		close;
+	}
+}
+
+spl_in01,281,329,3	script	Splendide Guard#tre	447,{
+	if ((isequipped(2782) == 1) && (ep13_2_rhea == 100)) {
+		mes "[Стражник Сплендида]";
+		mes "Если шуметь слишком громко, пленники начнут буянить. Так что постарайтесь сохранять тишину всегда.";
+		close;
+	}
+	else {
+		mes "[Стражник Сплендида]";
+		mes "AnduVeldRe Ko VeldReFulo So LomaurDu So	So ";
+		close;
+	}
+}
+
+spl_in01,287,306,3	script	#spl_prs	111,{
+	if ((isequipped(2782) == 1) && (ep13_2_rhea == 100)) {
+		mes "[Пленник мануков]";
+		mes "Моё, моё тело...!!";
+		mes "Укол! Пожалуйста!! Помогите!";
+		close;
+	}
+	else {
+		mes "[Пленник мануков]";
+		mes "Gi ha sd I das ";
+		mes "Yda sod ja si dsa";
+		close;
+	}
+}
+
+spl_in01,265,315,0	script	#spl_prs1	-1,5,5,{
+OnTouch:
+	if ((isequipped(2782) == 1) && (ep13_2_rhea == 100)) {
+		mes "[Голос с той стороны]";
+		mes "Господин, пожалуйста!!!";
+		mes "Как мне тайно связаться с Мануком!!";
+		mes "Я невиновна. Пожалуйста.";
+		close;
+	}
+	else {
+		mes "[Голос с той стороны]";
+		mes "RuffUdeneo Mu VilAsh";
+		mes "YurReDur Ha DielTalNe Ko Lars";
+		mes "HirVerWeh Yu AnuNud";
+		close;
+	}
+}
+
+// ep13_spl_extra
+spl_in01,172,225,3	script	Wandering Poet#ep13	51,{
+	cutin "god_nelluad02",2;
+	mes "[Поэт Нелл]";
+	mes "Привет~~ вы слышите прекрасную музыку, доносящуюся издалека~?";
+	next;
+	select("Кто вы?");
+	cutin "god_nelluad01",2;
+	mes "[Поэт Нелл]";
+	mes "Кто, я...?";
+	mes "Я всего лишь поэт, наслаждающийся атмосферой...";
+	next;
+	mes "[Поэт Нелл]";
+	mes "На днях я прибыл сюда с просьбой делать записи об этом новом мире, и они позволили мне следовать сюда за искателями приключений.";
+	next;
+	mes "[Поэт Нелл]";
+	mes "Я подружился с лафине.";
+	mes "Сначала было довольно неловко... Ведь я не знал их языка.";
+	mes "Но стоило мне заиграть на своих инструментах... они были в восторге.";
+	next;
+	mes "[Поэт Нелл]";
+	mes "Это феи, которые умеют наслаждаться жизнью..";
+	mes "Как же они счастливы...";
+	mes "Они весьма любознательны... Я почтён, что познакомился с ними...";
+	next;
+	mes "[Поэт Нелл]";
+	mes "Так что, желаете послушать, как я играю?";
+	next;
+	switch(select("Конечно.:Не особо.")) {
+	case 1:
+		mes "[Поэт Нелл]";
+		mes "Какую песню желаете??";
+		next;
+		switch(select("Поэма Браги:Хаос в вечности:Ассасин заката:Кольцо Нибелунгов")) {
+		case 1:
+			cutin "god_nelluad02",2;
+			mes "[Поэт Нелл]";
+			mes "Поэма Браги!";
+			mes "У вас чуткий слух.";
+			soundeffect "bragis_poem.wav",0;
+			break;
+		case 2:
+			cutin "god_nelluad02",2;
+			mes "[Поэт Нелл]";
+			mes "Хаос в вечности...";
+			mes "Это великое произведение, но я не советовал бы слушать его за обедом...";
+			soundeffect "chaos_of_eternity.wav",0;
+			break;
+		case 3:
+			cutin "god_nelluad02",2;
+			mes "[Поэт Нелл]";
+			mes "Ассасин заката!";
+			mes "Вы любите ассасинов?";
+			mes "Эта песня повествует о легендарном Ассасине Кросс, что жил в пустыне.";
+			soundeffect "assassin_of_sunset.wav",0;
+			break;
+		case 4:
+			cutin "god_nelluad02",2;
+			mes "[Поэт Нелл]";
+			mes "Кольцо Нибелунгов...";
+			mes "У этой песни довольно занятная история~";
+			next;
+			soundeffect "ring_of_nibelungen.wav",0;
+			mes "^4d4dff Был на свете Рейн, что сиял,";
+			mes "^4d4dff будто отлит из золота.";
+			mes "^4d4dff Тайна его была скрыта от всех";
+			mes "^4d4dff ещё прежде, чем поведали эту историю...^000000";
+			next;
+			mes "^4d4dff Вальхалла родилась от богини Фрейи.";
+			mes "^4d4dff Завистливый Роки погубил богиню красоты.^000000";
+			mes "^4d4dff Из его глубин родилось кольцо из огня.";
+			mes "^4d4dff Кольцо столь могучее, что хранило желания богов~^000000";
+			next;
+			mes "^4d4dff Сокровище Альбериха теперь хранит ту силу.";
+			mes "^4d4dff Силу кольца, вмещавшего все желания богов.^000000";
+			next;
+			mes "^4d4dff Сокровище пошло на выкуп души мира.";
+			mes "^4d4dff Душа, купленная весом золота.^000000";
+			next;
+			mes "^4d4dff Роки, страшась утратить власть,";
+			mes "^4d4dff обращает бедного Альбериха в жабу.";
+			next;
+			mes "^4d4dff Альберих с последним вздохом клянётся,";
+			mes "^4d4dff что кольцо его проклянёт владельца до самой смерти.";
+			next;
+			mes "^4d4dff Навеки владельцу быть проклятым";
+			mes "^4d4dff ревностью Роки.";
+			break;
+		}
+		break;
+	case 2:
+		cutin "god_nelluad03",2;
+		mes "[Поэт Нелл]";
+		mes "Почему нет?";
+		mes "Зачем вы тогда так на меня смотрите, если не хотите слушать мою игру";
+		next;
+		select("Вы похожи на кое-кого, кого я знаю.");
+		cutin "god_nelluad04",2;
+		mes "[Поэт Нелл]";
+		mes "А?";
+		mes "Да ну!";
+		mes "Вы, наверное, что-то путаете..!";
+		next;
+		mes "[Поэт Нелл]";
+		mes "Да, я выгляжу довольно заурядно...";
+		mes "Но не думаю, что мы когда-либо встречались.";
+		next;
+		cutin "god_nelluad01",255;
+		mes "- Нелл выглядит смущённым, а затем начинает играть очень сложную музыку -";
+		break;
+	}
+	close2;
+	cutin "god_nelluad01",255;
+	end;
+}
+
+spl_in01,182,213,1	script	Resting Laphine#ep13_1	438,{
+	if ((isequipped(2782) > 0) && (ep13_2_rhea > 99)) {
+		mes "[Отдыхающий лафине]";
+		mes "Поэт на сцене загадочен.";
+		mes "Стоило вам появиться здесь...";
+		mes "он прибыл и заиграл музыку.";
+		next;
+		mes "[Отдыхающий лафине]";
+		mes "Это музыка из вашей страны, да?";
+		mes "Думаю, звучит великолепно.";
+		close;
+	}
+	else {
+		mes "[Отдыхающий лафине]";
+		mes "IyazLarsSe Or An.";
+		mes "marLoOsa Yee NeiBur";
+		mes "Rinisehrnea Mu...? ";
+		close;
+	}
+}
+
+spl_in01,181,218,5	script	Resting Laphine#ep13_2	446,{
+	if ((isequipped(2782) > 0) && (ep13_2_rhea > 99)) {
+		mes "- Он кивает головой в такт музыке -";
+		next;
+		mes "[Отдыхающий лафине]";
+		mes "Вы умеете извлекать похожий звук?";
+		mes "Этот тон невероятен.";
+		close;
+	}
+	else {
+		mes "- Он кивает головой в такт музыке -";
+		next;
+		mes "[Отдыхающий лафине]";
+		mes "GothTingNoth Di~ nar..";
+		mes "DiebIyazNud Yu FarAn";
+		mes "nesFarDor U ~";
+		close;
+	}
+}
+
+spl_in01,161,213,7	script	Dining Laphine#ep13	447,{
+	if ((isequipped(2782) > 0) && (ep13_2_rhea > 99)) {
+		mes "[Лафине за трапезой]";
+		mes "Мне наскучило есть домашнюю еду.";
+		mes "Единственное, что заставляет меня приходить сюда, — фруктовый суп...";
+		next;
+		mes "[Лафине за трапезой]";
+		mes "Эй, вы!";
+		mes "Почему вы смотрите на меня, пока я ужинаю?";
+		close;
+	}
+	else {
+		mes "[Лафине за трапезой]";
+		mes "NothFarLu Ra...? ";
+		mes "RuffYur..!";
+		next;
+		mes "- Он странно глядит на вас, продолжая ужинать -";
+		close;
+	}
+}
+
+spl_in01,162,202,5	script	Laphine taking notes#1	436,{
+	if ((isequipped(2782) > 0) && (ep13_2_rhea > 99)) {
+		mes "[Лафине с записями]";
+		mes "Поэт произвёл на нас сильное впечатление.";
+		mes "Мы, лафине, тоже любим музыку.";
+		mes "Я и не представлял, что однажды услышу столь экзотическую музыку.";
+		next;
+		mes "[Лафине с записями]";
+		mes "Когда-нибудь я хочу изучать музыку.";
+		mes "Я планирую много написать об изучении инструментов и музыки.";
+		next;
+		mes "[Лафине с записями]";
+		mes "Когда-нибудь вам стоит послушать музыку моего народа.";
+		close;
+	}
+	else {
+		mes "[Лафине с записями]";
+		mes "TiTalLars Ur tasThorNoth O AnImanWha.";
+		mes "FusLuRuff..... Mu TingLuAla Yee AnmanAndu";
+		next;
+		mes "- Похоже, он расстроен тем, что вы его не понимаете -";
+		close;
+	}
+}
+
+spl_in01,167,207,7	script	Silent Laphine#ep13	445,{
+	mes "- Он почти спит, но всё ещё умудряется держать чашку с напитком. Он, должно быть, очень устал -";
+	close;
+}
+
+spl_in01,180,201,3	script	Laphine Soldier#ep13_1	461,{
+	if ((isequipped(2782) > 0) && (ep13_2_rhea > 99)) {
+		mes "[Солдат лафине]";
+		mes "Вы здесь чужак, не так ли?";
+		mes "Я слежу за ним, чтобы не допустить беды.";
+		next;
+		mes "[Солдат лафине]";
+		mes "Определённо, вы к чему-то причастны.";
+		mes "Люди сверху позволяют вам проходить сюда...";
+		mes "Но никто не знает, что случится на этом поле боя.";
+		next;
+		mes "[Солдат лафине]";
+		mes "И всё же, что это за инструмент вон там?";
+		mes "У нас есть похожий...";
+		mes "Но звучит он совершенно иначе.";
+		close;
+	}
+	else {
+		mes "[Солдат лафине]";
+		mes "FusVohlAnu Ur Lon.";
+		mes "LoUdenFar Ha Dormaur?";
+		mes "...marAmanYur Mu.";
+		next;
+		mes "- Солдат лафине хочет что-то вам сказать, но умолкает под вашим пустым взглядом -";
+		close;
+	}
+}
+
+spl_in01,189,207,3	script	Laphine Staff#ep13_1	439,{
+	if ((isequipped(2782) > 0) && (ep13_2_rhea > 99)) {
+		mes "[Служитель лафине]";
+		mes "Хм, что случилось?";
+		mes "Простите, но мы не продаём еду чужакам.";
+		next;
+		mes "[Служитель лафине]";
+		mes "Вам тоже стоит беречь еду здесь.";
+		mes "Еда здесь в дефиците.";
+		next;
+		mes "[Служитель лафине]";
+		mes "Вам придётся поискать еду в другом месте.";
+		close;
+	}
+	else {
+		mes "[Служитель лафине]";
+		mes "VeldAnoWeh Or ";
+		mes "TurWos";
+		mes "......ah...";
+		next;
+		mes "- Вы лишь скалитесь в ответ. Ужасно неумение понимать их язык. -";
+		close;
+	}
+}
+
+spl_in01,154,207,5	script	Laphine Staff#ep13_2	440,{
+	if ((isequipped(2782) > 0) && (ep13_2_rhea > 99)) {
+		mes "[Служитель лафине]";
+		mes "Этот лагерь выполняет военную задачу. Но и таверны нам тоже нужны.";
+		next;
+		mes "[Служитель лафине]";
+		mes "Как ещё солдату снять напряжение, если не за выпивкой...";
+		next;
+		mes "[Служитель лафине]";
+		mes "Мы здесь, чтобы поддерживать солдат лафине добрыми напитками и развлечениями.";
+		close;
+	}
+	else {
+		mes "[Служитель лафине]";
+		mes "NorVerNuff Ee Re!";
+		mes "remuDurOdes Mu AshFus~!";
+		mes "OdesTalWeh Ur??? ";
+		close;
+	}
+}
+
+spl_in01,122,314,5	script	High-Ranked Soldier#ep13	461,{
+	if ((isequipped(2782) > 0) && (ep13_2_rhea > 99)) {
+		mes "[Солдат высокого ранга]";
+		mes "Есть что-нибудь новое из припасов?";
+		next;
+		mes "[Солдат лафине]";
+		mes "Этот меч только что прибыл...";
+		mes "Он вдохновлён звёздами, и мы испытывали его, разрезая нить, плывущую над водой.";
+		next;
+		mes "[Солдат высокого ранга]";
+		mes "Хм, мы редко используем мечи. Но в качестве украшения он великолепен.";
+		next;
+		mes "- Похоже, они увлечены разговором об оружии -";
+		close;
+	}
+	else {
+		mes "[Солдат высокого ранга]";
+		mes "NorVerNuff Ee Re....";
+		next;
+		mes "[Солдат лафине]";
+		mes "FusVerAlah Di ";
+		mes "ModNorNor U DimVohlWeh O DimAmannea An WosAnoNoh An AnduMeOdes So TalAdor.";
+		next;
+		mes "[Солдат высокого ранга]";
+		mes "DurNohHir Ha UorVaThus Di AshNuffLon U mahNuffThus U RuAmanAgol Ir NohHir...?";
+		close;
+	}
+}
+
+spl_in01,122,311,1	script	Laphine Soldier#ep13_2	447,{
+	if ((isequipped(2782) > 0) && (ep13_2_rhea > 99)) {
+		mes "[Солдат лафине]";
+		mes "Вы чужак?";
+		mes "Вы пришли посмотреть на военный арсенал лафине?";
+		next;
+		mes "[Солдат высокого ранга]";
+		mes "Неважно. Они им бесполезны...";
+		mes "Как те грубияны смогут пользоваться этим изящным мечом...?";
+		next;
+		mes "[Солдат лафине]";
+		mes "O";
+		close;
+	}
+	else {
+		mes "[Солдат высокого ранга]";
+		mes "NorVerNuff Ee Re....";
+		next;
+		mes "[Солдат лафине]";
+		mes "FusVerAlah Di ";
+		mes "ModNorNor U DimVohlWeh O DimAmannea An WosAnoNoh An AnduMeOdes So TalAdor.";
+		next;
+		mes "[Солдат высокого ранга]";
+		mes "DurNohHir Ha UorVaThus Di AshNuffLon U mahNuffThus U RuAmanAgol Ir NohHir...?";
+		close;
+	}
+}
+
+// ep33_2_dailybs
+splendide,121,259,3	script	Fairy#ep13bs1	436,{
+	if (isequipped(2782) == 1) {
+		mes "[Фея]";
+		mes "Вы когда-нибудь ходили на восток?";
+		mes "Там полно льда~";
+		mes "Как холодно...";
+		close;
+	}
+	else {
+		mes "[nes]";
+		mes "VaFuloDor An ";
+		mes "WosNuffremu Ha TurAshTi";
+		mes "VilTiRini O ";
+		close;
+	}
+}
+
+splendide,163,264,3	script	Fairy#ep13bs2	438,{
+	if (isequipped(2782) == 1) {
+		mes "[Фея]";
+		mes "Что вы смотрите!";
+		next;
+		mes "[Фея]";
+		mes "О, на меня! Вы ведь узнаёте красоту, когда видите её, да~?!";
+		close;
+	}
+	else {
+		mes "[nes]";
+		mes "UorVeLars No Ador";
+		next;
+		mes "[nes]";
+		mes "SeGothShar An AshDur";
+		close;
+	}
+}

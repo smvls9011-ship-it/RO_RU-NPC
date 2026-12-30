@@ -1,0 +1,347 @@
+//===== rAthena Script =======================================
+//= Luoyang City NPCs
+//===== By: ==================================================
+//= Vidar (1.0)
+//= Mass Zero (1.1)
+//= Dino9021, roughly translated by Celest (1.2)
+//= Mass Zero (1.3)
+//= MasterOfMuppets (2.0)
+//= rAthena Dev Team
+//===== Current Version: =====================================
+//= 3.0
+//===== Compatible With: =====================================
+//= rAthena Project
+//===== Description: =========================================
+//= [Official Conversion]
+//= Luoyang Town Script
+//===== Additional Comments: =================================
+//= 2.9 Rescripted to Aegis 10.3 Standards. [L0ne_W0lf]
+//= 3.0 Moved Alberta NPC to pre-re/re paths. [Euphy]
+//= 3.1 Перевод на русский язык.
+//============================================================
+
+// Luoyang Transportation
+//============================================================
+-	script	::Girl_louyang	-1,{
+	mes "[Девочка]";
+	mes "Ла-ла-ла-ла~";
+	mes "Сегодня такое хорошее настроение~";
+	mes "Так и хочется отправиться";
+	mes "куда-нибудь на пикник~";
+	mes "Ла-ла-ла-ла~";
+	next;
+	switch(select("О Лояне.:Отправиться в Лоян.:Отмена.")) {
+	case 1:
+		mes "[Девочка]";
+		mes "О, вам интересен";
+		mes "Лоян?";
+		mes "Путешественникам там";
+		mes "очень нравится.";
+		next;
+		mes "[Девочка]";
+		mes "У Лояна долгая история,";
+		mes "полная сказаний о древней магии и воинах. А ещё поговаривают, что по окрестностям Лояна бродит";
+		mes "много злобных тварей.";
+		next;
+		mes "[Девочка]";
+		mes "В одном месте у вас будет и лекарство от всех болезней, и загадочные явления, и мастера боевых искусств!";
+		next;
+		mes "[Девочка]";
+		mes "Я когда-то каждое утро тренировалась боевым искусствам, когда жила в Лояне. Может, с виду не скажешь, но я довольно сильная!";
+		next;
+		mes "[Девочка]";
+		mes "Если захотите посетить";
+		mes "Лоян, смело";
+		mes "говорите мне. Только дайте";
+		mes "немного зени — и полетели~";
+		close;
+	case 2:
+		mes "[Девочка]";
+		mes "Провожу вас в Лоян";
+		mes "прямо сейчас.";
+		mes "За услугу я беру";
+		mes "10 000 зени.";
+		next;
+		mes "[Девочка]";
+		mes "Итак, готовы?";
+		next;
+		if (select("Да!:Нет.") == 1) {
+			if (Zeny > 9999) {
+				mes "[Девочка]";
+				mes "Окей~";
+				mes "Готовы!";
+				mes "Удачи!";
+				close2;
+				set Zeny, Zeny-10000;
+				warp "lou_fild01",190,101;
+				end;
+			}
+			mes "[Девочка]";
+			mes "...";
+			mes "У вас, похоже,";
+			mes "нет 10 000 зени...";
+			mes "Сначала раздобудьте денег!";
+			close;
+		}
+		mes "[Девочка]";
+		mes "Ох...";
+		mes "Как жаль";
+		mes "это слышать.";
+		mes "Что ж, доброго дня!";
+		close;
+	case 3:
+		mes "[Девочка]";
+		mes "О...";
+		mes "Доброго дня!";
+		close;
+	}
+}
+
+lou_fild01,190,100,7	script	Girl#1lou	815,{
+	mes "[Девочка]";
+	mes "Не желаете";
+	mes "вернуться";
+	mes "в Альберту?";
+	next;
+	if (select("Вернуться в Альберту.:Отмена.") == 1) {
+		mes "[Девочка]";
+		mes "Надеюсь,";
+		mes "увидимся снова!";
+		mes "Пока-пока!";
+		close2;
+		if (checkre(0))
+			warp "alberta",236,40;
+		else
+			warp "alberta",235,45;
+		end;
+	}
+	mes "[Девочка]";
+	mes "Если вам здесь нравится,";
+	mes "почему бы не остаться и не насладиться едой и видами!";
+	next;
+	if (Sex == SEX_MALE) {
+		mes "[Девочка]";
+		mes "А под видами...";
+		mes "я имею в виду девушек!";
+		mes "Ти-хи-хи~";
+	}
+	else {
+		mes "[Девочка]";
+		mes "Да и парни здесь";
+		mes "вовсе не дурны собой~";
+	}
+	close;
+}
+
+// Generic Luoyang NPCs
+//============================================================
+louyang,297,167,2	script	Muscular Woman#lou	815,{
+	if (Sex == SEX_FEMALE) {
+		mes "[Чжи Цин Ли]";
+		mes "Все члены Девичьего дворца, включая меня и нашу госпожу, — женщины.";
+		next;
+		mes "[Чжи Цин Ли]";
+		mes "В последнее время нам трудно набирать новых учениц, поэтому я пришла сюда поискать женщин, желающих присоединиться к нам.";
+		emotion ET_THINK;
+		close;
+	}
+	mes "[Чжи Цин Ли]";
+	mes "...";
+	next;
+	mes "[Чжи Цин Ли]";
+	mes "...";
+	mes "......";
+	next;
+	mes "[Чжи Цин Ли]";
+	mes "Оставьте меня,";
+	mes "пожалуйста, я занята.";
+	close;
+}
+
+louyang,274,136,4	script	Powerful-looking guy#lou	819,{
+	mes "[Акиира]";
+	mes "Я тренирую свой «Коготь Дракона». Мне нужны не только сила кулаков, но и духовная закалка.";
+	next;
+	mes "[Акиира]";
+	mes "Каждое боевое искусство требует духовной тренировки, ведь разум управляет телом.";
+	mes "Если ты закалил дух, то легко";
+	mes "задействуешь любую часть тела!";
+	next;
+	mes "[Акиира]";
+	mes "Если задумываешься";
+	mes "об изучении боевых искусств, сперва обрети знание, а уж потом";
+	mes "бросайся в физические";
+	mes "тренировки.";
+	next;
+	mes "[Акиира]";
+	mes "Изучай боевые искусства";
+	mes "и размышляй о жизненных истинах. Сперва нужно обрести покой души — только тогда можно надеяться укротить разум и тело.";
+	close;
+}
+
+louyang,276,136,4	script	Fist master#lou	819,{
+	mes "[Чжианг Сяу Цзи]";
+	mes "Наконец-то...";
+	mes "Я постиг";
+	mes "«Коготь Дракона»!";
+	next;
+	mes "[Чжианг Сяу Цзи]";
+	mes "Хотя в этой технике всего восемь базовых шагов, мне пришлось изучить историю этого искусства и медитировать, сосредоточившись на духовном росте,";
+	mes "целых три года.";
+	next;
+	mes "[Чжианг Сяу Цзи]";
+	mes "Лишь после этого мастер наконец начал давать мне физическую подготовку, чтобы я мог применять восемь шагов Когтя Дракона. Я посвятил этому искусству тридцать лет.";
+	next;
+	mes "[Чжианг Сяу Цзи]";
+	mes "Я горжусь тем, что постиг это искусство на десять лет раньше, чем ожидал. Теперь мне нужно изучить эту форму и совершенствовать её, исправляя слабые стороны и укрепляя сильные.";
+	next;
+	mes "[Чжианг Сяу Цзи]";
+	mes "Думаю, на это уйдёт около десяти лет. Но меня это ничуть не тяготит.";
+	next;
+	mes "[Чжианг Сяу Цзи]";
+	mes "Постигая боевое искусство, нельзя спешить и выучить всё за короткий срок. Это невозможно! Да к тому же в этом нет сути искусства...";
+	close;
+}
+
+louyang,276,133,0	script	Trainee#1lou::LouTrainee	819,{
+	mes "[Ученик]";
+	mes "Йи-яп~!";
+	mes "Та-а-а-а~~!!";
+	mes "Хоо~.";
+	close;
+}
+
+louyang,276,131,0	script	Trainee#2lou	819,{
+	mes "[Ученик]";
+	mes "Та! Та! Та!";
+	mes "Та-а-а-а~~!!";
+	mes "Швууууууу~";
+	close;
+}
+
+louyang,276,129,0	script	Trainee#3lou	819,{
+	mes "[Ученик]";
+	mes "Си!";
+	mes "Ая!!";
+	close;
+}
+
+louyang,274,133,0	script	Trainee#4lou	819,{
+	mes "[Ученик]";
+	mes "Дэрг!";
+	mes "Дэрг!";
+	mes "Шваа--!";
+	close;
+}
+
+louyang,274,131,0	script	Trainee#5lou	819,{
+	mes "[Ученик]";
+	mes "Я! Я! Я!";
+	mes "Та-а-а-а~~!!";
+	mes "Ватааааааа!";
+	close;
+}
+
+louyang,274,129,0	script	Trainee#6lou	819,{
+	mes "[Ученик]";
+	mes "Йи-яп~!";
+	mes "Та-а-а-а~~!!";
+	mes "Хоо~";
+	close;
+}
+
+louyang,278,133,0	duplicate(LouTrainee)	Trainee#7lou	819
+louyang,278,131,0	duplicate(LouTrainee)	Trainee#8lou	819
+louyang,278,129,0	duplicate(LouTrainee)	Trainee#9lou	819
+louyang,272,133,0	duplicate(LouTrainee)	Trainee#10lou	819
+louyang,272,131,0	duplicate(LouTrainee)	Trainee#11lou	819
+louyang,272,129,0	duplicate(LouTrainee)	Trainee#12lou	819
+
+// Luoyang Viewing Tower
+//============================================================
+lou_in01,25,23,5	script	Friendly Looking Lady#lo	817,{
+	mes "[Хун Мяо]";
+	mes "Добро пожаловать.";
+	next;
+	mes "[Хун Мяо]";
+	mes "Это подъёмник на Смотровую башню. Мы предлагаем безопасную и быструю доставку за умеренную плату. Не желаете воспользоваться?";
+	next;
+	switch(select("Расскажите.:Да.:Как-нибудь в другой раз.")) {
+	case 1:
+		mes "[Хун Мяо]";
+		mes "После множества предложений и просьб, отправленных в туристическое бюро Лояна, была построена Смотровая башня, чтобы туристы могли любоваться видами.";
+		next;
+		mes "[Хун Мяо]";
+		mes "Из-за особенностей лояндского рельефа трудно в полной мере насладиться захватывающими видами, которыми щедра наша земля.";
+		next;
+		mes "[Хун Мяо]";
+		mes "На башню можно подняться на этом подъёмнике. Быстрая и безопасная доставка стоит 500 зени с человека.";
+		close;
+	case 2:
+		if (Zeny < 500) {
+			mes "[Хун Мяо]";
+			mes "Прошу прощения, но у вас недостаточно зени. Надеюсь, вы заглянете позже и насладитесь Смотровой башней. Доброго дня.";
+			close;
+		}
+		mes "[Хун Мяо]";
+		mes "Благодарим за визит.";
+		mes "Мы стараемся предоставить вам лучший сервис.";
+		mes "Приходите ещё.";
+		next;
+		set Zeny, Zeny-500;
+		warp "lou_in01",17,19;
+		end;
+	case 3:
+		mes "[Хун Мяо]";
+		mes "Приходите";
+		mes "позже.";
+		mes "Доброго дня.";
+		close;
+	}
+}
+
+louyang,84,254,0	script	Exit#lou	111,{
+	mes "^3355FFЗдесь стоит некое спусковое приспособление.";
+	mes "Воспользоваться им?^000000";
+	next;
+	if (select("Да.:Нет.") == 1) {
+		if (rand(1,100) == 34) {
+			percentheal -99,0;
+			warp "louyang",86,269;
+			mapannounce "louyang",""+strnpcinfo(0)+" : О боги, я пааааааааааааадаю~~!!!!",bc_map;
+		}
+		else {
+			warp "lou_in01",10,18;
+		}
+		end;
+	}
+	close;
+}
+
+//============================================================
+// Old changelog
+//============================================================
+//= Originally made for Vidar
+//= 1.2 Added official warp NPC's
+//= 1.3 Fixed gramatical errors. (Like wtf's with the weird
+//=     texts celest? xD)
+//= 2.0 Completely rewrote the current scripts based on iRO.
+//=     Added the 'Shouting Quest' and the 'Medicine Quest'
+//= 2.1 Optimized, made quest vars unique [Lupus]
+//= 2.1a minor fix, 2.1b Fixed Typos [Nexon]
+//= 2.2 Fixed exploits [Lupus]
+//= 2.2a Updated the color codes a little and fixed the shouting quest
+//=     to broadcast green text.
+//= 2.2b A small fix to the shout quest npc in louyang field not warping you
+//=     back up to the tower if you died or teleported out of there. [MasterOfMuppets]
+//= 2.3 A small fix, the code is so messy I can't believe I scripted it >.< [MasterOfMuppets]
+//= 2.4 Implemented a few more npcs, thanks to Prometheus for them. [MasterOfMuppets]
+//= 2.5 Implemented the Poison King quest, beware of potential bugs. [MasterOfMuppets]
+//= 2.6 Removed Duplicates [Silent]
+//= 2.6a Updated a few names with new item_db.txt names [Evera]
+//= 2.7 Split quests to quests/quests_louyang.txt [Evera]
+//= 2.7a Minor optimizations before Luoyang quests [Lupus]
+//= 2.7b Moved guides to the Guides folder. 2.7 more typos [Lupus]
+//= 2.8 Moved some quest-related NPCs to proper file. [SinSloth]
+//= 2.9 Rescripted to Aegis 10.3 Standards. [L0ne_W0lf]
+//============================================================
