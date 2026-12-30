@@ -1,0 +1,276 @@
+//===== rAthena Script ======================================= 
+//= Излюд — город (Renewal)
+//===== By: ================================================== 
+//= Masao
+//===== Current Version: ===================================== 
+//= 1.2
+//===== Compatible With: ===================================== 
+//= rAthena Project
+//===== Description: ========================================= 
+//= [Официальная конверсия]
+//= NPC города Излюд.
+//===== Additional Comments: ================================= 
+//= 1.0 Первая версия. Многие новые NPC и диалоги ещё отсутствуют. [Masao]
+//= 1.1 Приведено в соответствие с официальным скриптом. [Euphy]
+//= 1.2 Добавлены телепортер каналов и дубликаты Излюда. [Euphy]
+//============================================================
+
+// Излюд
+//============================================================
+izlude,197,205,1	duplicate(Sailor_izlude)	Моряк#izlude	4W_SAILOR
+izlude_a,197,205,1	duplicate(Sailor_izlude)	Моряк#izlude_a	4W_SAILOR
+izlude_b,197,205,1	duplicate(Sailor_izlude)	Моряк#izlude_b	4W_SAILOR
+izlude_c,197,205,1	duplicate(Sailor_izlude)	Моряк#izlude_c	4W_SAILOR
+izlude_d,197,205,1	duplicate(Sailor_izlude)	Моряк#izlude_d	4W_SAILOR
+
+izlude,71,92,2	duplicate(Bonne_izlude)	Бонн#izlude	4_F_01
+izlude_a,71,92,2	duplicate(Bonne_izlude)	Бонн#izlude_a	4_F_01
+izlude_b,71,92,2	duplicate(Bonne_izlude)	Бонн#izlude_b	4_F_01
+izlude_c,71,92,2	duplicate(Bonne_izlude)	Бонн#izlude_c	4_F_01
+izlude_d,71,92,2	duplicate(Bonne_izlude)	Бонн#izlude_d	4_F_01
+
+izlude,172,215,4	duplicate(Charfri_izlude)	Шарфри#izlude	4_F_02
+izlude_a,172,215,4	duplicate(Charfri_izlude)	Шарфри#izlude_a	4_F_02
+izlude_b,172,215,4	duplicate(Charfri_izlude)	Шарфри#izlude_b	4_F_02
+izlude_c,172,215,4	duplicate(Charfri_izlude)	Шарфри#izlude_c	4_F_02
+izlude_d,172,215,4	duplicate(Charfri_izlude)	Шарфри#izlude_d	4_F_02
+
+izlude,174,164,4	duplicate(Cuskoal_izlude)	Кускоал#izlude	4_F_TELEPORTER
+izlude_a,174,164,4	duplicate(Cuskoal_izlude)	Кускоал#izlude_a	4_F_TELEPORTER
+izlude_b,174,164,4	duplicate(Cuskoal_izlude)	Кускоал#izlude_b	4_F_TELEPORTER
+izlude_c,174,164,4	duplicate(Cuskoal_izlude)	Кускоал#izlude_c	4_F_TELEPORTER
+izlude_d,174,164,4	duplicate(Cuskoal_izlude)	Кускоал#izlude_d	4_F_TELEPORTER
+
+izlude,85,103,4	duplicate(Dega_izlude)	Дега#izlude	4_M_02
+izlude_a,85,103,4	duplicate(Dega_izlude)	Дега#izlude_a	4_M_02
+izlude_b,85,103,4	duplicate(Dega_izlude)	Дега#izlude_b	4_M_02
+izlude_c,85,103,4	duplicate(Dega_izlude)	Дега#izlude_c	4_M_02
+izlude_d,85,103,4	duplicate(Dega_izlude)	Дега#izlude_d	4_M_02
+
+izlude,140,186,4	duplicate(Kylick_izlude)	Килик#izlude	4W_M_01
+izlude_a,140,186,4	duplicate(Kylick_izlude)	Килик#izlude_a	4W_M_01
+izlude_b,140,186,4	duplicate(Kylick_izlude)	Килик#izlude_b	4W_M_01
+izlude_c,140,186,4	duplicate(Kylick_izlude)	Килик#izlude_c	4W_M_01
+izlude_d,140,186,4	duplicate(Kylick_izlude)	Килик#izlude_d	4W_M_01
+
+izlude,57,159,2	duplicate(Red_izlude)	Ред#izlude	4_M_03
+izlude_a,57,159,2	duplicate(Red_izlude)	Ред#izlude_a	4_M_03
+izlude_b,57,159,2	duplicate(Red_izlude)	Ред#izlude_b	4_M_03
+izlude_c,57,159,2	duplicate(Red_izlude)	Ред#izlude_c	4_M_03
+izlude_d,57,159,2	duplicate(Red_izlude)	Ред#izlude_d	4_M_03
+
+izlude,55,159,2	duplicate(Cebalis_izlude)	Себалис#izlude	4W_M_02
+izlude_a,55,159,2	duplicate(Cebalis_izlude)	Себалис#izlude_a	4W_M_02
+izlude_b,55,159,2	duplicate(Cebalis_izlude)	Себалис#izlude_b	4W_M_02
+izlude_c,55,159,2	duplicate(Cebalis_izlude)	Себалис#izlude_c	4W_M_02
+izlude_d,55,159,2	duplicate(Cebalis_izlude)	Себалис#izlude_d	4W_M_02
+
+izlude,165,156,2	duplicate(Soldier_izlude)	Солдат#izlude	8W_SOLDIER
+izlude_a,165,156,2	duplicate(Soldier_izlude)	Солдат#izlude_a	8W_SOLDIER
+izlude_b,165,156,2	duplicate(Soldier_izlude)	Солдат#izlude_b	8W_SOLDIER
+izlude_c,165,156,2	duplicate(Soldier_izlude)	Солдат#izlude_c	8W_SOLDIER
+izlude_d,165,156,2	duplicate(Soldier_izlude)	Солдат#izlude_d	8W_SOLDIER
+
+-	script	::Guard_izlude	-1,{
+	mes "[Страж Излюда]";
+	mes "Добро пожаловать в Излюд.";
+	close;
+}
+prt_fild08,350,219,4	duplicate(Guard_izlude)	Страж#izlude	8W_SOLDIER
+prt_fild08a,350,219,4	duplicate(Guard_izlude)	Страж#izlude_a	8W_SOLDIER
+prt_fild08b,350,219,4	duplicate(Guard_izlude)	Страж#izlude_b	8W_SOLDIER
+prt_fild08c,350,219,4	duplicate(Guard_izlude)	Страж#izlude_c	8W_SOLDIER
+prt_fild08d,350,219,4	duplicate(Guard_izlude)	Страж#izlude_d	8W_SOLDIER
+
+// Телепортер каналов :: channel
+//============================================================
+function	script	F_IzludeChannel	{
+	mes "[Служащий телепорта каналов]";
+	mes "Излюд — очень оживлённое место, не так ли?";
+	mes "Я здесь, чтобы жизнь в Излюде текла плавно!";
+	mes "Я могу отправить вас в другую копию Излюда.";
+	mes "Хотите перейти в другую копию?";
+	next;
+	set .@i, select(getarg(0)+":Неважно");
+	if (.@i < 6) {
+		setarray .@maps$[1],"izlude","izlude_a","izlude_b","izlude_c","izlude_d";
+		savepoint .@maps$[.@i],128,98,1,1;
+		warp .@maps$[.@i],128,98;
+		end;
+	}
+	close;
+}
+izlude,122,105,5	script	Телепортер каналов	1_M_WIZARD,{ callfunc "F_IzludeChannel",":Перейти в копию 2:Перейти в копию 3:Перейти в копию 4:Перейти в копию 5"; }
+izlude_a,122,105,5	script	Телепортер каналов#_a	1_M_WIZARD,{ callfunc "F_IzludeChannel","Перейти в копию 1::Перейти в копию 3:Перейти в копию 4:Перейти в копию 5"; }
+izlude_b,122,105,5	script	Телепортер каналов#_b	1_M_WIZARD,{ callfunc "F_IzludeChannel","Перейти в копию 1:Перейти в копию 2::Перейти в копию 4:Перейти в копию 5"; }
+izlude_c,122,105,5	script	Телепортер каналов#_c	1_M_WIZARD,{ callfunc "F_IzludeChannel","Перейти в копию 1:Перейти в копию 2:Перейти в копию 3::Перейти в копию 5"; }
+izlude_d,122,105,5	script	Телепортер каналов#_d	1_M_WIZARD,{ callfunc "F_IzludeChannel","Перейти в копию 1:Перейти в копию 2:Перейти в копию 3:Перейти в копию 4:"; }
+
+// Говорящие NPC
+//============================================================
+izlude,143,205,7	script	Болтливый малец#iz	4_F_KID2,{
+	end;
+
+OnTimer64000:
+	npctalk "Болтливый малец : Я потратила все свои Новичковые красные микстуры. Что же мне делать?";
+	end;
+
+OnTimer72000:
+	npctalk "Болтливый малец : Где магазин?";
+	end;
+
+OnTimer136000:
+	npctalk "Болтливый малец : Дурак! Ты что, не знаешь про «окно быстрого доступа»?";
+	end;
+
+OnTimer144000:
+	npctalk "Болтливый малец : Предметы из инвентаря можно перетащить мышкой и поместить в окно быстрого доступа.";
+	end;
+
+OnTimer212000:
+	npctalk "Болтливый малец : В Академии мне дали столько всего для новичка!";
+	end;
+
+OnTimer276000:
+	npctalk "Болтливый малец : Мне даже выдали оружие и щит!";
+	end;
+
+OnTimer284000:
+	npctalk "Болтливый малец : Просто нажми <Ctrl+клавишу> и открой свою карту.";
+	end;
+
+OnTimer344000:
+	npctalk "Болтливый малец : Может, пойдёшь в Академию Криатура со мной? Я учусь сражаться у инструктора Субино!";
+	end;
+
+OnTimer348000:
+	npctalk "Болтливый малец : Академия находится на севере Излюда. Пойдёмте~!";
+	end;
+
+OnTimer416000:
+	npctalk "Болтливый малец : Это система, которая проводит тебя к нужному месту.";
+	end;
+
+OnTimer424000:
+	npctalk "Болтливый малец : В базовом меню нажми кнопку [Навигация].";
+	end;
+
+OnTimer492000:
+	npctalk "Болтливый малец : Оу, думать не хочется? Тогда набери /where в окне чата!";
+	end;
+
+OnTimer552000:
+	npctalk "Болтливый малец : В таком случае можно нажать клавишу <Enter>.";
+	end;
+
+OnTimer560000:
+	npctalk "Болтливый малец : Мы просто повторяем один и тот же диалог. Ха-ха-ха.";
+	end;
+
+OnTimer565000:
+OnInit:
+	initnpctimer;
+	end;
+}
+
+izlude_a,143,205,7	duplicate(Болтливый малец#iz)	Болтливый малец#iza	4_F_KID2
+izlude_b,143,205,7	duplicate(Болтливый малец#iz)	Болтливый малец#izb	4_F_KID2
+izlude_c,143,205,7	duplicate(Болтливый малец#iz)	Болтливый малец#izc	4_F_KID2
+izlude_d,143,205,7	duplicate(Болтливый малец#iz)	Болтливый малец#izd	4_F_KID2
+
+izlude,146,205,7	script	Болтливый странник#iz	4_M_KID1,{
+	end;
+
+OnTimer69000:
+	npctalk "Болтливый странник : Микстуры можно купить у торговцев.";
+	end;
+
+OnTimer77000:
+	npctalk "Болтливый странник : Это значок микстуры на мини-карте.";
+	end;
+
+OnTimer131000:
+	npctalk "Болтливый странник : А есть способ использовать предметы быстро?";
+	end;
+
+OnTimer141000:
+	npctalk "Болтливый странник : Окно быстрого доступа? Ячейки вверху экрана? И как им пользоваться?";
+	end;
+
+OnTimer149000:
+	npctalk "Болтливый странник : Инвентарь — это меню «предметы»? О, точно!";
+	end;
+
+OnTimer217000:
+	npctalk "Болтливый странник : У меня их целая куча?";
+	end;
+
+OnTimer281000:
+	npctalk "Болтливый странник : Что?! Мне уже пора в Академию!";
+	end;
+
+OnTimer279000:
+	npctalk "Болтливый странник : А где Излюд? В центре?";
+	end;
+
+OnTimer339000:
+	npctalk "Болтливый странник : Не знаю, что и делать.";
+	end;
+
+OnTimer349000:
+	npctalk "Болтливый странник : О, правда? Я ведь тоже хочу столько всего узнать~ Пойду с тобой!";
+	end;
+
+OnTimer411000:
+	npctalk "Болтливый странник : Навигация? А что это?";
+	end;
+
+OnTimer421000:
+	npctalk "Болтливый странник : Оу! Может, поискать сотрудника Кафры?";
+	end;
+
+OnTimer487000:
+	npctalk "Болтливый странник : Как называется этот город?";
+	end;
+
+OnTimer497000:
+	npctalk "Болтливый странник : Я не вижу в окне чата, куда вводить текст?";
+	end;
+
+OnTimer557000:
+	npctalk "Болтливый странник : Ах ты умник…";
+	end;
+
+OnTimer555000:
+	npctalk "Болтливый странник : А недавно один новичок обратился ко мне как будто «Болтливый странник»?. Ха-ха-ха.";
+	end;
+
+OnTimer565000:
+OnInit:
+	initnpctimer;
+	end;
+}
+
+izlude_a,146,205,7	duplicate(Болтливый странник#iz)	Болтливый странник#iza	4_M_KID1
+izlude_b,146,205,7	duplicate(Болтливый странник#iz)	Болтливый странник#izb	4_M_KID1
+izlude_c,146,205,7	duplicate(Болтливый странник#iz)	Болтливый странник#izc	4_M_KID1
+izlude_d,146,205,7	duplicate(Болтливый странник#iz)	Болтливый странник#izd	4_M_KID1
+
+prt_fild08,338,217,7	script	Отдыхающий странник#iz	4_F_SITDOWN,{
+	end;
+
+OnTimer60000:
+	npctalk "Отдыхающий странник : А ты знал? Если сидеть, HP и SP восстанавливаются быстрее.";
+	end;
+
+OnTimer65000:
+	npctalk "Отдыхающий странник : Сесть можно, если уровень базового навыка профессии 3 и выше. Быстрая клавиша — <INSERT>.";
+OnInit:
+	initnpctimer;
+	end;
+}
+
+prt_fild08a,338,217,7	duplicate(Отдыхающий странник#iz)	Отдыхающий странник#iza	4_F_SITDOWN
+prt_fild08b,338,217,7	duplicate(Отдыхающий странник#iz)	Отдыхающий странник#izb	4_F_SITDOWN
+prt_fild08c,338,217,7	duplicate(Отдыхающий странник#iz)	Отдыхающий странник#izc	4_F_SITDOWN
+prt_fild08d,338,217,7	duplicate(Отдыхающий странник#iz)	Отдыхающий странник#izd	4_F_SITDOWN
