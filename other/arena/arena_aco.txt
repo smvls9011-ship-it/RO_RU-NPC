@@ -1,0 +1,1784 @@
+//===== rAthena Script =======================================
+//= Скрипт арены Излюда
+//===== By: ==================================================
+//= L0ne_W0lf
+//===== Current Version: =====================================
+//= 1.5
+//===== Compatible With: =====================================
+//= rAthena Project
+//===== Description: =========================================
+//= Аколитская боевая арена Излюда
+//===== Additional Comments: =================================
+//= 1.0 First version.
+//= 1.1 Исправлены опечатки в переменных. (bugreport:4374) [L0ne_w0lf]
+//= 1.2 Обновлён 'waitingroom' для поддержки требований зени/уровня. [Kisuka]
+//= 1.3 Стандартизация меток. [Euphy]
+//= 1.4 Обновления скрипта, сняты два ограничения по уровню. [Euphy]
+//= 1.5 Добавлена GM-функция управления. [Euphy]
+//============================================================
+
+arena_room,114,102,0	script	onlyaco#arena	45,1,1,{
+OnTouch_:
+	if (BaseClass == Job_Acolyte) {
+		warp "arena_room",135,129;
+		end;
+	}
+	else {
+		mes "В этот режим допускаются только представители класса Акoлит.";
+		close;
+	}
+}
+
+arena_room,136,138,3	script	Acolyte Waiting Room	124,{
+	end;
+
+OnInit:
+	waitingroom "Одиночный, класс Акoлит",50,"Acolyte Waiting Room::OnStartArena",1,1000,10;
+	enablewaitingroomevent;
+	end;
+
+OnStartArena:
+	warpwaitingpc "force_5-1",99,12;
+	enablenpc "arena#aco";
+	disablewaitingroomevent;
+	end;
+
+OnStart:
+	enablewaitingroomevent;
+	end;
+}
+
+force_5-1,100,12,0	script	arena#aco	-1,5,5,{
+OnTouch_:
+	donpcevent "allkill#aco::OnEnable";
+	if (BaseJob == Job_Acolyte) {
+		donpcevent "arena_aco1::OnStart";
+	}
+	else {
+		donpcevent "arena_aco2::OnStart";
+	}
+	disablenpc "arena#aco";
+	end;
+}
+
+-	script	arena_aco1	-1,{
+OnStart:
+	donpcevent "Trocco#aco1::OnEnable";
+	end;
+
+OnReset_01:
+	enablenpc "force_01_02#aco";
+	enablenpc "force_02start#aco";
+	end;
+
+OnReset_02:
+	donpcevent "force_02mob#aco::OnReset";
+	enablenpc "force_02_03#aco";
+	enablenpc "force_03start#aco";
+	end;
+
+OnReset_03:
+	enablenpc "force_03_04#aco";
+	enablenpc "force_04start#aco";
+	end;
+
+OnReset_04:
+	enablenpc "force_04_05#aco";
+	enablenpc "force_05start#aco";
+	end;
+
+OnReset_05:
+	enablenpc "force_05_06#aco";
+	enablenpc "force_06start#aco";
+	end;
+
+OnReset_06:
+	enablenpc "force_06_07#aco";
+	enablenpc "force_07start#aco";
+	end;
+
+OnReset_07:
+	enablenpc "force_07_08#aco";
+	enablenpc "force_08start#aco";
+	end;
+
+OnReset_08:
+	enablenpc "force_08_09#aco";
+	enablenpc "force_09start#aco";
+	end;
+
+OnReset_09:
+	enablenpc "force_exit#aco";
+	end;
+}
+
+-	script	Trocco#aco1	-1,{
+OnEnable:
+	initnpctimer;
+	set $@arn_1,gettimetick(2);
+	end;
+
+OnTimer2000:
+	mapannounce "force_5-1","Добрый день! Я Трокко, ваш ведущий в Битве со временем для класса Акoлит!",bc_map|bc_npc;
+	end;
+
+OnTimer3000:
+	mapannounce "force_5-1","Принимайте решения обдуманно. Здесь правильный выбор — разница между победой и поражением!",bc_map|bc_npc;
+	end;
+
+OnTimer4000:
+	mapannounce "force_5-1","У вас есть 8 минут, чтобы пройти это испытание. Входите в левый вход, чтобы начать. Помните: вы движетесь по часовой стрелке, по мере прохождения этапов.",bc_map|bc_npc;
+	end;
+
+OnTimer60000:
+	if (getmapusers("force_5-1") == 0) {
+		donpcevent "Trocco#aco1::OnFailClearStage";
+	}
+	mapannounce "force_5-1","Осталось времени: 7 минут",bc_map|bc_npc;
+	end;
+
+OnTimer120000:
+	if (getmapusers("force_5-1") == 0) {
+		donpcevent "Trocco#aco1::OnFailClearStage";
+	}
+	mapannounce "force_5-1","Осталось времени: 6 минут",bc_map|bc_npc;
+	end;
+
+OnTimer180000:
+	if (getmapusers("force_5-1") == 0) {
+		donpcevent "Trocco#aco1::OnFailClearStage";
+	}
+	mapannounce "force_5-1","Осталось времени: 5 минут",bc_map|bc_npc;
+	end;
+
+OnTimer240000:
+	if (getmapusers("force_5-1") == 0) {
+		donpcevent "Trocco#aco1::OnFailClearStage";
+	}
+	mapannounce "force_5-1","Осталось времени: 4 минуты",bc_map|bc_npc;
+	end;
+
+OnTimer300000:
+	if (getmapusers("force_5-1") == 0) {
+		donpcevent "Trocco#aco1::OnFailClearStage";
+	}
+	mapannounce "force_5-1","Осталось времени: 3 минуты",bc_map|bc_npc;
+	end;
+
+OnTimer360000:
+	if (getmapusers("force_5-1") == 0) {
+		donpcevent "Trocco#aco1::OnFailClearStage";
+	}
+	mapannounce "force_5-1","Осталось времени: 2 минуты",bc_map|bc_npc;
+	end;
+
+OnTimer420000:
+	if (getmapusers("force_5-1") == 0) {
+		donpcevent "Trocco#aco1::OnFailClearStage";
+	}
+	mapannounce "force_5-1","Осталось времени: 1 минута",bc_map|bc_npc;
+	end;
+
+OnTimer480000:
+	mapannounce "force_5-1","Время вышло! Надеюсь, вы хорошо провели время!",bc_map|bc_npc;
+	end;
+
+OnTimer485000:
+OnTimer486000:
+OnTimer487000:
+OnTimer488000:
+OnTimer489000:
+OnTimer490000:
+OnTimer491000:
+OnTimer492000:
+OnTimer493000:
+OnTimer494000:
+	mapwarp "force_5-1","prt_are_in",177,86;
+	end;
+
+OnTimer495000:
+	mapwarp "force_5-1","prt_are_in",177,86;
+	donpcevent "Trocco#aco1::OnFailClearStage";
+	end;
+
+OnTimerOff:
+	stopnpctimer;
+	end;
+
+OnFailClearStage:
+	mapwarp "force_5-1","prt_are_in",177,86;
+	donpcevent "Trocco#aco1::OnTimerOff";
+	//donpcevent "arena_aco1::OnReset";
+	donpcevent "Acolyte Waiting Room::OnStart";
+	end;
+
+On01_Start:
+	mapannounce "force_5-1","Задание: уничтожьте все Красные растения!",bc_map|bc_npc;
+	end;
+
+On01_End:
+	mapannounce "force_5-1","Северный выход открыт!",bc_map|bc_npc;
+	end;
+
+On02_Start:
+	mapannounce "force_5-1","Задание: убейте не менее 10 Дропсов!",bc_map|bc_npc;
+	end;
+
+On02_End:
+	mapannounce "force_5-1","Северный выход открыт!",bc_map|bc_npc;
+	end;
+
+On03_Start:
+	mapannounce "force_5-1","Задание: истребите всех Зомби!",bc_map|bc_npc;
+	end;
+
+On03_End:
+	mapannounce "force_5-1","Восточный выход открыт!",bc_map|bc_npc;
+	end;
+
+On04_Start:
+	mapannounce "force_5-1","В знак уважения мы восстановим часть ваших HP и SP. Теперь — в следующую комнату! Вперёд, вперёд, вперёд!!",bc_map|bc_npc;
+	end;
+
+On05_Start:
+	mapannounce "force_5-1","Задание: уничтожьте всех Орков-зомби!",bc_map|bc_npc;
+	end;
+
+On05_End:
+	mapannounce "force_5-1","Южный выход открыт!",bc_map|bc_npc;
+	end;
+
+On06_Start:
+	mapannounce "force_5-1","Задание: доберитесь до южного выхода, уклоняясь от Гидр!",bc_map|bc_npc;
+	end;
+
+On07_Start:
+	mapannounce "force_5-1","Задание: убейте всех Скелетов-лучников и Солдат-поджигателей!",bc_map|bc_npc;
+	end;
+
+On07_End:
+	mapannounce "force_5-1","Западный выход открыт!",bc_map|bc_npc;
+	end;
+
+On08_Start:
+	mapannounce "force_5-1","Задание: бой с боссом. Пожалуйста, следуйте в комнату на севере!",bc_map|bc_npc;
+	end;
+
+On09_Start:
+	mapannounce "force_5-1","Задание: убейте Зомби-заключённых, Скелетов-заключённых и Зомби-войска!",bc_map|bc_npc;
+	end;
+
+On09_End:
+	mapannounce "force_5-1","Босс повержен! Северный выход открыт. Спасибо.",bc_map|bc_npc;
+	end;
+}
+
+force_5-1,40,26,0	script	force_01start#aco	-1,1,1,{
+OnTouch_:
+	donpcevent "force_01mob#aco::OnEnable";
+	disablenpc "force_01start#aco";
+	end;
+}
+
+-	script	force_01mob#aco	-1,{
+OnEnable:
+	donpcevent "Trocco#aco1::On01_Start";
+	monster "force_5-1",22,29,"Красное растение",1078,1,"force_01mob#aco::OnMyMobDead";
+	monster "force_5-1",29,29,"Красное растение",1078,1,"force_01mob#aco::OnMyMobDead";
+	monster "force_5-1",29,22,"Красное растение",1078,1,"force_01mob#aco::OnMyMobDead";
+	monster "force_5-1",22,22,"Красное растение",1078,1,"force_01mob#aco::OnMyMobDead";
+	monster "force_5-1",25,25,"Красное растение",1078,1,"force_01mob#aco::OnMyMobDead";
+	end;
+
+OnReset:
+	killmonster "force_5-1","force_01mob#aco::OnMyMobDead";
+	end;
+
+OnMyMobDead:
+	if (mobcount("force_5-1","force_01mob#aco::OnMyMobDead") < 1) {
+		donpcevent "Trocco#aco1::On01_End";
+		donpcevent "arena_aco1::OnReset_01";
+	}
+	end;
+}
+
+force_5-1,25,69,0	script	force_02start#aco	-1,1,1,{
+OnTouch_:
+	set $@drop_gate,0;
+	donpcevent "force_02mob#aco::OnEnable";
+	disablenpc "force_02start#aco";
+	end;
+}
+
+-	script	force_02mob#aco	-1,{
+OnEnable:
+	donpcevent "Trocco#aco1::On02_Start";
+	areamonster "force_5-1",22,69,29,130,"Дропс",1572,20,"force_02mob#aco::OnMyMobDead";
+	end;
+
+OnReset:
+	killmonster "force_5-1","force_02mob#aco::OnMyMobDead";
+	end;
+
+OnMyMobDead:
+	if ((mobcount("force_5-1","force_02mob#aco::OnMyMobDead") < 11) && ($@drop_gate == 0)) {
+		set $@drop_gate,1;
+		donpcevent "Trocco#aco1::On02_End";
+		donpcevent "arena_aco1::OnReset_02";
+	}
+	end;
+}
+
+force_5-1,25,159,0	script	force_03start#aco	-1,1,1,{
+OnTouch_:
+	donpcevent "force_03mob#aco::OnEnable";
+	disablenpc "force_03start#aco";
+}
+
+-	script	force_03mob#aco	-1,{
+OnEnable:
+	donpcevent "Trocco#aco1::On03_Start";
+	areamonster "force_5-1",9,157,41,190,"Зомби",1394,10,"force_03mob#aco::OnMyMobDead";
+	end;
+
+OnReset:
+	killmonster "force_5-1","force_03mob#aco::OnMyMobDead";
+	end;
+
+OnMyMobDead:
+	if (mobcount("force_5-1","force_03mob#aco::OnMyMobDead") < 1) {
+		donpcevent "Trocco#aco1::On03_End";
+		donpcevent "arena_aco1::OnReset_03";
+	}
+	end;
+}
+
+force_5-1,69,174,0	script	force_04start#aco	-1,1,1,{
+OnTouch_:
+	donpcevent "Trocco#aco1::On04_Start";
+	donpcevent "arena_aco1::OnReset_04";
+	percentheal 50,50;
+	disablenpc "force_04start#aco";
+	end;
+}
+
+force_5-1,159,174,0	script	force_05start#aco	-1,1,1,{
+OnTouch_:
+	donpcevent "force_05mob#aco::OnEnable";
+	disablenpc "force_05start#aco";
+	end;
+}
+
+-	script	force_05mob#aco	-1,{
+OnEnable:
+	donpcevent "Trocco#aco1::On05_Start";
+	areamonster "force_5-1",159,157,187,190,"Орк-зомби",1463,8,"force_05mob#aco::OnMyMobDead";
+	end;
+
+OnReset:
+	killmonster "force_5-1","force_05mob#aco::OnMyMobDead";
+	end;
+
+OnMyMobDead:
+	if (mobcount("force_5-1","force_05mob#aco::OnMyMobDead") < 1) {
+		donpcevent "Trocco#aco1::On05_End";
+		donpcevent "arena_aco1::OnReset_05";
+	}
+	end;
+}
+
+force_5-1,174,130,0	script	force_06start#aco	-1,1,1,{
+OnTouch_:
+	donpcevent "force_06mob#aco::OnEnable";
+	donpcevent "arena_aco1::OnReset_06";
+	disablenpc "force_06start#aco";
+	end;
+}
+
+-	script	force_06mob#aco	-1,{
+OnEnable:
+	donpcevent "Trocco#aco1::On06_Start";
+	monster "force_5-1",170,124,"Гидра",1579,1,"force_06mob#aco::OnMyMobDead";
+	monster "force_5-1",170,121,"Гидра",1579,1,"force_06mob#aco::OnMyMobDead";
+	monster "force_5-1",173,116,"Гидра",1579,1,"force_06mob#aco::OnMyMobDead";
+	monster "force_5-1",175,113,"Гидра",1579,1,"force_06mob#aco::OnMyMobDead";
+	monster "force_5-1",175,110,"Гидра",1579,1,"force_06mob#aco::OnMyMobDead";
+	monster "force_5-1",170,106,"Гидра",1579,1,"force_06mob#aco::OnMyMobDead";
+	monster "force_5-1",173,106,"Гидра",1579,1,"force_06mob#aco::OnMyMobDead";
+	monster "force_5-1",176,106,"Гидра",1579,1,"force_06mob#aco::OnMyMobDead";
+	monster "force_5-1",179,106,"Гидра",1579,1,"force_06mob#aco::OnMyMobDead";
+	monster "force_5-1",174,100,"Гидра",1579,1,"force_06mob#aco::OnMyMobDead";
+	monster "force_5-1",174,96,"Гидра",1579,1,"force_06mob#aco::OnMyMobDead";
+	monster "force_5-1",174,92,"Гидра",1579,1,"force_06mob#aco::OnMyMobDead";
+	monster "force_5-1",174,88,"Гидра",1579,1,"force_06mob#aco::OnMyMobDead";
+	monster "force_5-1",170,80,"Гидра",1579,1,"force_06mob#aco::OnMyMobDead";
+	monster "force_5-1",173,80,"Гидра",1579,1,"force_06mob#aco::OnMyMobDead";
+	monster "force_5-1",176,80,"Гидра",1579,1,"force_06mob#aco::OnMyMobDead";
+	monster "force_5-1",179,80,"Гидра",1579,1,"force_06mob#aco::OnMyMobDead";
+	end;
+
+OnReset:
+	killmonster "force_5-1","force_06mob#aco::OnMyMobDead";
+	end;
+
+OnMyMobDead:
+	end;
+}
+
+force_5-1,174,40,0	script	force_07start#aco	-1,1,1,{
+OnTouch_:
+	donpcevent "force_07mob#aco::OnEnable";
+	disablenpc "force_07start#aco";
+}
+
+-	script	force_07mob#aco	-1,{
+OnEnable:
+	donpcevent "Trocco#aco1::On07_Start";
+	monster "force_5-1",170,32,"Скелет-лучник",1420,1,"force_07mob#aco::OnMyMobDead";
+	monster "force_5-1",184,23,"Скелет-лучник",1420,1,"force_07mob#aco::OnMyMobDead";
+	monster "force_5-1",165,9,"Скелет-лучник",1420,1,"force_07mob#aco::OnMyMobDead";
+	monster "force_5-1",184,15,"Солдат-поджигатель",1523,1,"force_07mob#aco::OnMyMobDead";
+	monster "force_5-1",189,23,"Солдат-поджигатель",1523,1,"force_07mob#aco::OnMyMobDead";
+	end;
+
+OnReset:
+	killmonster "force_5-1","force_07mob#aco::OnMyMobDead";
+	end;
+
+OnMyMobDead:
+	if (mobcount("force_5-1","force_07mob#aco::OnMyMobDead") < 1) {
+		donpcevent "Trocco#aco1::On07_End";
+		donpcevent "arena_aco1::OnReset_07";
+	}
+	end;
+}
+
+force_5-1,132,26,0	script	force_08start#aco	-1,1,1,{
+OnTouch_:
+	percentheal 50,50;
+	donpcevent "Trocco#aco1::On08_Start";
+	donpcevent "arena_aco1::OnReset_08";
+	disablenpc "force_08start#aco";
+	end;
+}
+
+force_5-1,99,82,0	script	force_09start#aco	-1,1,1,{
+OnTouch_:
+	donpcevent "Trocco#aco1::On09_Start";
+	donpcevent "force_09mob#aco::OnEnable";
+	disablenpc "force_09start#aco";
+	end;
+}
+
+-	script	force_09mob#aco	-1,{
+OnEnable:
+	monster "force_5-1",rand(88,111),rand(89,110),"Зомби-заключённый",1480,1,"force_09mob#aco::OnMyMobDead";
+	monster "force_5-1",rand(88,111),rand(89,110),"Скелет-заключённый",1479,1,"force_09mob#aco::OnMyMobDead";
+	areamonster "force_5-1",88,89,111,110,"Зомби",1394,4,"force_09mob#aco::OnMyMobDead";
+	end;
+
+OnReset:
+	killmonster "force_5-1","force_09mob#aco::OnMyMobDead";
+	end;
+
+OnMyMobDead:
+	if (mobcount("force_5-1","force_09mob#aco::OnMyMobDead") < 1) {
+		donpcevent "Trocco#aco1::On09_End";
+		set $@arn_2,gettimetick(2);
+		donpcevent "arena_aco1::OnReset_09";
+	}
+	end;
+}
+
+-	script	arena_aco2	-1,{
+OnStart:
+	donpcevent "Trocco#aco2::OnEnable";
+	end;
+
+OnReset_01:
+	enablenpc "force_01_02#aco";
+	enablenpc "force_02start#pri";
+	end;
+
+OnReset_02:
+	donpcevent "force_02mob#pri::OnReset";
+	enablenpc "force_02_03#aco";
+	enablenpc "force_03start#pri";
+	end;
+
+OnReset_03:
+	enablenpc "force_03_04#aco";
+	enablenpc "force_04start#pri";
+	end;
+
+OnReset_04:
+	enablenpc "force_04_05#aco";
+	enablenpc "force_05start#pri";
+	end;
+
+OnReset_05:
+	enablenpc "force_05_06#aco";
+	enablenpc "force_06start#pri";
+	end;
+
+OnReset_06:
+	enablenpc "force_06_07#aco";
+	enablenpc "force_07start#pri";
+	end;
+
+OnReset_07:
+	enablenpc "force_07_08#aco";
+	enablenpc "force_08start#pri";
+	end;
+
+OnReset_08:
+	enablenpc "force_08_09#aco";
+	enablenpc "force_09start#pri";
+	end;
+
+OnReset_09:
+	enablenpc "force_exit#aco";
+}
+
+-	script	Trocco#aco2	-1,{
+OnEnable:
+	initnpctimer;
+	set $@arn_1,gettimetick(2);
+	end;
+
+OnTimer2000:
+	mapannounce "force_5-1","Добрый день! Я Трокко, ваш ведущий в Битве со временем для класса Акoлит!",bc_map|bc_npc;
+	end;
+
+OnTimer3000:
+	mapannounce "force_5-1","Принимайте решения обдуманно. Здесь правильный выбор — разница между победой и поражением!",bc_map|bc_npc;
+	end;
+
+OnTimer4000:
+	mapannounce "force_5-1","У вас есть 8 минут, чтобы пройти это испытание. Входите в левый вход, чтобы начать. Помните: вы движетесь по часовой стрелке, по мере прохождения этапов.",bc_map|bc_npc;
+	end;
+
+OnTimer60000:
+	if (getmapusers("force_5-1") == 0) {
+		donpcevent "Trocco#aco2::OnFailClearStage";
+	}
+	mapannounce "force_5-1","Осталось времени: 7 минут",bc_map|bc_npc;
+	end;
+
+OnTimer120000:
+	if (getmapusers("force_5-1") == 0) {
+		donpcevent "Trocco#aco2::OnFailClearStage";
+	}
+	mapannounce "force_5-1","Осталось времени: 6 минут",bc_map|bc_npc;
+	end;
+
+OnTimer180000:
+	if (getmapusers("force_5-1") == 0) {
+		donpcevent "Trocco#aco2::OnFailClearStage";
+	}
+	mapannounce "force_5-1","Осталось времени: 5 минут",bc_map|bc_npc;
+	end;
+
+OnTimer240000:
+	if (getmapusers("force_5-1") == 0) {
+		donpcevent "Trocco#aco2::OnFailClearStage";
+	}
+	mapannounce "force_5-1","Осталось времени: 4 минуты",bc_map|bc_npc;
+	end;
+
+OnTimer300000:
+	if (getmapusers("force_5-1") == 0) {
+		donpcevent "Trocco#aco2::OnFailClearStage";
+	}
+	mapannounce "force_5-1","Осталось времени: 3 минуты",bc_map|bc_npc;
+	end;
+
+OnTimer360000:
+	if (getmapusers("force_5-1") == 0) {
+		donpcevent "Trocco#aco2::OnFailClearStage";
+	}
+	mapannounce "force_5-1","Осталось времени: 2 минуты",bc_map|bc_npc;
+	end;
+
+OnTimer420000:
+	if (getmapusers("force_5-1") == 0) {
+		donpcevent "Trocco#aco2::OnFailClearStage";
+	}
+	mapannounce "force_5-1","Осталось времени: 1 минута",bc_map|bc_npc;
+	end;
+
+OnTimer480000:
+	mapannounce "force_5-1","Время вышло! Надеюсь, вы хорошо провели время!",bc_map|bc_npc;
+	end;
+
+OnTimer485000:
+OnTimer486000:
+OnTimer487000:
+OnTimer488000:
+OnTimer489000:
+OnTimer490000:
+OnTimer491000:
+OnTimer492000:
+OnTimer493000:
+OnTimer494000:
+	mapwarp "force_5-1","prt_are_in",177,86;
+	end;
+
+OnTimer495000:
+	mapwarp "force_5-1","prt_are_in",177,86;
+	donpcevent "Trocco#aco2::OnFailClearStage";
+	end;
+
+OnTimerOff:
+	stopnpctimer;
+	end;
+
+OnFailClearStage:
+	mapwarp "force_5-1","prt_are_in",177,86;
+	donpcevent "Trocco#aco2::OnTimerOff";
+	//donpcevent "arena_aco2::OnReset";
+	donpcevent "Acolyte Waiting Room::OnStart";
+	end;
+
+On01_Start:
+	mapannounce "force_5-1","Задание: убейте всех Зомби!",bc_map|bc_npc;
+	end;
+
+On01_End:
+	mapannounce "force_5-1","Северный выход открыт!",bc_map|bc_npc;
+	end;
+
+On02_Start:
+	mapannounce "force_5-1","Задание: одолейте всех монстров!",bc_map|bc_npc;
+	end;
+
+On02_End:
+	mapannounce "force_5-1","Северный выход открыт!",bc_map|bc_npc;
+	end;
+
+On03_Start:
+	mapannounce "force_5-1","Задание: уничтожьте все Красные растения!",bc_map|bc_npc;
+	end;
+
+On03_End:
+	mapannounce "force_5-1","Восточный выход открыт!",bc_map|bc_npc;
+	end;
+
+On04_Start:
+	mapannounce "force_5-1","Задание: уничтожьте всех монстров!",bc_map|bc_npc;
+	end;
+
+On04_End:
+	mapannounce "force_5-1","Восточный выход открыт!",bc_map|bc_npc;
+	end;
+
+On05_Start:
+	mapannounce "force_5-1","Задание: одолейте Гаргулью!",bc_map|bc_npc;
+	end;
+
+On05_End:
+	mapannounce "force_5-1","Южный выход открыт!",bc_map|bc_npc;
+	end;
+
+On06_Start:
+	mapannounce "force_5-1","Задание: убейте всех Кхалицбургов!",bc_map|bc_npc;
+	end;
+
+On06_End:
+	mapannounce "force_5-1","Южный выход открыт!",bc_map|bc_npc;
+	end;
+
+On07_Start:
+	mapannounce "force_5-1","Задание: убейте 1 Древнюю мумию!",bc_map|bc_npc;
+	end;
+
+On07_End:
+	mapannounce "force_5-1","Западный выход открыт!",bc_map|bc_npc;
+	end;
+
+On08_Start:
+	mapannounce "force_5-1","Настало время боя с боссом. Пожалуйста, пройдите на север, в следующую комнату...",bc_map|bc_npc;
+	end;
+
+On09_Start:
+	mapannounce "force_5-1","Задание: одолейте монстра-босса!",bc_map|bc_npc;
+	end;
+
+On09_End:
+	mapannounce "force_5-1","Босс повержен! Северный выход открыт! Спасибо.",bc_map|bc_npc;
+	end;
+}
+
+force_5-1,40,26,0	script	force_01start#pri	-1,1,1,{
+OnTouch_:
+	donpcevent "force_01mob#pri::OnEnable";
+	disablenpc "force_01start#pri";
+	end;
+}
+
+-	script	force_01mob#pri	-1,{
+OnEnable:
+	donpcevent "Trocco#aco2::On01_Start";
+	areamonster "force_5-1",13,9,38,41,"Зомби",1394,10,"force_01mob#pri::OnMyMobDead";
+	end;
+
+OnReset:
+	killmonster "force_5-1","force_01mob#pri::OnMyMobDead";
+	end;
+
+OnMyMobDead:
+	if (mobcount("force_5-1","force_01mob#pri::OnMyMobDead") < 1) {
+		donpcevent "Trocco#aco2::On01_End";
+		donpcevent "arena_aco2::OnReset_01";
+	}
+	end;
+}
+
+force_5-1,25,69,0	script	force_02start#pri	-1,1,1,{
+OnTouch_:
+	if (BaseLevel < 70) {
+		donpcevent "force_02mob#pri::OnOn1";
+	}
+	else {
+		donpcevent "force_02mob#pri::OnOn2";
+	}
+	disablenpc "force_02start#pri";
+	end;
+}
+
+-	script	force_02mob#pri	-1,{
+OnOn1:
+	donpcevent "Trocco#aco2::On02_Start";
+	areamonster "force_5-1",22,69,29,130,"Орк-скелет",1462,5,"force_02mob#pri::OnMyMobDead";
+	end;
+
+OnOn2:
+	donpcevent "Trocco#aco2::On02_Start";
+	areamonster "force_5-1",22,69,29,130,"Вурдалак",1423,5,"force_02mob#pri::OnMyMobDead";
+	end;
+
+OnReset:
+	killmonster "force_5-1","force_02mob#pri::OnMyMobDead";
+	end;
+
+OnMyMobDead:
+	if (mobcount("force_5-1","force_02mob#pri::OnMyMobDead") < 1) {
+		donpcevent "Trocco#aco2::On02_End";
+		donpcevent "arena_aco2::OnReset_02";
+	}
+	end;
+}
+
+force_5-1,25,159,0	script	force_03start#pri	-1,1,1,{
+OnTouch_:
+	donpcevent "force_03mob#pri::OnEnable";
+	disablenpc "force_03start#pri";
+	end;
+}
+
+-	script	force_03mob#pri	-1,{
+OnEnable:
+	donpcevent "Trocco#aco2::On03_Start";
+	areamonster "force_5-1",14,163,37,185,"Красное растение",1078,5,"force_03mob#pri::OnMyMobDead";
+	end;
+
+OnReset:
+	killmonster "force_5-1","force_03mob#pri::OnMyMobDead";
+	end;
+
+OnMyMobDead:
+	if (mobcount("force_5-1","force_03mob#pri::OnMyMobDead") < 1) {
+		donpcevent "Trocco#aco2::On03_End";
+		donpcevent "arena_aco2::OnReset_03";
+	}
+	end;
+}
+
+force_5-1,69,174,0	script	force_04start#pri	-1,1,1,{
+OnTouch_:
+	if (BaseLevel < 90) {
+		donpcevent "force_04mob#pri::OnOn1";
+	}
+	else {
+		donpcevent "force_04mob#pri::OnOn2";
+	}
+	disablenpc "force_04start#pri";
+	end;
+}
+
+-	script	force_04mob#pri	-1,{
+OnOn1:
+	donpcevent "Trocco#aco2::On04_Start";
+	monster "force_5-1",rand(71,130),rand(170,178),"Злой друид",1435,1,"force_04mob#pri::OnMyMobDead";
+	monster "force_5-1",rand(71,130),rand(170,178),"Wrath",1475,1,"force_04mob#pri::OnMyMobDead";
+	monster "force_5-1",rand(71,130),rand(170,178),"Зомби-заключённый",1480,1,"force_04mob#pri::OnMyMobDead";
+	monster "force_5-1",rand(71,130),rand(170,178),"Скелет-заключённый",1479,1,"force_04mob#pri::OnMyMobDead";
+	end;
+
+OnOn2:
+	donpcevent "Trocco#aco2::On04_Start";
+	areamonster "force_5-1",71,170,130,178,"Злой друид",1435,2,"force_04mob#pri::OnMyMobDead";
+	areamonster "force_5-1",71,170,130,178,"Wrath",1475,2,"force_04mob#pri::OnMyMobDead";
+	areamonster "force_5-1",71,170,130,178,"Зомби-заключённый",1480,2,"force_04mob#pri::OnMyMobDead";
+	monster "force_5-1",rand(71,130),rand(170,178),"Скелет-заключённый",1479,1,"force_04mob#pri::OnMyMobDead";
+	end;
+
+OnReset:
+	killmonster "force_5-1","force_04mob#pri::OnMyMobDead";
+	end;
+
+OnMyMobDead:
+	if (mobcount("force_5-1","force_04mob#pri::OnMyMobDead") < 1) {
+		donpcevent "Trocco#aco2::On04_End";
+		donpcevent "arena_aco2::OnReset_04";
+	}
+	end;
+}
+
+force_5-1,159,174,0	script	force_05start#pri	-1,1,1,{
+OnTouch_:
+	donpcevent "force_05mob#pri::OnEnable";
+	if (BaseLevel < 70) {
+		donpcevent "force_05ex#pri::OnOn1";
+	}
+	else {
+		donpcevent "force_05ex#pri::OnOn2";
+	}
+	disablenpc "force_05start#pri";
+	end;
+}
+
+-	script	force_05ex#pri	-1,{
+OnOn1:
+	areamonster "force_5-1",161,159,187,190,"Гидра",1579,10,"force_05ex#pri::OnMyMobDead";
+	end;
+
+OnOn2:
+	areamonster "force_5-1",161,159,187,190,"Пеномена",1441,10,"force_05ex#pri::OnMyMobDead";
+	end;
+
+OnReset:
+	killmonster "force_5-1","force_05ex#pri::OnMyMobDead";
+	end;
+
+OnMyMobDead:
+	end;
+}
+
+-	script	force_05mob#pri	-1,{
+OnEnable:
+	donpcevent "Trocco#aco2::On05_Start";
+	areamonster "force_5-1",161,159,187,190,"Гаргулья",1597,4,"force_05mob#pri::OnMyMobDead";
+	end;
+
+OnReset:
+	killmonster "force_5-1","force_05mob#pri::OnMyMobDead";
+	end;
+
+OnMyMobDead:
+	if (mobcount("force_5-1","force_05mob#pri::OnMyMobDead") < 1) {
+		donpcevent "force_05ex#pri::OnReset";
+		donpcevent "Trocco#aco2::On05_End";
+		donpcevent "arena_aco2::OnReset_05";
+	}
+	end;
+}
+
+force_5-1,174,130,0	script	force_06start#pri	-1,1,1,{
+OnTouch_:
+	donpcevent "force_06ex#pri::OnEnable";
+	if (BaseLevel < 70) {
+		donpcevent "force_06mob#pri::OnOn1";
+	}
+	else if (BaseLevel < 80) {
+		donpcevent "force_06mob#pri::OnOn2";
+	}
+	else {
+		donpcevent "force_06mob#pri::OnOn3";
+	}
+	disablenpc "force_06start#pri";
+	end;
+}
+
+-	script	force_06ex#pri	-1,{
+OnEnable:
+	areamonster "force_5-1",170,67,178,131,"Пермитер",1314,5,"force_06ex#pri::OnMyMobDead";
+	end;
+
+OnReset:
+	killmonster "force_5-1","force_06ex#pri::OnMyMobDead";
+	end;
+
+OnMyMobDead:
+	end;
+}
+
+-	script	force_06mob#pri	-1,{
+OnOn1:
+	donpcevent "Trocco#aco2::On06_Start";
+	monster "force_5-1",rand(170,178),rand(67,131),"Кхалицбург",1438,1,"force_06mob#pri::OnMyMobDead";
+	end;
+
+OnOn2:
+	donpcevent "Trocco#aco2::On06_Start";
+	areamonster "force_5-1",170,67,178,131,"Кхалицбург",1438,2,"force_06mob#pri::OnMyMobDead";
+	end;
+
+OnOn3:
+	donpcevent "Trocco#aco2::On06_Start";
+	areamonster "force_5-1",170,67,178,131,"Кхалицбург",1438,4,"force_06mob#pri::OnMyMobDead";
+	end;
+
+OnReset:
+	killmonster "force_5-1","force_06mob#pri::OnMyMobDead";
+	end;
+
+OnMyMobDead:
+	if (mobcount("force_5-1","force_06mob#pri::OnMyMobDead") < 1) {
+		donpcevent "force_06ex#pri::OnReset";
+		donpcevent "Trocco#aco2::On06_End";
+		donpcevent "arena_aco2::OnReset_06";
+	}
+	end;
+}
+
+force_5-1,174,40,0	script	force_07start#pri	-1,1,1,{
+OnTouch_:
+	donpcevent "force_07mob#pri::OnEnable";
+	disablenpc "force_07start#pri";
+	end;
+}
+
+-	script	force_07mob#pri	-1,{
+OnEnable:
+	donpcevent "Trocco#aco2::On07_Start";
+	monster "force_5-1",rand(160,188),rand(9,42),"Древняя мумия",1522,1,"force_07mob#pri::OnMyMobDead";
+	end;
+
+OnReset:
+	killmonster "force_5-1","force_07mob#pri::OnMyMobDead";
+	end;
+
+OnMyMobDead:
+	if (mobcount("force_5-1","force_07mob#pri::OnMyMobDead") < 1) {
+		donpcevent "Trocco#aco2::On07_End";
+		donpcevent "arena_aco2::OnReset_07";
+	}
+	end;
+}
+
+force_5-1,132,26,0	script	force_08start#pri	-1,1,1,{
+OnTouch_:
+	donpcevent "Trocco#aco2::On08_Start";
+	donpcevent "arena_aco2::OnReset_08";
+	disablenpc "force_08start#pri";
+	end;
+}
+
+force_5-1,99,82,0	script	force_09start#pri	-1,1,1,{
+OnTouch_:
+	donpcevent "Trocco#aco2::On09_Start";
+	if (BaseLevel < 70) {
+		donpcevent "force_09mob#pri::OnOn4";
+	}
+	else if (BaseLevel < 80) {
+		donpcevent "force_09mob#pri::OnOn1";
+	}
+	else if (BaseLevel < 90) {
+		donpcevent "force_09mob#pri::OnOn2";
+	}
+	else {
+		donpcevent "force_09mob#pri::OnOn3";
+	}
+	disablenpc "force_09start#pri";
+	end;
+}
+
+-	script	force_09mob#pri	-1,{
+OnOn1:
+	monster "force_5-1",rand(88,111),rand(89,110),"Мимик",1474,1,"force_09mob#pri::OnMyMobDead";
+	end;
+
+OnOn2:
+	monster "force_5-1",rand(88,111),rand(89,110),"Wrath Dead",1566,1,"force_09mob#pri::OnMyMobDead";
+	end;
+
+OnOn3:
+	monster "force_5-1",rand(88,111),rand(89,110),"Тёмная иллюзия",1605,1,"force_09mob#pri::OnMyMobDead";
+	end;
+
+OnOn4:
+	monster "force_5-1",rand(88,111),rand(89,110),"Зомби-заключённый",1480,1,"force_09mob#pri::OnMyMobDead";
+	monster "force_5-1",rand(88,111),rand(89,110),"Скелет-заключённый",1479,1,"force_09mob#pri::OnMyMobDead";
+	areamonster "force_5-1",88,89,111,110,"Зомби",1394,4,"force_09mob#pri::OnMyMobDead";
+	end;
+
+OnReset:
+	killmonster "force_5-1","force_09mob#pri::OnMyMobDead";
+	end;
+
+OnMyMobDead:
+	if (mobcount("force_5-1","force_09mob#pri::OnMyMobDead") < 1) {
+		donpcevent "Trocco#aco2::On09_End";
+		set $@arn_2,gettimetick(2);
+		donpcevent "arena_aco2::OnReset_09";
+	}
+	end;
+}
+
+force_5-1,62,26,0	script	force_08_01#aco	45,1,1,{
+OnTouch_:
+	warp "force_5-1",40,26;
+	if (BaseJob == Job_Acolyte) {
+		enablenpc "force_01start#aco";
+	}
+	else {
+		enablenpc "force_01start#pri";
+	}
+	end;
+}
+
+force_5-1,99,124,0	script	force_exit#aco	45,1,1,{
+OnTouch_:
+	donpcevent "Trocco#aco1::OnTimerOff";
+	donpcevent "#arn_timer_aco::OnEnable";
+	mapwarp "force_5-1","prt_are_in",21,35;
+	end;
+}
+
+prt_are_in,181,83,3	script	Staff#aco-1	67,{
+	mes "[Персонал]";
+	mes "Отличная работа!";
+	mes "Может, ты и не прошёл";
+	mes "битву со временем,";
+	mes "но всё равно заработал";
+	mes "небольшую награду очками арены~";
+	next;
+	if (arena_point == 30000) {
+		mes "[Персонал]";
+		mes "Стоп, извини, но у тебя";
+		mes "слишком много очков арены.";
+		mes "Ты достиг предела очков,";
+		mes "поэтому я не могу давать награды,";
+		mes "пока ты не потратишь часть своих очков.";
+		next;
+	}
+	else {
+		set arena_point,arena_point+1;
+	}
+	mes "[Персонал]";
+	mes "Ну что, провожу тебя";
+	mes "наружу. Надеюсь, битва";
+	mes "на арене тебе";
+	mes "понравилась~";
+	close2;
+	specialeffect2 EF_EXIT;
+	warp "arena_room",100,75;
+	end;
+}
+
+prt_are_in,25,31,3	script	Staff#aco-2	67,{
+	set .@start_timeaco, $@arn_1;
+	set .@hour_startaco, .@start_timeaco / 10000;
+	set .@min_startaco, ((.@start_timeaco % 10000) / 100);
+	set .@sec_startaco, .@start_timeaco % 100;
+	set .@end_timeaco, $@arn_2;
+	set .@hour_endaco, .@end_timeaco / 10000;
+	set .@min_endaco, ((.@end_timeaco % 10000) / 100);
+	set .@sec_endaco, .@end_timeaco % 100;
+	if ((.@hour_startaco == 23) && (.@hour_endaco == 0)) {
+		set .@hour_endaco,24;
+	}
+	set .@st_to_secaco, ((.@hour_startaco * 3600) + (.@min_startaco * 60) + (.@sec_startaco));
+	set .@et_to_secaco, ((.@hour_endaco * 3600) + (.@min_endaco * 60) + (.@sec_endaco));
+	set .@record_timeaco, (.@et_to_secaco - .@st_to_secaco);
+	set .@record_houraco, .@record_timeaco / 3600;
+	set .@record_minaco, ((.@record_timeaco % 3600) / 60);
+	set .@record_secaco, .@record_timeaco % 60;
+	if ((.@record_timeaco < 0 ) || (.@record_houraco < 0) || (.@record_minaco < 0 ) || (.@record_secaco < 0)) {
+		emotion ET_HUK;
+		mes "[Персонал]";
+		mes "Как это у тебя...?";
+		mes "Согласно этим записям —";
+		mes "Ой. Что-то здесь";
+		mes "совсем перепуталось.";
+		mes "Т-так дело не пойдёт!";
+		mes "Что же мне теперь делать?";
+		next;
+		mes "[Персонал]";
+		mes "Что ж, я дам тебе";
+		mes "пользу сомнения и";
+		mes "предположу, что ты прошёл";
+		mes "битву на арене в пределах";
+		mes "лимита времени. Итак, получи";
+		mes "стандартную награду очками арены.";
+		next;
+		mes "[Персонал]";
+		mes "Мне очень жаль,";
+		mes "особенно если ты";
+		mes "побил какой-то рекорд, но";
+		mes "всё, что я могу сделать — это";
+		mes "восстановить твои HP и SP, "+strcharinfo(0)+".";
+		percentheal 100,100;
+		next;
+		mes "[Персонал]";
+		emotion ET_FLAG;
+		mes "Спасибо.";
+		mes "Приятно провести время";
+		mes "на арене~";
+		close2;
+		if (arena_point < 29981) {
+			set arena_point,arena_point+20;
+			warp "arena_room",100,75;
+			donpcevent "#arn_timer_aco::OnStop";
+			donpcevent "Acolyte Waiting Room::OnStart";
+		}
+		else {
+			warp "arena_room",100,75;
+			donpcevent "#arn_timer_aco::OnStop";
+			donpcevent "Acolyte Waiting Room::OnStart";
+		}
+		end;
+	}
+	else {
+		if (BaseJob == Job_Acolyte) {
+			set .@acotop_t,$arn_acotop;
+			set .@acotop_n$,$arn_acotopn$;
+		}
+		else {
+			if (BaseLevel < 70) {
+				set .@acotop_t,$arn_pritop60;
+				set .@acotop_n$,$arn_pritopn60$;
+			}
+			else if (BaseLevel < 80) {
+				set .@acotop_t,$arn_pritop70;
+				set .@acotop_n$,$arn_pritopn70$;
+			}
+			else if (BaseLevel < 90) {
+				set .@acotop_t,$arn_pritop80;
+				set .@acotop_n$,$arn_pritopn80$;
+			}
+			else {
+				set .@acotop_t,$arn_pritop90;
+				set .@acotop_n$,$arn_pritopn90$;
+			}
+		}
+		set .@topbunaco, ((.@acotop_t % 3600) / 60);
+		set .@topchoaco, .@acotop_t % 60;
+		set .@gapaco, .@acotop_t - .@record_timeaco;
+		mes "[Персонал]";
+		mes "^3131FF"+strcharinfo(0)+"^000000, так?";
+		mes "Эй, здорово! Ты";
+		mes "прошёл битву на арене";
+		mes "за "+.@record_minaco+" мин и "+.@record_secaco+" сек!";
+		next;
+		mes "[Персонал]";
+		mes "На данный момент ^3131FF"+.@acotop_n$+"^000000";
+		mes "— лучший игрок с рекордом";
+		mes "^3131FF"+.@topbunaco+"^000000 мин. ^3131FF"+.@topchoaco+"^000000 сек. в Битве со временем для класса Акoлит.";
+		next;
+		if ((.@acotop_t < 0) || (.@topbunaco < 0 ) || (.@topchoaco < 0)) {
+			emotion ET_HUK;
+			mes "[Персонал]";
+			mes "Подожди-ка...";
+			mes "Твоё время, выходит,";
+			mes "лучше. Вот так вот.";
+			mes "Пора мне сделать";
+			mes "небольшую поправку в записях.";
+			next;
+			emotion ET_BEST;
+			mes "[Персонал]";
+			mes "Воу! Новый рекорд!";
+			mes "Великолепно!";
+			next;
+			mes "[Персонал]";
+			mes "^333333*Кхм-кхм*^000000 Ого, ну надо же!";
+			mes "Новый рекорд! Твоё имя";
+			mes "теперь будет значиться";
+			mes "в записях Битвы со временем";
+			mes "на арене — класс Акoлит!";
+			if (BaseJob == Job_Acolyte) {
+				set $arn_acotop,.@record_timeaco;
+				set $arn_acotopn$, strcharinfo(0);
+				donpcevent "Vendigos::OnLineRec_aco";
+			}
+			else {
+				if (BaseLevel < 70) {
+					set $arn_pritop60,.@record_timeaco;
+					set $arn_pritopn60$, strcharinfo(0);
+				}
+				else if (BaseLevel < 80) {
+					set $arn_pritop70,.@record_timeaco;
+					set $arn_pritopn70$, strcharinfo(0);
+				}
+				else if (BaseLevel < 90) {
+					set $arn_pritop80,.@record_timeaco;
+					set $arn_pritopn80$, strcharinfo(0);
+				}
+				else {
+					set $arn_pritop90,.@record_timeaco;
+					set $arn_pritopn90$, strcharinfo(0);
+				}
+				donpcevent "Vendigos::OnLineRec_pri";
+			}
+			next;
+			if (arena_point == 30000) {
+				mes "[Персонал]";
+				mes "Ладно, позволь наградить тебя";
+				mes "очками арены — Стоп.";
+				mes "Не могу. Твои очки арены";
+				mes "уже на максимуме. Извини,";
+				mes "но придётся сначала потратить часть, прежде чем получать новые.";
+				next;
+				mes "[Персонал]";
+				mes "В общем, текущее число";
+				mes "твоих очков арены можно";
+				mes "узнать в зале ожидания арены";
+				mes "у Вендигоса. Что ж, надеюсь,";
+				mes "битва тебе понравилась. Теперь провожу тебя наружу...";
+				close2;
+			}
+			else if (arena_point > 29950) {
+				mes "[Персонал]";
+				mes "Позволь наградить тебя очками арены.";
+				mes "В этот раз очков будет больше,";
+				mes "ведь ты поставил новый рекорд.";
+				mes "Поговори с ^3131FFВендигосом^000000 в зале";
+				mes "ожидания, чтобы узнать новое число очков.";
+				next;
+				mes "[Персонал]";
+				mes "Что ж, надеюсь,";
+				mes "битва тебе понравилась.";
+				mes "Теперь провожу тебя";
+				mes "обратно в зал ожидания арены...";
+				close2;
+				set arena_point,30000;
+			}
+			else {
+				mes "[Персонал]";
+				mes "Позволь наградить тебя очками арены.";
+				mes "В этот раз очков будет больше,";
+				mes "ведь ты поставил новый рекорд.";
+				mes "Поговори с ^3131FFВендигосом^000000 в зале";
+				mes "ожидания, чтобы узнать новое число очков.";
+				next;
+				mes "[Персонал]";
+				mes "Что ж, надеюсь,";
+				mes "битва тебе понравилась.";
+				mes "Теперь провожу тебя";
+				mes "обратно в зал ожидания арены...";
+				close2;
+				set arena_point,arena_point+50;
+			}
+			specialeffect2 EF_EXIT;
+			warp "arena_room",100,75;
+			donpcevent "#arn_timer_aco::OnStop";
+			donpcevent "allkill#aco::OnEnable";
+			donpcevent "Acolyte Waiting Room::OnStart";
+			end;
+		}
+if (.@gapaco < 0) {
+			mes "[Персонал]";
+			mes "Новый рекорд на этот раз";
+			mes "ты не поставил,";
+			mes "но всё равно выдал классное";
+			mes "выступление. Отличная работа!";
+			next;
+			if (arena_point == 30000) {
+				mes "[Персонал]";
+				mes "Ладно, позволь наградить тебя";
+				mes "очками арены — Стоп.";
+				mes "Не могу. Твои очки арены";
+				mes "уже на максимуме. Извини,";
+				mes "но придётся сначала потратить часть, прежде чем получать новые.";
+				next;
+				mes "[Персонал]";
+				mes "В общем, текущее число";
+				mes "твоих очков арены можно";
+				mes "узнать в зале ожидания арены";
+				mes "у Вендигоса. Что ж, надеюсь,";
+				mes "битва тебе понравилась. Теперь провожу тебя наружу...";
+				close2;
+			}
+			else if (arena_point > 29980) {
+				mes "[Персонал]";
+				mes "Позволь наградить тебя";
+				mes "очками арены.";
+				mes "Новое число очков можно";
+				mes "узнать в зале ожидания арены,";
+				mes "поговорив с любезным";
+				mes "^3131FFВендигосом.^000000";
+				next;
+				mes "[Персонал]";
+				mes "Что ж, надеюсь,";
+				mes "битва тебе понравилась.";
+				mes "Теперь провожу тебя";
+				mes "обратно в зал ожидания арены...";
+				close2;
+				set arena_point,30000;
+			}
+			else {
+				mes "[Персонал]";
+				mes "Позволь наградить тебя";
+				mes "очками арены.";
+				mes "Новое число очков можно";
+				mes "узнать в зале ожидания арены,";
+				mes "поговорив с любезным";
+				mes "^3131FFВендигосом.^000000";
+				next;
+				mes "[Персонал]";
+				mes "Что ж, надеюсь,";
+				mes "битва тебе понравилась.";
+				mes "Теперь провожу тебя";
+				mes "обратно в зал ожидания арены...";
+				close2;
+				set arena_point,arena_point+20;
+			}
+			specialeffect2 EF_EXIT;
+			warp "arena_room",100,75;
+			donpcevent "#arn_timer_aco::OnStop";
+			donpcevent "allkill#aco::OnEnable";
+			donpcevent "Acolyte Waiting Room::OnStart";
+			end;
+		}
+		else {
+			emotion ET_HUK;
+			mes "[Персонал]";
+			mes "Воу! Новый рекорд!";
+			mes "Это просто восторг!";
+			next;
+			mes "[Персонал]";
+			mes "Ооо... Совсем новый";
+			mes "рекорд. ^3131FF"+ strcharinfo(0)+"^000000, твоё";
+			mes "имя теперь будет значиться";
+			mes "в записях Битвы со временем";
+			mes "на арене — класс Акoлит.";
+			mes "Поздравляю~";
+			if (BaseJob == Job_Acolyte) {
+				set $arn_acotop,.@record_timeaco;
+				set $arn_acotopn$, strcharinfo(0);
+				donpcevent "#Vendigos::OnLineRec_aco";
+			}
+			else {
+				if (BaseLevel < 70) {
+					set $arn_pritop60,.@record_timeaco;
+					set $arn_pritopn60$, strcharinfo(0);
+					donpcevent "#Vendigos::OnLineRec_pri60";
+				}
+				else if (BaseLevel < 80) {
+					set $arn_pritop70,.@record_timeaco;
+					set $arn_pritopn70$, strcharinfo(0);
+					donpcevent "#Vendigos::OnLineRec_pri70";
+				}
+				else if (BaseLevel < 90) {
+					set $arn_pritop80,.@record_timeaco;
+					set $arn_pritopn80$, strcharinfo(0);
+					donpcevent "#Vendigos::OnLineRec_pri80";
+				}
+				else {
+					set $arn_pritop90,.@record_timeaco;
+					set $arn_pritopn90$, strcharinfo(0);
+					donpcevent "#Vendigos::OnLineRec_pri90";
+				}
+			}
+			next;
+			if (arena_point == 30000) {
+				mes "[Персонал]";
+				mes "Ладно, позволь наградить тебя";
+				mes "очками арены — Стоп.";
+				mes "Не могу. Твои очки арены";
+				mes "уже на максимуме. Извини,";
+				mes "но придётся сначала потратить часть, прежде чем получать новые.";
+				next;
+				mes "[Персонал]";
+				mes "В общем, текущее число";
+				mes "твоих очков арены можно";
+				mes "узнать в зале ожидания арены";
+				mes "у Вендигоса. Что ж, надеюсь,";
+				mes "битва тебе понравилась. Теперь провожу тебя наружу...";
+				close2;
+			}
+			else if (arena_point > 29980) {
+				mes "[Персонал]";
+				mes "Позволь наградить тебя очками арены.";
+				mes "В этот раз очков будет больше,";
+				mes "ведь ты поставил новый рекорд.";
+				mes "Поговори с ^3131FFВендигосом^000000 в зале";
+				mes "ожидания, чтобы узнать новое число очков.";
+				next;
+				mes "[Персонал]";
+				mes "Что ж, надеюсь,";
+				mes "битва тебе понравилась.";
+				mes "Теперь провожу тебя";
+				mes "обратно в зал ожидания арены...";
+				close2;
+				set arena_point,30000;
+			}
+			else {
+				mes "[Персонал]";
+				mes "Позволь наградить тебя очками арены.";
+				mes "В этот раз очков будет больше,";
+				mes "ведь ты поставил новый рекорд.";
+				mes "Поговори с ^3131FFВендигосом^000000 в зале";
+				mes "ожидания, чтобы узнать новое число очков.";
+				next;
+				mes "[Персонал]";
+				mes "Что ж, надеюсь,";
+				mes "битва тебе понравилась.";
+				mes "Теперь провожу тебя";
+				mes "обратно в зал ожидания арены...";
+				close2;
+				set arena_point,arena_point+20;
+			}
+			specialeffect2 EF_EXIT;
+			warp "arena_room",100,75;
+			donpcevent "#arn_timer_aco::OnStop";
+			donpcevent "allkill#aco::OnEnable";
+			donpcevent "Acolyte Waiting Room::OnStart";
+		}
+		end;
+	}
+}
+
+-	script	#arn_timer_aco	-1,{
+OnEnable:
+	initnpctimer;
+	end;
+
+OnTimer2000:
+	mapannounce "prt_are_in","Это оповещение информирует об арене для класса Акoлит.",bc_map,"0xFFCE00";
+	end;
+
+OnTimer3000:
+	mapannounce "prt_are_in","Для более плавной игры варп-портал в финальной комнате ожидания активируется через 1 минуту.",bc_map,"0xFFCE00";
+	end;
+
+OnTimer4000:
+	mapannounce "prt_are_in","Спасибо.",bc_map,"0xFFCE00";
+	end;
+
+OnTimer60000:
+	donpcevent "arn_warp_aco::OnOut";
+	donpcevent "#arn_timer_aco::OnStop";
+	//donpcevent "alloff#aco::OnEnable";
+	donpcevent "Acolyte Waiting Room::OnStart";
+	end;
+
+OnStop:
+	stopnpctimer;
+	end;
+}
+
+prt_are_in,22,29,0	script	arn_warp_aco	-1,20,20,{
+OnInit:
+	disablenpc "arn_warp_aco";
+	end;
+
+OnOut:
+	enablenpc "arn_warp_aco";
+	end;
+
+OnHide:
+	disablenpc "arn_warp_aco";
+	end;
+
+OnTouch_:
+	warp "arena_room",100,75;
+	donpcevent "arn_warp_aco::OnHide";
+	end;
+}
+
+-	script	timer_aco2	-1,{
+OnEnable:
+	initnpctimer;
+	end;
+
+OnStop:
+	stopnpctimer;
+	end;
+}
+
+-	script	allkill#aco	-1,{
+OnEnable:
+	donpcevent "force_01mob#aco::OnReset";
+	donpcevent "force_02mob#aco::OnReset";
+	donpcevent "force_03mob#aco::OnReset";
+	donpcevent "force_05mob#aco::OnReset";
+	donpcevent "force_06mob#aco::OnReset";
+	donpcevent "force_07mob#aco::OnReset";
+	donpcevent "force_09mob#aco::OnReset";
+	donpcevent "force_01mob#pri::OnReset";
+	donpcevent "force_02mob#pri::OnReset";
+	donpcevent "force_03mob#pri::OnReset";
+	donpcevent "force_04mob#pri::OnReset";
+	donpcevent "force_05mob#pri::OnReset";
+	donpcevent "force_06mob#pri::OnReset";
+	donpcevent "force_07mob#pri::OnReset";
+	donpcevent "force_09mob#pri::OnReset";
+	donpcevent "force_05ex#pri::OnReset";
+	disablenpc "force_01start#aco";
+	disablenpc "force_02start#aco";
+	disablenpc "force_03start#aco";
+	disablenpc "force_04start#aco";
+	disablenpc "force_05start#aco";
+	disablenpc "force_06start#aco";
+	disablenpc "force_07start#aco";
+	disablenpc "force_08start#aco";
+	disablenpc "force_09start#aco";
+	disablenpc "force_01start#pri";
+	disablenpc "force_02start#pri";
+	disablenpc "force_03start#pri";
+	disablenpc "force_04start#pri";
+	disablenpc "force_05start#pri";
+	disablenpc "force_06start#pri";
+	disablenpc "force_07start#pri";
+	disablenpc "force_08start#pri";
+	disablenpc "force_09start#pri";
+	disablenpc "force_01_02#aco";
+	disablenpc "force_02_03#aco";
+	disablenpc "force_03_04#aco";
+	disablenpc "force_04_05#aco";
+	disablenpc "force_05_06#aco";
+	disablenpc "force_06_07#aco";
+	disablenpc "force_07_08#aco";
+	disablenpc "force_08_09#aco";
+	disablenpc "force_exit#aco";
+	disablenpc "arn_warp_aco"; //050630
+	donpcevent "Trocco#aco1::OnTimerOff";
+	donpcevent "Trocco#aco2::OnTimerOff";
+	donpcevent "#arn_timer_aco::OnStop";
+	end;
+}
+
+arena_room,94,82,7	script	Arena Record Staff#aco	79,{
+	mes "[Матея]";
+	mes "Приветствую, я отвечаю за";
+	mes "записи класса Акoлит на арене.";
+	mes "Если хочешь посмотреть другие";
+	mes "рекорды, поговори со Служащим";
+	mes "записей арены, Оуэном Кхёвом,";
+	mes "он тебе поможет.";
+	next;
+	mes "[Матея]";
+	mes "Хочешь узнать, кто";
+	mes "лучшие игроки в";
+	mes "испытаниях арены";
+	mes "для класса Акoлит?";
+	mes "Выбери в меню.";
+	next;
+	switch(select("Режим Акoлита:Жрец — уровень 70 и ниже:Жрец — уровень 80 и ниже:Жрец — уровень 90 и ниже:Жрец — уровень 91 ~ "+(checkre(0)?"160":"99"))) {
+	case 1:
+		set .@acotop_t,$arn_acotop;
+		set .@acotop_n$,$arn_acotopn$;
+		set .@acotopbun, ((.@acotop_t % 3600) / 60 );
+		set .@acotopcho, (.@acotop_t % 60);
+		mes "[Матея]";
+		mes "^3131FF"+.@acotop_n$+"^000000";
+		mes "— лучший игрок режима";
+		mes "Акoлита, прошедший";
+		mes "с результатом ^3131FF"+.@acotopbun+"^000000 мин.";
+		mes "^3131FF"+.@acotopcho+"^000000 сек. Спасибо за";
+		mes "участие в арене.";
+		close;
+	case 2:
+		set .@pritop_t,$arn_pritop60;
+		set .@pritop_n$,$arn_pritopn60$;
+		break;
+	case 3:
+		set .@pritop_t,$arn_pritop70;
+		set .@pritop_n$,$arn_pritopn70$;
+		break;
+	case 4:
+		set .@pritop_t,$arn_pritop80;
+		set .@pritop_n$,$arn_pritopn80$;
+		break;
+	case 5:
+		set .@pritop_t,$arn_pritop90;
+		set .@pritop_n$,$arn_pritopn90$;
+		break;
+	}
+	set .@pritopbun, ((.@pritop_t % 3600) / 60 );
+	set .@pritopcho, (.@pritop_t % 60);
+	mes "[Матея]";
+	mes "^3131FF"+.@pritop_n$+"^000000";
+	mes "— лучший игрок этого";
+	mes "режима Жреца, прошедший";
+	mes "с результатом ^3131FF"+.@pritopbun+" мин.";
+	mes "и ^3131FF"+.@pritopcho+" сек. Спасибо за";
+	mes "участие в арене.";
+	close;
+
+OnInit:
+	if ($arn_acotopn$ == "") {
+		set $arn_pritop60, 480;
+		set $arn_pritop70, 480;
+		set $arn_pritop80, 480;
+		set $arn_pritop90, 480;
+		set $arn_acotop, 480;
+		set $arn_pritopn60$, "Default";
+		set $arn_pritopn70$, "Default";
+		set $arn_pritopn80$, "Default";
+		set $arn_pritopn90$, "Default";
+		set $arn_acotopn$, "Default";
+	}
+	end;
+}
+
+-	script	#Vendigos	-1,{
+OnLineRec_aco:
+	mapannounce "arena_room","Вендигос: "+$arn_acotopn$+" установил новый рекорд в Битве со временем на арене — режим Акoлита. Поздравляем!",bc_map,"0xFFFF00";
+	end;
+
+OnLineRec_pri60:
+	mapannounce "arena_room","Вендигос: "+$arn_pritopn60$+" установил новый рекорд в Битве со временем на арене — Жрец: уровень 70 и ниже. Поздравляем!",bc_map,"0xFFFF00";
+	end;
+
+OnLineRec_pri70:
+	mapannounce "arena_room","Вендигос: "+$arn_pritopn70$+" установил новый рекорд в Битве со временем на арене — Жрец: уровень 80 и ниже. Поздравляем!",bc_map,"0xFFFF00";
+	end;
+
+OnLineRec_pri80:
+	mapannounce "arena_room","Вендигос: "+$arn_pritopn80$+" установил новый рекорд в Битве со временем на арене — Жрец: уровень 90 и ниже. Поздравляем!",bc_map,"0xFFFF00";
+	end;
+
+OnLineRec_pri90:
+	mapannounce "arena_room","Вендигос: "+$arn_pritopn90$+" установил новый рекорд в Битве со временем на арене — Жрец: уровень 91~"+(checkre(0)?"160":"99")+". Поздравляем!",bc_map,"0xFFFF00";
+	end;
+}
+
+arena_room,140,136,3	script	Guide Alias	729,{
+	mes "[Алиас]";
+	mes "Приветствую, я здесь, чтобы";
+	mes "рассказать тебе о режиме";
+	mes "класса Акoлит на арене";
+	mes "Излюда. Меня зовут Алиас,";
+	mes "я твой проводник на арене.";
+	next;
+	mes "[Алиас]";
+	mes "В режиме класса Акoлит";
+	mes "есть два режима.";
+	mes "Это ^3131FFрежим Акoлита^000000 и";
+	mes "^3131FFрежим Жреца^000000. В обоих";
+	mes "нужно ждать в ^3131FFкомнате ожидания класса Акoлит^000000.";
+	next;
+	mes "[Алиас]";
+	mes "Когда подойдёт твоя очередь,";
+	mes "тебя отправят из комнаты";
+	mes "ожидания и проводят на";
+	mes "поле арены. Ах да, плата";
+	mes "за вход — 1000 зени.";
+	next;
+	mes "[Алиас]";
+	mes "Полезно знать: Красные";
+	mes "растения и Пермитеры";
+	mes "в режиме класса Акoлит";
+	mes "дропают предметы";
+	mes "и дают опыт. А вот другие";
+	mes "монстры — нет.";
+	next;
+	mes "[Алиас]";
+	mes "Когда тебя проводят";
+	mes "на поле арены, слушай";
+	mes "^3131FFTрокко^000000 — он объявляет задания,";
+	mes "которые нужно выполнить за";
+	mes "лимит в ^3131FF8 минут^000000. Не забудь~";
+	next;
+	mes "[Алиас]";
+	mes "Пройдя все этапы полностью,";
+	mes "ты будешь перенесён в ^3131DDDфинальную";
+	mes "комнату ожидания^000000, где получишь";
+	mes "очки арены. Но получить их нужно за 1 минуту.";
+	next;
+	mes "[Алиас]";
+	mes "После того как тебя автоматически";
+	mes "вышлют из финальной";
+	mes "комнаты ожидания, шанса";
+	mes "получить очки арены уже не будет,";
+	mes "если ты не забрал их там,";
+	mes "так что будь внимателен~";
+	next;
+	mes "[Алиас]";
+	mes "Что ж, надеюсь, тебе";
+	mes "понравится арена";
+	mes "режима Акoлита!";
+	mes "Удачи и добрых сражений!";
+	close;
+}
+
+arena_room,195,5,3	script	log-on-aco#arena	802,{
+	set .@i, callfunc("F_GM_NPC",1357,0);
+	if (.@i == -1) {
+		mes "^3355FFНеверный пароль.^000000";
+		close;
+	} else if (.@i == 0) {
+		end;
+	} else {
+		mes "[!!ВНИМАНИЕ!!]";
+		mes "^3355FFДанное меню";
+		mes "сбрасывает запись";
+		mes "соответствующего режима";
+		mes "в режиме класса Акoлит арены.^000000";
+		next;
+		switch(select("Отмена:Акoлит:~уровень 70:~уровень 80:~уровень 90:~уровень "+(checkre(0)?"160":"99"))) {
+		case 1:
+			mes "^3355FFКоманда";
+			mes "отменена.^000000";
+			close;
+		case 2:
+			set $arn_acotop, 480;
+			set $arn_acotopn$, "Default";
+			break;
+		case 3:
+			set $arn_pritop60, 480;
+			set $arn_pritopn60$, "Default";
+			break;
+		case 4:
+			set $arn_pritop70, 480;
+			set $arn_pritopn70$, "Default";
+			break;
+		case 5:
+			set $arn_pritop80, 480;
+			set $arn_pritopn80$, "Default";
+			break;
+		case 6:
+			set $arn_pritop90, 480;
+			set $arn_pritopn90$, "Default";
+			break;
+		}
+		close;
+	}
+}
+
+arena_room,195,10,3	script	acolink#arena	802,{
+	set .@i, callfunc("F_GM_NPC",1357,0);
+	if (.@i == -1) {
+		mes "Команда";
+		mes "отменена.";
+		close;
+	} else if (.@i == 0) {
+		end;
+	} else {
+		mes "Этот NPC открывает и";
+		mes "закрывает варп-портал";
+		mes "в режим класса Акoлит";
+		mes "арены. Выбери вариант";
+		mes "в меню.";
+		next;
+		switch(select("Отмена:Варп ВКЛ:Варп ВЫКЛ")) {
+		case 1:
+			mes "Команда";
+			mes "отменена.";
+			close;
+		case 2:
+			enablenpc "onlyaco#arena";
+			mes "Варп-портал";
+			mes "скоро откроется.";
+			close;
+		case 3:
+			disablenpc "onlyaco#arena";
+			mes "Варп-портал";
+			mes "скоро закроется.";
+			close;
+		}
+	}
+}

@@ -1,0 +1,150 @@
+//===== rAthena Script =======================================
+//= Аколиты-проводники
+//===== By: ==================================================
+//= Euphy
+//===== Current Version: =====================================
+//= 1.1
+//===== Compatible With: =====================================
+//= rAthena Project
+//===== Description: =========================================
+//= [Официальная адаптация]
+//= Проводники в различные города.
+//===== Additional Comments: =================================
+//= 1.0 Первая версия. [Euphy]
+//=     Неясно, есть ли это на kRO, так что пока отключено.
+//= 1.1 Добавлены функции iRO VIP. [Euphy]
+//=     Функция находится в re/quests/eden/eden_vip.txt.
+//============================================================
+
+// Проводники :: acolyte_warp
+//============================================================
+prontera,98,121,4	script	Аколит#Prtclear	90,{
+	mes "[Кейки]";
+	mes "Привет, путешественник.";
+	mes "Я изучала магию со всех концов Руны-Мидгард, чтобы довести до совершенства то, что считаю одним из величайших навыков, доступных классу аколита.";
+	next;
+
+	if (is_function("VIP_iRO_Acolyte"))
+		callfunc "VIP_iRO_Acolyte","[Кейки]","Юно";
+
+	mes "[Кейки]";
+	mes "Я единственный аколит, достигший 10-го уровня навыка Warp Portal!";
+	emotion ET_THINK, playerattached();
+	next;
+	mes "[Кейки]";
+	mes "Именно! И...";
+	mes "Клянусь, я не забываю места, которые уже запомнила.";
+	mes "Однажды я прокачаю свои навыки настолько, чтобы варпаться куда захочу~";
+	next;
+	mes "[Кейки]";
+	mes "За скромную плату я готова телепортировать вас во многие запомнившиеся мне места.";
+	mes "Хотите воспользоваться этой услугой?";
+	next;
+	switch(select("Да:Нет")) {
+	case 1:
+		mes "[Кейки]";
+		mes "Куда бы вы хотели отправиться?";
+		mes "Удачи в вашем путешествии.";
+		next;
+
+		setarray .@towns$[0], "Излюд", "Гефен", "Пайон", "Моррок", "Альберта", "Аль Де Баран", "Комодо", "Умбала", "Юно";
+		setarray .@cost[0],        600,     1200,    1200,     1200,      1800,          2200,     2200,     2200,   1800;
+
+		set .@size, getarraysize(.@towns$);
+		for(set .@i,0; .@i<.@size; set .@i,.@i+1)
+			set .@menu$, .@menu$+.@towns$[.@i]+" -> "+.@cost[.@i]+"z:";
+		set .@i, select(.@menu$+"Отмена")-1;
+		if (.@i == .@size)
+			close;
+		if (Zeny < .@cost[.@i]) {
+			mes "[Кейки]";
+			mes "Простите, но у вас не хватает";
+			mes "зени для услуги телепортации.";
+			mes "Стоимость телепорта";
+			mes "в "+.@towns$[.@i]+" — "+.@cost[.@i]+" зени.";
+			close;
+		}
+		specialeffect2 EF_READYPORTAL;
+		specialeffect2 EF_TELEPORTATION;
+		specialeffect2 EF_PORTAL;
+		next;
+		set Zeny, Zeny - .@cost[.@i];
+		switch(.@i) {
+			case 0: if (checkre(0)) warp "izlude",128,98; else warp "izlude",91,105; break;
+			case 1: warp "geffen",120,39; break;
+			case 2: warp "payon",161,58; break;
+			case 3: warp "morocc",156,46; break;
+			case 4: warp "alberta",117,56; break;
+			case 5: warp "aldebaran",168,112; break;
+			case 6: warp "comodo",209,143; break;
+			case 7: warp "umbala",100,154; break;
+			case 8: warp "yuno",158,125; break;
+		}
+		close;
+	case 2:
+		close;
+	}
+}
+
+yuno,142,184,6	script	Аколит#Junoclear	90,{
+	mes "[Ислей]";
+	mes "Приветствую, путешественник.";
+	mes "Моя спутница Кейки и я нашли способ усилить наши способности Warp Portal.";
+	next;
+
+	if (is_function("VIP_iRO_Acolyte"))
+		callfunc "VIP_iRO_Acolyte","[Ислей]","Пронтера";
+
+	mes "[Ислей]";
+	mes "Хоть я и не освоила навык на её уровне, мне удалось достичь 5-го.";
+	emotion ET_THINK, playerattached();
+	next;
+	mes "[Ислей]";
+	mes "Может быть, однажды я прокачаю свои навыки настолько, чтобы использовать Warp Portal для большего числа сохранённых мест.";
+	next;
+	mes "[Ислей]";
+	mes "За скромную плату я готова телепортировать вас во многие запомнившиеся мне места.";
+	mes "Хотите воспользоваться этой услугой?";
+	next;
+	switch(select("Да:Нет")) {
+	case 1:
+		mes "[Ислей]";
+		mes "Куда бы вы хотели отправиться?";
+		mes "Удачи в вашем путешествии.";
+		next;
+
+		setarray .@towns$[0], "Эйнброх", "Лайтхальзен", "Хугель", "Рахель", "Пронтера";
+		setarray .@cost[0],         2200,          2200,    2200,     2200,       1800;
+
+		set .@size, getarraysize(.@towns$);
+		for(set .@i,0; .@i<.@size; set .@i,.@i+1)
+			set .@menu$, .@menu$+.@towns$[.@i]+" -> "+.@cost[.@i]+"z:";
+		set .@i, select(.@menu$+"Отмена")-1;
+		if (.@i == .@size)
+			close;
+		if (Zeny < .@cost[.@i]) {
+			mes "[Ислей]";
+			mes "Простите, но у вас не хватает";
+			mes "зени для услуги телепортации.";
+			mes "Стоимость телепорта";
+			mes "в "+.@towns$[.@i]+" — "+.@cost[.@i]+" зени.";
+			close;
+		}
+		specialeffect2 EF_READYPORTAL;
+		specialeffect2 EF_TELEPORTATION;
+		specialeffect2 EF_PORTAL;
+		next;
+		set Zeny, Zeny - .@cost[.@i];
+		switch(.@i) {
+			case 0: warp "einbroch",67,195; break;
+			case 1: warp "lighthalzen",159,90; break;
+			case 2: warp "hugel",98,150; break;
+			case 3: warp "rachel",119,135; break;
+			case 4: warp "prontera",116,72; break;
+		}
+		close;
+	case 2:
+		close;
+	}
+}
+

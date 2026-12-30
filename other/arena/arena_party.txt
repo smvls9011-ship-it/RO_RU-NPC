@@ -1,0 +1,1244 @@
+//===== rAthena Script =======================================
+//= Пати-арена Излюда 
+//===== By: ==================================================
+//= SinSloth
+//===== Current Version: =====================================
+//= 1.5
+//===== Compatible With: =====================================
+//= rAthena Project
+//===== Description: =========================================
+//= Пати-боевая арена Излюда
+//===== Additional Comments: =================================
+//= 1.0 First version.
+//= 1.0a Fixed a typo.
+//= 1.1 Replaced effect numerics with constants. [Samuray22]
+//= 1.2 Fixed "OnMyMobDead" doesn't work sometime. [Inkfish]
+//= 1.3 Corrected donpcevent typo. (bugreport:4374) [L0ne_w0lf]
+//= 1.4 Label standardization and bug fixes. [Euphy]
+//= 1.5 Script updates, and removed a level restriction. [Euphy]
+//============================================================
+
+arena_room,162,88,3	script	Ponox	124,{
+	end;
+
+OnInit:
+	waitingroom "Режим пати — пати из 5 человек",11,"Ponox::OnStartArena",5,0,10;
+	enablewaitingroomevent;
+	end;
+
+OnStartArena:
+	donpcevent "toarena#party::OnInit";
+	donpcevent "toout#party::OnInit";
+	warpwaitingpc "prt_are_in",73,78;
+	donpcevent "toout#party::OnTimer";
+	donpcevent "Helper#party::OnEnter";
+	disablewaitingroomevent;
+	end;
+
+OnStart:
+	enablewaitingroomevent;
+	end;
+}
+
+prt_are_in,76,87,3	script	Helper#party	67,4,4,{
+	if($arn_partywait == 0) {
+		set $arn_partywait,1;
+		emotion ET_SURPRISE;
+		mes "[Помощник Ириф]";
+		mes "Добрый день, испытуемые!";
+		mes "Вы в комнате ожидания пати-арены.";
+		next;
+		mes "[Помощник Ириф]";
+		mes "В этой комнате ожидания за раз может оставаться лишь один человек.";
+		mes "Хотите начать бой сейчас?";
+		next;
+		switch( select( "Нет","Да" ) ) {
+		case 1:
+			set $arn_partywait,0;
+			mes "[Помощник Ириф]";
+			mes "Понимаю.";
+			mes "Впрочем, помните: времени у вас ограниченное количество.";
+			close;
+		case 2:
+			mes "[Помощник Ириф]";
+			mes "Спасибо, позвольте начать бой.";
+			mes "Откроется портальный варп, ведущий в зал арены.";
+			mes "Надеюсь, вы доживёте до конца боя и выгравируете своё имя в списке почёта...";
+			close2;
+			donpcevent "toarena#party::OnEnter";
+			donpcevent "Helper#party::OnStop";
+			donpcevent "arena_p::OnStart";
+			end;
+		}
+	}
+	end;
+
+OnEnter:
+	enablenpc "Helper#party";
+	end;
+
+OnStop:
+	disablenpc "Helper#party";
+	end;
+
+OnInit:
+	set $arn_partywait,0;
+	end;
+}
+
+prt_are_in,73,78,0	script	toarena#party	-1,20,20,{
+OnInit:
+	disablenpc "toarena#party";
+	end;
+
+OnTouch_:
+	if(Zeny < 1000)
+		warp "arena_room",100,75;
+	else {
+		set Zeny,Zeny -1000;
+		set $arn_partywait,0;
+		donpcevent "toout#party::OnStop";
+		warp "force_1-2",99,26;
+	}
+
+OnEnter:
+	enablenpc "toarena#party";
+	end;
+}
+
+prt_are_in,73,79,0	script	toout#party	-1,20,20,{
+OnInit:
+	disablenpc "toout#party";
+	end;
+
+OnTimer:
+	initnpctimer;
+	end;
+
+OnTimer60000:
+	set $arn_partywait,0;
+	enablenpc "toout#party";
+	end;
+
+OnTimer70000:
+	donpcevent "toout#party::OnStop";
+	donpcevent "Ponox::OnStart";
+	disablenpc "toout#party";
+
+OnTouch_:
+	set $arn_partywait,0;
+	warp "arena_room",100,75;
+
+OnEnter:
+	enablenpc "toout#party";
+	end;
+
+OnStop:
+// 	broadcastinmap "toout turns off the timer."
+	stopnpctimer;
+	end;
+}
+
+prt_are_in,73,74,0	script	arena_out	-1,1,1,{
+OnTouch_:
+	set $arn_partywait,0;
+	warp "arena_room",100,75;
+	end;
+}
+
+force_1-2,99,31,4	script	Slipslowrun#party	124,{
+OnStart:
+	initnpctimer;
+	set $arena_minptst,gettime(DT_MINUTE);
+	set $arena_secptst,gettime(DT_SECOND);
+	end;
+
+OnTimer2000:
+	mapannounce "force_1-2","Добрый день, моё имя Слипслоуран! Я здесь, чтобы помогать вам в боях пати-арены!",bc_all;
+	//Official "arena_compass" script is extremely buggy, so we aren't using it.
+	//donpcevent "arena_compass::OnStart";
+	end;
+
+OnTimer3000:
+	mapannounce "force_1-2","Цель пати-арены — истребить всех монстров в каждой комнате.",bc_all;
+	end;
+
+OnTimer4000:
+	mapannounce "force_1-2","Порядок входа в одну из 3 комнат по 3 направлениям свободный. Но помните: чтобы продвинуться к следующему шагу, нужно истребить всех монстров в комнате.",bc_all;
+	end;
+
+OnTimer5000:
+	mapannounce "force_1-2","У вас 10 минут с этого момента. Ожидаю от вас всего лучшего! ",bc_all;
+	end;
+
+OnTimer60000:
+	if (getmapusers("force_1-2") == 0)
+		donpcevent "Slipslowrun#party::OnFail";
+	mapannounce "force_1-2","Осталось времени : 9 минут ",bc_all;
+	end;
+
+OnTimer120000:
+	if (getmapusers("force_1-2") == 0)
+		donpcevent "Slipslowrun#party::OnFail";
+	mapannounce "force_1-2","Осталось времени : 8 минут ",bc_all;
+	end;
+
+OnTimer180000:
+	if (getmapusers("force_1-2") == 0)
+		donpcevent "Slipslowrun#party::OnFail";
+	mapannounce "force_1-2","Осталось времени : 7 минут ",bc_all;
+	end;
+
+OnTimer240000:
+	if (getmapusers("force_1-2") == 0)
+		donpcevent "Slipslowrun#party::OnFail";
+	mapannounce "force_1-2","Осталось времени : 6 минут ",bc_all;
+	end;
+
+OnTimer300000:
+	if (getmapusers("force_1-2") == 0)
+		donpcevent "Slipslowrun#party::OnFail";
+	mapannounce "force_1-2","Осталось времени : 5 минут ",bc_all;
+	end;
+
+OnTimer360000:
+	if (getmapusers("force_1-2") == 0)
+		donpcevent "Slipslowrun#party::OnFail";
+	mapannounce "force_1-2","Осталось времени : 4 минуты ",bc_all;
+	end;
+
+OnTimer420000:
+	if (getmapusers("force_1-2") == 0)
+		donpcevent "Slipslowrun#party::OnFail";
+	mapannounce "force_1-2","Осталось времени : 3 минуты ",bc_all;
+	end;
+
+OnTimer480000:
+	if (getmapusers("force_1-2") == 0)
+		donpcevent "Slipslowrun#party::OnFail";
+	mapannounce "force_1-2","Осталось времени : 2 минуты ",bc_all;
+	end;
+
+OnTimer540000:
+	if (getmapusers("force_1-2") == 0)
+		donpcevent "Slipslowrun#party::OnFail";
+	mapannounce "force_1-2","Осталось времени : 1 минута ",bc_all;
+	end;
+
+OnTimer600000:
+	mapannounce "force_1-2","Время вышло! Убедитесь, что не оставили ничего позади себя, перед уходом .",bc_all;
+	end;
+
+OnTimer605000:
+	donpcevent "arena_p::OnReset";
+	mapwarp "force_1-2","prt_are_in",177,138;
+	end;
+
+OnTimer606000:
+OnTimer607000:
+OnTimer608000:
+OnTimer609000:
+OnTimer610000:
+OnTimer611000:
+OnTimer612000:
+OnTimer613000:
+	mapwarp "force_1-2","prt_are_in",177,138;
+	end;
+
+OnTimer614000:
+	mapwarp "force_1-2","prt_are_in",177,138;
+	donpcevent "Slipslowrun#party::OnFail";
+	end;
+
+OnFail:
+	donpcevent "Slipslowrun#party::OnTimerOff";
+	mapwarp "force_1-2","prt_are_in",177,138;
+	donpcevent "arena_p::OnReset";
+	donpcevent "alloff#party::OnInit";
+	donpcevent "Ponox::OnStart";
+	end;
+
+OnTimerOff:
+	stopnpctimer;
+	end;
+
+On01_End:
+	mapannounce "force_1-2","Дверь в восточную комнату открыта!",bc_all;
+	end;
+
+On02_End:
+	mapannounce "force_1-2","Дверь в западную комнату открыта!",bc_all;
+	end;
+
+On03_End:
+	mapannounce "force_1-2","Дверь в южную комнату открыта!",bc_all;
+	end;
+
+On04_Start:
+	mapannounce "force_1-2","Дверь в 4-ю комнату на востоке открыта!",bc_all;
+	end;
+
+On04_End1:
+	mapannounce "force_1-2","Варп-портал на западе открыт! Расчистите 5-ю комнату в конце западного зала! ",bc_all;
+	end;
+
+On04_End2:
+	mapannounce "force_1-2","Варп-портал на северо-западе открыт! ",bc_all;
+	end;
+
+On05_End1:
+	mapannounce "force_1-2","Дверь в восточную комнату открыта~",bc_all;
+	end;
+
+On05_End2:
+	mapannounce "force_1-2","Дверь в северную комнату открыта~",bc_all;
+	end;
+
+On06_End:
+	mapannounce "force_1-2","Дверь в восточную комнату открыта~",bc_all;
+	end;
+
+On07_End:
+	mapannounce "force_1-2","Дверь на севере открыта~",bc_all;
+	end;
+
+On08_End:
+	mapannounce "force_1-2","Дверь в западный зал открыта~",bc_all;
+	end;
+
+On09_End:
+	mapannounce "force_1-2","Западный выход открыт!",bc_all;
+	end;
+
+On10_End:
+	mapannounce "force_1-2","Этап босса пройден! Выход на востоке открыт! Спасибо.",bc_all;
+	end;
+}
+
+-	script	arena_p	-1,{
+OnStart:
+	mapwarp "force_1-2","prt_are_in",177,138;
+	disablenpc "force_01_00";
+	disablenpc "force_02_00";
+	disablenpc "force_03_00";
+	disablenpc "force_03_05";
+	disablenpc "force_03_04";
+	disablenpc "force_04_03";
+	disablenpc "force_05_03";
+	disablenpc "force_05_06";
+	disablenpc "force_06_07";
+	disablenpc "force_07_08";
+	disablenpc "force_08_09";
+	disablenpc "force_09_10";
+	disablenpc "force_10_09";
+	disablenpc "force_09_exit";
+	enablenpc "force_01start#party";
+	enablenpc "force_02start#party";
+	enablenpc "force_03start#party";
+	disablenpc "force_04start#party";
+	disablenpc "force_05start#party";
+	disablenpc "force_06start#party";
+	disablenpc "force_07start#party";
+	disablenpc "force_08start#party";
+	disablenpc "force_09start#party";
+	disablenpc "force_10start#party";
+	disablenpc "force_exit#party";
+	donpcevent "force_01mob#party::OnReset";
+	donpcevent "force_02mob#party::OnReset";
+	donpcevent "force_03mob#party::OnReset";
+	donpcevent "force_04mob#party::OnReset";
+	donpcevent "force_05mob#party::OnReset";
+	donpcevent "force_06mob#party::OnReset";
+	donpcevent "force_07mob#party::OnReset";
+	donpcevent "force_08mob#party::OnReset";
+	donpcevent "force_09mob#party::OnReset";
+	donpcevent "force_10mob-1#party::OnReset";
+	donpcevent "force_10mob-2#party::OnReset";
+	donpcevent "force_exitmob#party::OnReset";
+	donpcevent "Slipslowrun#party::OnStart";
+	set $arn_partyc,0;
+	set $arn_partywait,0;
+	end;
+
+On04_Start:
+	enablenpc "force_03_04";
+	enablenpc "force_04start#party";
+	end;
+
+On06_Start:
+	enablenpc "force_05_06";
+	enablenpc "force_06start#party";
+	end;
+
+On07_Start:
+	enablenpc "force_06_07";
+	enablenpc "force_07start#party";
+	end;
+
+On08_Start:
+	enablenpc "force_07_08";
+	enablenpc "force_08start#party";
+	end;
+
+On09_Start:
+	enablenpc "force_08_09";
+	enablenpc "force_09start#party";
+	end;
+
+On10_Start:
+	enablenpc "force_09_10";
+	enablenpc "force_10start#party";
+	end;
+
+OnExit:
+	enablenpc "force_10_09";
+	enablenpc "force_09_exit";
+	enablenpc "force_exit#party";
+	end;
+
+OnReset:
+	donpcevent "force_01mob#party::OnReset";
+	donpcevent "force_02mob#party::OnReset";
+	donpcevent "force_03mob#party::OnReset";
+	donpcevent "force_04mob#party::OnReset";
+	donpcevent "force_05mob#party::OnReset";
+	donpcevent "force_06mob#party::OnReset";
+	donpcevent "force_07mob#party::OnReset";
+	donpcevent "force_08mob#party::OnReset";
+	donpcevent "force_09mob#party::OnReset";
+	donpcevent "force_10mob-1#party::OnReset";
+	donpcevent "force_10mob-2#party::OnReset";
+	donpcevent "force_exitmob#party::OnReset";
+	end;
+}
+
+force_1-2,95,187,0	script	force_09_exit	45,1,1,{
+OnTouch_:
+	set $arena_minptend,gettime(DT_MINUTE);
+	set $arena_secptend,gettime(DT_SECOND);
+	warp "prt_are_in",73,139;
+	donpcevent "#arn_timer_pt::OnEnter";
+	donpcevent "arena_p::OnReset";
+	donpcevent "Slipslowrun#party::OnTimerOff";
+	end;
+}
+
+force_1-2,36,26,0	script	force_01start#party	-1,1,1,{
+OnTouch_:
+	donpcevent "force_01mob#party::OnEnable";
+	disablenpc "force_01start#party";
+	end;
+}
+
+-	script	force_01mob#party	-1,{
+OnEnable:
+	monster "force_1-2",15,35,"Пеномена",1441,1,"force_01mob#party::OnMyMobDead";
+	monster "force_1-2",35,35,"Пеномена",1441,1,"force_01mob#party::OnMyMobDead";
+	monster "force_1-2",15,15,"Пеномена",1441,1,"force_01mob#party::OnMyMobDead";
+	monster "force_1-2",35,15,"Пеномена",1441,1,"force_01mob#party::OnMyMobDead";
+	monster "force_1-2",15,25,"Часы",1528,1,"force_01mob#party::OnMyMobDead";
+	monster "force_1-2",17,25,"Часы",1528,1,"force_01mob#party::OnMyMobDead";
+	monster "force_1-2",19,25,"Часы",1528,1,"force_01mob#party::OnMyMobDead";
+	monster "force_1-2",21,25,"Часы",1528,1,"force_01mob#party::OnMyMobDead";
+	monster "force_1-2",15,25,"Часы",1528,1,"force_01mob#party::OnMyMobDead";
+	monster "force_1-2",17,25,"Часы",1528,1,"force_01mob#party::OnMyMobDead";
+	monster "force_1-2",19,25,"Часы",1528,1,"force_01mob#party::OnMyMobDead";
+	monster "force_1-2",21,25,"Часы",1528,1,"force_01mob#party::OnMyMobDead";
+	monster "force_1-2",15,30,"Будильник",1476,1,"force_01mob#party::OnMyMobDead";
+	monster "force_1-2",17,22,"Будильник",1476,1,"force_01mob#party::OnMyMobDead";
+	monster "force_1-2",19,32,"Будильник",1476,1,"force_01mob#party::OnMyMobDead";
+	monster "force_1-2",21,22,"Будильник",1476,1,"force_01mob#party::OnMyMobDead";
+	monster "force_1-2",26,33,"Хранитель башни часов",1527,1,"force_01mob#party::OnMyMobDead";
+	monster "force_1-2",26,33,"Хранитель башни часов",1527,1,"force_01mob#party::OnMyMobDead";
+	monster "force_1-2",26,14,"Древний червь",1567,1,"force_01mob#party::OnMyMobDead";
+	monster "force_1-2",30,27,"Древний червь",1567,1,"force_01mob#party::OnMyMobDead";
+	monster "force_1-2",29,25,"Древний червь",1567,1,"force_01mob#party::OnMyMobDead";
+	monster "force_1-2",26,14,"Древний червь",1567,1,"force_01mob#party::OnMyMobDead";
+	monster "force_1-2",33,26,"Инкуб",1580,1,"force_01mob#party::OnMyMobDead";
+	monster "force_1-2",29,28,"Инкуб",1580,1,"force_01mob#party::OnMyMobDead";
+	monster "force_1-2",33,20,"Инкуб",1580,1,"force_01mob#party::OnMyMobDead";
+	monster "force_1-2",33,30,"Инкуб",1580,1,"force_01mob#party::OnMyMobDead";
+	end;
+
+OnReset:
+	killmonster "force_1-2","force_01mob#party::OnMyMobDead";
+	end;
+
+OnMyMobDead:
+	if (mobcount("force_1-2","force_01mob#party::OnMyMobDead") < 1) {
+		enablenpc "force_01_00";
+		donpcevent "Slipslowrun#party::On01_End";
+		set $arn_partyc,$arn_partyc +1;
+		if($arn_partyc == 3) {
+			donpcevent "Slipslowrun#party::On04_Start";
+			enablenpc "force_03_04";
+			enablenpc "force_04start#party";
+		}
+	}
+	end;
+}
+
+force_1-2,162,26,0	script	force_02start#party	-1,1,1,{
+OnTouch_:
+	donpcevent "force_02mob#party::OnEnable";
+	disablenpc "force_02start#party";
+	end;
+}
+
+-	script	force_02mob#party	-1,{
+OnEnable:
+	monster "force_1-2",163,36,"Пеномена",1441,1,"force_02mob#party::OnMyMobDead";
+	monster "force_1-2",184,36,"Пеномена",1441,1,"force_02mob#party::OnMyMobDead";
+	monster "force_1-2",184,16,"Пеномена",1441,1,"force_02mob#party::OnMyMobDead";
+	monster "force_1-2",163,16,"Пеномена",1441,1,"force_02mob#party::OnMyMobDead";
+	monster "force_1-2",171,37,"Джокер",1437,1,"force_02mob#party::OnMyMobDead";
+	monster "force_1-2",177,37,"Джокер",1437,1,"force_02mob#party::OnMyMobDead";
+	monster "force_1-2",184,29,"Джокер",1437,1,"force_02mob#party::OnMyMobDead";
+	monster "force_1-2",184,22,"Джокер",1437,1,"force_02mob#party::OnMyMobDead";
+	monster "force_1-2",177,16,"Джокер",1437,1,"force_02mob#party::OnMyMobDead";
+	monster "force_1-2",170,16,"Джокер",1437,1,"force_02mob#party::OnMyMobDead";
+	monster "force_1-2",169,28,"Батори",1525,1,"force_02mob#party::OnMyMobDead";
+	monster "force_1-2",171,28,"Батори",1525,1,"force_02mob#party::OnMyMobDead";
+	monster "force_1-2",173,28,"Батори",1525,1,"force_02mob#party::OnMyMobDead";
+	monster "force_1-2",175,28,"Батори",1525,1,"force_02mob#party::OnMyMobDead";
+	monster "force_1-2",177,28,"Батори",1525,1,"force_02mob#party::OnMyMobDead";
+	monster "force_1-2",177,23,"Батори",1525,1,"force_02mob#party::OnMyMobDead";
+	monster "force_1-2",175,23,"Батори",1525,1,"force_02mob#party::OnMyMobDead";
+	monster "force_1-2",173,23,"Батори",1525,1,"force_02mob#party::OnMyMobDead";
+	monster "force_1-2",171,23,"Батори",1525,1,"force_02mob#party::OnMyMobDead";
+	monster "force_1-2",169,23,"Батори",1525,1,"force_02mob#party::OnMyMobDead";
+	monster "force_1-2",187,30,"Арклоуз",1477,1,"force_02mob#party::OnMyMobDead";
+	monster "force_1-2",187,30,"Арклоуз",1477,1,"force_02mob#party::OnMyMobDead";
+	monster "force_1-2",187,30,"Арклоуз",1477,1,"force_02mob#party::OnMyMobDead";
+	monster "force_1-2",187,22,"Арклоуз",1477,1,"force_02mob#party::OnMyMobDead";
+	monster "force_1-2",187,22,"Арклоуз",1477,1,"force_02mob#party::OnMyMobDead";
+	monster "force_1-2",187,22,"Арклоуз",1477,1,"force_02mob#party::OnMyMobDead";
+	monster "force_1-2",173,40,"Арклоуз",1477,1,"force_02mob#party::OnMyMobDead";
+	monster "force_1-2",173,40,"Арклоуз",1477,1,"force_02mob#party::OnMyMobDead";
+	monster "force_1-2",181,25,"Арклоуз",1477,1,"force_02mob#party::OnMyMobDead";
+	monster "force_1-2",181,25,"Арклоуз",1477,1,"force_02mob#party::OnMyMobDead";
+	end;
+
+OnReset:
+	killmonster "force_1-2","force_02mob#party::OnMyMobDead";
+	end;
+
+OnMyMobDead:
+	if (mobcount("force_1-2","force_02mob#party::OnMyMobDead") < 1) {
+		enablenpc "force_02_00";
+		donpcevent "Slipslowrun#party::On02_End";
+		set $arn_partyc,$arn_partyc +1;
+		if($arn_partyc == 3) {
+			donpcevent "Slipslowrun#party::On04_Start";
+			enablenpc "force_03_04";
+			enablenpc "force_04start#party";
+		}
+	}
+	end;
+}
+
+force_1-2,99,66,0	script	force_03start#party	-1,1,1,{
+OnTouch_:
+	donpcevent "force_03mob#party::OnEnable";
+	disablenpc "force_03start#party";
+	end;
+}
+
+-	script	force_03mob#party	-1,{
+OnEnable:
+	monster "force_1-2",89,81,"Русалка",1451,1,"force_03mob#party::OnMyMobDead";
+	monster "force_1-2",90,81,"Русалка",1451,1,"force_03mob#party::OnMyMobDead";
+	monster "force_1-2",91,81,"Русалка",1451,1,"force_03mob#party::OnMyMobDead";
+	monster "force_1-2",92,81,"Русалка",1451,1,"force_03mob#party::OnMyMobDead";
+	monster "force_1-2",93,81,"Русалка",1451,1,"force_03mob#party::OnMyMobDead";
+	monster "force_1-2",96,85,"Призрачный ветер",1450,1,"force_03mob#party::OnMyMobDead";
+	monster "force_1-2",98,85,"Призрачный ветер",1450,1,"force_03mob#party::OnMyMobDead";
+	monster "force_1-2",100,85,"Призрачный ветер",1450,1,"force_03mob#party::OnMyMobDead";
+	monster "force_1-2",102,85,"Призрачный ветер",1450,1,"force_03mob#party::OnMyMobDead";
+	monster "force_1-2",104,85,"Призрачный ветер",1450,1,"force_03mob#party::OnMyMobDead";
+	monster "force_1-2",88,79,"Девиручи",1433,1,"force_03mob#party::OnMyMobDead";
+	monster "force_1-2",90,79,"Девиручи",1433,1,"force_03mob#party::OnMyMobDead";
+	monster "force_1-2",92,79,"Девиручи",1433,1,"force_03mob#party::OnMyMobDead";
+	monster "force_1-2",94,79,"Девиручи",1433,1,"force_03mob#party::OnMyMobDead";
+	monster "force_1-2",96,79,"Девиручи",1433,1,"force_03mob#party::OnMyMobDead";
+	monster "force_1-2",98,79,"Девиручи",1433,1,"force_03mob#party::OnMyMobDead";
+	monster "force_1-2",100,79,"Девиручи",1433,1,"force_03mob#party::OnMyMobDead";
+	monster "force_1-2",102,79,"Девиручи",1433,1,"force_03mob#party::OnMyMobDead";
+	monster "force_1-2",104,79,"Девиручи",1433,1,"force_03mob#party::OnMyMobDead";
+	monster "force_1-2",106,79,"Девиручи",1433,1,"force_03mob#party::OnMyMobDead";
+	monster "force_1-2",108,79,"Девиручи",1433,1,"force_03mob#party::OnMyMobDead";
+	monster "force_1-2",110,79,"Девиручи",1433,1,"force_03mob#party::OnMyMobDead";
+	monster "force_1-2",91,86,"Странник",1490,1,"force_03mob#party::OnMyMobDead";
+	monster "force_1-2",108,86,"Странник",1490,1,"force_03mob#party::OnMyMobDead";
+	monster "force_1-2",91,69,"Странник",1490,1,"force_03mob#party::OnMyMobDead";
+	monster "force_1-2",108,69,"Странник",1490,1,"force_03mob#party::OnMyMobDead";
+	end;
+
+OnReset:
+	killmonster "force_1-2","force_03mob#party::OnMyMobDead";
+	end;
+
+OnMyMobDead:
+	if (mobcount("force_1-2","force_03mob#party::OnMyMobDead") < 1) {
+		enablenpc "force_03_00";
+		donpcevent "Slipslowrun#party::On03_End";
+		set $arn_partyc,$arn_partyc +1;
+		if($arn_partyc == 3) {
+			donpcevent "Slipslowrun#party::On04_Start";
+			enablenpc "force_03_04";
+			enablenpc "force_04start#party";
+		}
+	}
+	end;
+}
+
+force_1-2,162,78,0	script	force_04start#party	-1,3,3,{
+OnTouch_:
+	donpcevent "force_04mob#party::OnEnable";
+	disablenpc "force_04start#party";
+	end;
+}
+
+-	script	force_04mob#party	-1,{
+OnEnable:
+	monster "force_1-2",174,78,"Пеномена",1441,1,"force_04mob#party::OnMyMobDead";
+	monster "force_1-2",184,78,"Пеномена",1441,1,"force_04mob#party::OnMyMobDead";
+	monster "force_1-2",184,68,"Пеномена",1441,1,"force_04mob#party::OnMyMobDead";
+	monster "force_1-2",174,68,"Пеномена",1441,1,"force_04mob#party::OnMyMobDead";
+	monster "force_1-2",169,87,"Ридворд",1478,1,"force_04mob#party::OnMyMobDead";
+	monster "force_1-2",170,87,"Ридворд",1478,1,"force_04mob#party::OnMyMobDead";
+	monster "force_1-2",171,87,"Ридворд",1478,1,"force_04mob#party::OnMyMobDead";
+	monster "force_1-2",172,87,"Ридворд",1478,1,"force_04mob#party::OnMyMobDead";
+	monster "force_1-2",169,77,"Ридворд",1478,1,"force_04mob#party::OnMyMobDead";
+	monster "force_1-2",170,77,"Ридворд",1478,1,"force_04mob#party::OnMyMobDead";
+	monster "force_1-2",171,77,"Ридворд",1478,1,"force_04mob#party::OnMyMobDead";
+	monster "force_1-2",172,77,"Ридворд",1478,1,"force_04mob#party::OnMyMobDead";
+	monster "force_1-2",183,83,"Мёртвая тень",1566,1,"force_04mob#party::OnMyMobDead";
+	monster "force_1-2",183,80,"Мёртвая тень",1566,1,"force_04mob#party::OnMyMobDead";
+	monster "force_1-2",183,73,"Мёртвая тень",1566,1,"force_04mob#party::OnMyMobDead";
+	monster "force_1-2",183,70,"Мёртвая тень",1566,1,"force_04mob#party::OnMyMobDead";
+	monster "force_1-2",179,77,"Мёртвая тень",1566,1,"force_04mob#party::OnMyMobDead";
+	monster "force_1-2",169,72,"Штурмовик",1364,1,"force_04mob#party::OnMyMobDead";
+	monster "force_1-2",171,72,"Штурмовик",1364,1,"force_04mob#party::OnMyMobDead";
+	monster "force_1-2",173,72,"Штурмовик",1364,1,"force_04mob#party::OnMyMobDead";
+	monster "force_1-2",175,72,"Штурмовик",1364,1,"force_04mob#party::OnMyMobDead";
+	monster "force_1-2",177,72,"Штурмовик",1364,1,"force_04mob#party::OnMyMobDead";
+	end;
+
+OnReset:
+	killmonster "force_1-2","force_04mob#party::OnMyMobDead";
+	end;
+
+OnMyMobDead:
+	if (mobcount("force_1-2","force_04mob#party::OnMyMobDead") < 1) {
+		enablenpc "force_04_03";
+		enablenpc "force_03_05";
+		enablenpc "force_05start#party";
+		donpcevent "Slipslowrun#party::On04_End1";
+	}
+	end;
+}
+
+force_1-2,36,77,0	script	force_05start#party	-1,1,1,{
+OnTouch_:
+	donpcevent "force_05mob#party::OnEnable";
+	disablenpc "force_05start#party";
+	end;
+}
+
+-	script	force_05mob#party	-1,{
+OnEnable:
+	monster "force_1-2",25,68,"Пеномена",1441,1,"force_05mob#party::OnMyMobDead";
+	monster "force_1-2",36,68,"Пеномена",1441,1,"force_05mob#party::OnMyMobDead";
+	monster "force_1-2",16,88,"Пеномена",1441,1,"force_05mob#party::OnMyMobDead";
+	monster "force_1-2",15,78,"Пеномена",1441,1,"force_05mob#party::OnMyMobDead";
+	monster "force_1-2",33,88,"Жало",1489,1,"force_05mob#party::OnMyMobDead";
+	monster "force_1-2",29,87,"Жало",1489,1,"force_05mob#party::OnMyMobDead";
+	monster "force_1-2",25,81,"Жало",1489,1,"force_05mob#party::OnMyMobDead";
+	monster "force_1-2",25,78,"Жало",1489,1,"force_05mob#party::OnMyMobDead";
+	monster "force_1-2",25,72,"Жало",1489,1,"force_05mob#party::OnMyMobDead";
+	monster "force_1-2",29,70,"Жало",1489,1,"force_05mob#party::OnMyMobDead";
+	monster "force_1-2",21,70,"Жало",1489,1,"force_05mob#party::OnMyMobDead";
+	monster "force_1-2",19,76,"Жало",1489,1,"force_05mob#party::OnMyMobDead";
+	monster "force_1-2",19,83,"Жало",1489,1,"force_05mob#party::OnMyMobDead";
+	monster "force_1-2",23,89,"Жало",1489,1,"force_05mob#party::OnMyMobDead";
+	monster "force_1-2",22,85,"Судорога",1570,1,"force_05mob#party::OnMyMobDead";
+	monster "force_1-2",23,85,"Судорога",1570,1,"force_05mob#party::OnMyMobDead";
+	monster "force_1-2",24,85,"Судорога",1570,1,"force_05mob#party::OnMyMobDead";
+	monster "force_1-2",23,86,"Судорога",1570,1,"force_05mob#party::OnMyMobDead";
+	monster "force_1-2",22,86,"Судорога",1570,1,"force_05mob#party::OnMyMobDead";
+	monster "force_1-2",22,71,"Судорога",1570,1,"force_05mob#party::OnMyMobDead";
+	monster "force_1-2",22,72,"Судорога",1570,1,"force_05mob#party::OnMyMobDead";
+	monster "force_1-2",23,71,"Судорога",1570,1,"force_05mob#party::OnMyMobDead";
+	monster "force_1-2",23,72,"Судорога",1570,1,"force_05mob#party::OnMyMobDead";
+	monster "force_1-2",24,71,"Судорога",1570,1,"force_05mob#party::OnMyMobDead";
+	end;
+
+OnReset:
+	killmonster "force_1-2","force_05mob#party::OnMyMobDead";
+	end;
+
+OnMyMobDead:
+	if (mobcount("force_1-2","force_05mob#party::OnMyMobDead") < 1) {
+		donpcevent "arena_p::On06_Start";
+		donpcevent "Slipslowrun#party::On05_End2";
+	}
+	end;
+}
+
+force_1-2,26,118,0	script	force_06start#party	-1,1,1,{
+OnTouch_:
+	donpcevent "force_06mob#party::OnEnable";
+	disablenpc "force_06start#party";
+	end;
+}
+
+-	script	force_06mob#party	-1,{
+OnEnable:
+	monster "force_1-2",19,135,"Облачный отшельник",1531,1,"force_06mob#party::OnMyMobDead";
+	monster "force_1-2",24,135,"Облачный отшельник",1531,1,"force_06mob#party::OnMyMobDead";
+	monster "force_1-2",28,135,"Облачный отшельник",1531,1,"force_06mob#party::OnMyMobDead";
+	monster "force_1-2",32,135,"Облачный отшельник",1531,1,"force_06mob#party::OnMyMobDead";
+	monster "force_1-2",24,127,"Синоби",1560,1,"force_06mob#party::OnMyMobDead";
+	monster "force_1-2",27,127,"Синоби",1560,1,"force_06mob#party::OnMyMobDead";
+	monster "force_1-2",24,128,"Синоби",1560,1,"force_06mob#party::OnMyMobDead";
+	monster "force_1-2",27,128,"Синоби",1560,1,"force_06mob#party::OnMyMobDead";
+	monster "force_1-2",24,129,"Синоби",1560,1,"force_06mob#party::OnMyMobDead";
+	monster "force_1-2",27,129,"Синоби",1560,1,"force_06mob#party::OnMyMobDead";
+	monster "force_1-2",16,140,"Тенгу",1563,1,"force_06mob#party::OnMyMobDead";
+	monster "force_1-2",16,136,"Тенгу",1563,1,"force_06mob#party::OnMyMobDead";
+	monster "force_1-2",16,132,"Тенгу",1563,1,"force_06mob#party::OnMyMobDead";
+	monster "force_1-2",16,128,"Тенгу",1563,1,"force_06mob#party::OnMyMobDead";
+	monster "force_1-2",16,124,"Тенгу",1563,1,"force_06mob#party::OnMyMobDead";
+	monster "force_1-2",16,120,"Тенгу",1563,1,"force_06mob#party::OnMyMobDead";
+	monster "force_1-2",16,140,"Злая нимфа",1564,1,"force_06mob#party::OnMyMobDead";
+	monster "force_1-2",16,136,"Злая нимфа",1564,1,"force_06mob#party::OnMyMobDead";
+	monster "force_1-2",16,132,"Злая нимфа",1564,1,"force_06mob#party::OnMyMobDead";
+	monster "force_1-2",16,128,"Злая нимфа",1564,1,"force_06mob#party::OnMyMobDead";
+	monster "force_1-2",16,124,"Злая нимфа",1564,1,"force_06mob#party::OnMyMobDead";
+	monster "force_1-2",16,120,"Злая нимфа",1564,1,"force_06mob#party::OnMyMobDead";
+	end;
+
+OnReset:
+	killmonster "force_1-2","force_06mob#party::OnMyMobDead";
+	end;
+
+OnMyMobDead:
+	if (mobcount("force_1-2","force_06mob#party::OnMyMobDead") < 1) {
+		donpcevent "arena_p::On07_Start";
+		donpcevent "Slipslowrun#party::On06_End";
+		set $arn_partyc,$arn_partyc +1;
+	}
+	end;
+}
+
+force_1-2,92,124,0	script	force_07start#party	-1,1,1,{
+OnTouch_:
+	donpcevent "force_07mob#party::OnEnable";
+	disablenpc "force_07start#party";
+	end;
+}
+
+-	script	force_07mob#party	-1,{
+OnEnable:
+	monster "force_1-2",104,134,"Великий генерал",1541,1,"force_07mob#party::OnMyMobDead";
+	monster "force_1-2",104,136,"Великий генерал",1541,1,"force_07mob#party::OnMyMobDead";
+	monster "force_1-2",104,137,"Великий генерал",1541,1,"force_07mob#party::OnMyMobDead";
+	monster "force_1-2",104,139,"Великий генерал",1541,1,"force_07mob#party::OnMyMobDead";
+	monster "force_1-2",111,134,"Великий генерал",1541,1,"force_07mob#party::OnMyMobDead";
+	monster "force_1-2",111,136,"Великий генерал",1541,1,"force_07mob#party::OnMyMobDead";
+	monster "force_1-2",111,137,"Великий генерал",1541,1,"force_07mob#party::OnMyMobDead";
+	monster "force_1-2",111,139,"Великий генерал",1541,1,"force_07mob#party::OnMyMobDead";
+	monster "force_1-2",98,122,"Калитцбург",1438,1,"force_07mob#party::OnMyMobDead";
+	monster "force_1-2",90,119,"Калитцбург",1438,1,"force_07mob#party::OnMyMobDead";
+	monster "force_1-2",98,122,"Палач",1487,1,"force_07mob#party::OnMyMobDead";
+	monster "force_1-2",108,140,"Химера",1456,1,"force_07mob#party::OnMyMobDead";
+	end;
+
+OnReset:
+	killmonster "force_1-2","force_07mob#party::OnMyMobDead";
+	end;
+
+OnMyMobDead:
+	if (mobcount("force_1-2","force_07mob#party::OnMyMobDead") < 1) {
+		donpcevent "arena_p::On08_Start";
+		donpcevent "Slipslowrun#party::On07_End";
+		set $arn_partyc,$arn_partyc +1;
+	}
+	end;
+}
+
+force_1-2,173,118,0	script	force_08start#party	-1,1,1,{
+OnTouch_:
+	donpcevent "force_08mob#party::OnEnable";
+	disablenpc "force_08start#party";
+	end;
+}
+
+-	script	force_08mob#party	-1,{
+OnEnable:
+	monster "force_1-2",172,154,"Калитцбург",1438,1,"force_08mob#party::OnMyMobDead";
+	monster "force_1-2",174,145,"Гостринг",1576,1,"force_08mob#party::OnMyMobDead";
+	monster "force_1-2",174,145,"Химера",1456,1,"force_08mob#party::OnMyMobDead";
+	for(set .@i,0; .@i<5; set .@i,.@i+1) {
+		monster "force_1-2",rand(162,184),rand(122,185),"Несправедливость",1446,1,"force_08mob#party::OnMyMobDead";
+	}
+	monster "force_1-2",rand(162,184),rand(122,185),"Лучник Райдрика",1453,1,"force_08mob#party::OnMyMobDead";
+	for(set .@i,0; .@i<5; set .@i,.@i+1) {
+		monster "force_1-2",rand(162,184),rand(122,185),"Ночной ужас",1554,1,"force_08mob#party::OnMyMobDead";
+	}
+	for(set .@i,0; .@i<6; set .@i,.@i+1) {
+		monster "force_1-2",rand(162,184),rand(122,185),"Древняя мумия",1522,1,"force_08mob#party::OnMyMobDead";
+	}
+	for(set .@i,0; .@i<10; set .@i,.@i+1) {
+		monster "force_1-2",rand(162,184),rand(122,185),"Заключённый-скелет",1479,1,"force_08mob#party::OnMyMobDead";
+	}
+	for(set .@i,0; .@i<5; set .@i,.@i+1) {
+		monster "force_1-2",rand(162,184),rand(122,185),"Охотник на мух",1422,1,"force_08mob#party::OnMyMobDead";
+	}
+	end;
+
+OnReset:
+	killmonster "force_1-2","force_08mob#party::OnMyMobDead";
+	end;
+
+OnMyMobDead:
+	if (mobcount("force_1-2","force_08mob#party::OnMyMobDead") < 1) {
+		donpcevent "arena_p::On09_Start";
+		donpcevent "Slipslowrun#party::On08_End";
+		set $arn_partyc,$arn_partyc +1;
+	}
+	end;
+}
+
+force_1-2,133,178,0	script	force_09start#party	-1,1,1,{
+OnTouch_:
+	donpcevent "force_09mob#party::OnEnable";
+	disablenpc "force_09start#party";
+	end;
+}
+
+-	script	force_09mob#party	-1,{
+OnEnable:
+	monster "force_1-2",86,180,"Старейшина",1573,1,"force_09mob#party::OnMyMobDead";
+	monster "force_1-2",86,176,"Старейшина",1573,1,"force_09mob#party::OnMyMobDead";
+	monster "force_1-2",95,183,"Старейшина",1573,1,"force_09mob#party::OnMyMobDead";
+	monster "force_1-2",94,175,"Старейшина",1573,1,"force_09mob#party::OnMyMobDead";
+	monster "force_1-2",76,178,"Старейшина",1573,1,"force_09mob#party::OnMyMobDead";
+	monster "force_1-2",84,179,"Взрыв",1532,1,"force_09mob#party::OnMyMobDead";
+	monster "force_1-2",74,181,"Взрыв",1532,1,"force_09mob#party::OnMyMobDead";
+	monster "force_1-2",73,176,"Взрыв",1532,1,"force_09mob#party::OnMyMobDead";
+	monster "force_1-2",62,178,"Взрыв",1532,1,"force_09mob#party::OnMyMobDead";
+	monster "force_1-2",68,177,"Взрыв",1532,1,"force_09mob#party::OnMyMobDead";
+	monster "force_1-2",122,177,"Лавовый голем",1549,1,"force_09mob#party::OnMyMobDead";
+	monster "force_1-2",112,179,"Лавовый голем",1549,1,"force_09mob#party::OnMyMobDead";
+	monster "force_1-2",122,178,"Анолиан",1488,1,"force_09mob#party::OnMyMobDead";
+	monster "force_1-2",121,177,"Анолиан",1488,1,"force_09mob#party::OnMyMobDead";
+	monster "force_1-2",122,177,"Анолиан",1488,1,"force_09mob#party::OnMyMobDead";
+	set $force_09_pt,15;
+	end;
+
+OnReset:
+	killmonster "force_1-2","force_09mob#party::OnMyMobDead";
+	end;
+
+OnMyMobDead:
+	if (mobcount("force_1-2","force_09mob#party::OnMyMobDead") < 1) {
+		donpcevent "arena_p::On10_Start";
+		donpcevent "Slipslowrun#party::On09_End";
+		set $arn_partyc,$arn_partyc +1;
+	}
+	end;
+}
+
+force_1-2,29,178,0	script	force_10start#party	-1,1,1,{
+OnTouch_:
+	donpcevent "force_10mob-1#party::OnEnable";
+	disablenpc "force_10start#party";
+	end;
+}
+
+-	script	force_10mob-1#party	-1,{
+OnEnable:
+	switch(rand(1,2)) {
+	case 1:
+		monster "force_1-2",16,179,"Злой повелитель змей",1529,1,"force_10mob-1#party::OnMyMobDead";
+		break;
+	case 2:
+		monster "force_1-2",24,179,"Дракула",1530,1,"force_10mob-1#party::OnMyMobDead";
+		break;
+	}
+	end;
+
+OnReset:
+	killmonster "force_1-2","force_10mob-1#party::OnMyMobDead";
+	end;
+
+OnMyMobDead:
+	if (mobcount("force_1-2","force_10mob-1#party::OnMyMobDead") < 1)
+		donpcevent "force_10mob-2#party::OnEnable";
+	end;
+}
+
+-	script	force_10mob-2#party	-1,{
+OnEnable:
+	monster "force_1-2",16,179,"Самурай-спектр",1542,1,"force_10mob-2#party::OnMyMobDead";
+	monster "force_1-2",16,179,"Синоби",1560,1,"force_10mob-2#party::OnMyMobDead";
+	monster "force_1-2",16,179,"Синоби",1560,1,"force_10mob-2#party::OnMyMobDead";
+	monster "force_1-2",16,179,"Синоби",1560,1,"force_10mob-2#party::OnMyMobDead";
+	monster "force_1-2",16,179,"Синоби",1560,1,"force_10mob-2#party::OnMyMobDead";
+	monster "force_1-2",16,179,"Синоби",1560,1,"force_10mob-2#party::OnMyMobDead";
+	end;
+
+OnReset:
+	killmonster "force_1-2","force_10mob-2#party::OnMyMobDead";
+	end;
+
+OnMyMobDead:
+	if (mobcount("force_1-2","force_10mob-2#party::OnMyMobDead") < 1) {
+		donpcevent "arena_p::OnExit";
+		donpcevent "Slipslowrun#party::On10_End";
+		set $arn_partyc,0;
+	}
+	end;
+}
+
+force_1-2,59,178,0	script	force_exit#party	-1,1,1,{
+OnTouch_:
+	donpcevent "force_exitmob#party::OnEnable";
+	disablenpc "force_exit#party";
+	end;
+}
+
+-	script	force_exitmob#party	-1,{
+OnEnable:
+	monster "force_1-2",95,177,"Прощай",1393,1,"force_exitmob#party::OnMyMobDead";
+	monster "force_1-2",95,177,"Ненавижу тебя",1543,1,"force_exitmob#party::OnMyMobDead";
+	monster "force_1-2",95,177,"Я люблю шоколад",1472,1,"force_exitmob#party::OnMyMobDead";
+	monster "force_1-2",95,177,"Тебе нравится, а?",1472,1,"force_exitmob#party::OnMyMobDead";
+	monster "force_1-2",95,177,"Прости",1420,1,"force_exitmob#party::OnMyMobDead";
+	monster "force_1-2",95,177,"Тристан II",1562,1,"force_exitmob#party::OnMyMobDead";
+	monster "force_1-2",95,177,"Я голоден",1468,1,"force_exitmob#party::OnMyMobDead";
+	monster "force_1-2",95,177,"Пока",1419,1,"force_exitmob#party::OnMyMobDead";
+	monster "force_1-2",95,177,"Береги себя",1394,1,"force_exitmob#party::OnMyMobDead";
+	monster "force_1-2",95,177,"Сексуальное тело",1578,1,"force_exitmob#party::OnMyMobDead";
+	monster "force_1-2",95,177,"Давление",1471,1,"force_exitmob#party::OnMyMobDead";
+	monster "force_1-2",95,177,"Проще относись",1491,1,"force_exitmob#party::OnMyMobDead";
+	monster "force_1-2",95,177,"Ты меня обидишь?",1555,1,"force_exitmob#party::OnMyMobDead";
+	monster "force_1-2",95,177,"Торговец",1428,1,"force_exitmob#party::OnMyMobDead";
+	monster "force_1-2",95,177,"Мисс Ким",1472,1,"force_exitmob#party::OnMyMobDead";
+	monster "force_1-2",95,177,"Боевые искусства",1472,1,"force_exitmob#party::OnMyMobDead";
+	monster "force_1-2",95,177,"Подрабатывающий",1420,1,"force_exitmob#party::OnMyMobDead";
+	monster "force_1-2",95,177,"Шеф",1562,1,"force_exitmob#party::OnMyMobDead";
+	monster "force_1-2",95,177,"Старая жёлтая коробка",1474,1,"force_exitmob#party::OnMyMobDead";
+	monster "force_1-2",95,177,"Летучая мышь",1419,1,"force_exitmob#party::OnMyMobDead";
+	monster "force_1-2",95,177,"Массовка",1394,1,"force_exitmob#party::OnMyMobDead";
+	monster "force_1-2",95,177,"Торговец молоком",1578,1,"force_exitmob#party::OnMyMobDead";
+	monster "force_1-2",95,177,"Милый",1471,1,"force_exitmob#party::OnMyMobDead";
+	monster "force_1-2",95,177,"О нет!",1491,1,"force_exitmob#party::OnMyMobDead";
+	monster "force_1-2",95,177,"Я не тень",1566,1,"force_exitmob#party::OnMyMobDead";
+	monster "force_1-2",95,177,"Мама-тень",1566,1,"force_exitmob#party::OnMyMobDead";
+	monster "force_1-2",95,177,"Папа-тень",1566,1,"force_exitmob#party::OnMyMobDead";
+	monster "force_1-2",95,177,"Книга[3]",1478,1,"force_exitmob#party::OnMyMobDead";
+	monster "force_1-2",95,177,"Дневник для обмена",1478,1,"force_exitmob#party::OnMyMobDead";
+	end;
+
+OnReset:
+	killmonster "force_1-2","force_exitmob#party::OnMyMobDead";
+	end;
+
+OnMyMobDead:
+	end;
+}
+
+prt_are_in,181,135,3	script	Staff#party-1	67,{
+	mes "[Персонал]";
+	mes "Вы хорошо поработали.";
+	mes "Даже если вам не удалось пройти битву со временем, я награжу вас небольшой суммой очков арены.";
+	next;
+	if (arena_point == 30000) {
+		mes "[Персонал]";
+		mes "Ага!";
+		mes "У тебя уже достаточно очков арены.";
+		mes "Потрать часть очков позже. Когда увидимся в следующий раз, я обязательно дам тебе награду.";
+		next;
+	}
+	else set arena_point, arena_point + 1;
+	mes "[Персонал]";
+	mes "Провожу тебя наружу. Надеюсь, ты хорошо провёл время.";
+	close2;
+	specialeffect2 EF_HIT5;
+	warp "arena_room",100,75;
+	end;
+}
+
+prt_are_in,77,135,3	script	Staff#party-2	67,{
+	if($arena_minptend < $arena_minptst) {
+		if($arena_secptend < $arena_secptst) {
+			set @record_minpt,60 - $arena_minptst + $arena_minptend -1;
+			set @record_secpt,60 - $arena_secptst + $arena_secptend;
+		} else {
+			set @record_minpt,60 - $arena_minptst + $arena_minptend;
+			set @record_secpt,$arena_secptend - $arena_secptst;
+		}
+	} else {
+		if($arena_secptend < $arena_secptst) {
+			set @record_minpt,$arena_minptend - $arena_minptst -1;
+			set @record_secpt,60 - $arena_secptst + $arena_secptend;
+		} else {
+			set @record_minpt,$arena_minptend - $arena_minptst;
+			set @record_secpt,$arena_secptend - $arena_secptst;
+		}
+	}
+	set @gappt,(60 * $top_ptmin + $top_ptsec) - (60 * @record_minpt + @record_secpt);
+	mes "[Персонал]";
+	mes "Воу, вы хорошо поработали~ ";
+	mes "Твоё имя...^3131FF" + strcharinfo(0) +"^000000, не так ли?";
+	mes "^3131FF"+ strcharinfo(0) +"^000000, общее время, затраченное на прохождение битвы..";
+	next;
+	mes "[Персонал]";
+	mes "составляет "+@record_minpt+" мин. "+@record_secpt+" сек.";
+	mes "Поздравляем!";
+	next;
+	mes "[Персонал]";
+	mes "Самое быстрое пати среди прошедших битву со временем пати-арены — ^3131FF"+$arena_pttopn$+"^000000.";
+	next;
+	mes "[Персонал]";
+	mes "Время пати ^3131FF"+$arena_pttopn$+"^000000 составило ^3131FF"+$top_ptmin+"^000000 мин. ^3131FF"+$top_ptsec+"^000000 сек.";
+	next;
+	if (@gappt < 0) {
+		mes "[Персонал]";
+		mes "Хоть вы и не поставили новый рекорд, надеюсь, в следующий раз получится.";
+		next;
+		if (arena_point > 29980) {
+			mes "[Персонал]";
+			mes "Тогда позволь наградить тебя очками арены....э?";
+			mes "Твои очки арены превысили максимальное количество. Я не могу дать тебе больше, пока ты не потратишь часть очков.";
+			next;
+			mes "[Персонал]";
+			mes "Количество твоих очков арены можно проверить в комнате ожидания арены.";
+			next;
+			mes "[Персонал]";
+			mes "Надеюсь, ты хорошо провёл время, и позволь проводить тебя ко входу на арену.";
+			mes "Спасибо.";
+			close2;
+		} else {
+			set arena_point, arena_point + 40;
+			mes "[Персонал]";
+			mes "Позволь наградить тебя очками арены.";
+			mes "Если хочешь проверить количество твоих очков арены, сходи поговори с ^3131FFВендигосом^000000 у входа на арену.";
+			next;
+			mes "[Персонал]";
+			mes "Провожу тебя ко входу на арену.";
+			mes "До встречи~";
+			close2;
+		}
+		if (is_party_leader() == true) {
+			donpcevent "#arn_timer_pt::OnStop";
+			donpcevent "alloff#pt::OnEnable";
+			donpcevent "Ponox::OnStart";
+		}
+		specialeffect2 EH_HIT5;
+ 		donpcevent "cast#pt::OnNomal1";
+		warp "arena_room",100,75;
+		end;
+	} else {
+		emotion ET_HUK;
+		mes "[Персонал]";
+		mes "Воу! Вы обновили рекорд!";
+		mes "Какая отличная работа!";
+		next;
+		if (is_party_leader() == true) {
+			mes "[Персонал]";
+			mes "Вы можете записать себя и членов своего пати в ^FF0000зал славы битвы со временем пати-арены^000000.";
+			mes "Когда введёшь имя, оно останется на вершине, пока кто-нибудь не поставит новый рекорд.";
+			next;
+			mes "[Персонал]";
+			mes "Введите имя не длиннее 10 букв, которое представит тебя и членов твоего пати.";
+			next;
+			switch( select( "Ок.","Дай подумать." ) )  {
+			case 1:
+				input .@arnparty$;
+				mes "[Персонал]";
+				mes "Ты ввёл ^3131FF"+.@arnparty$+"^000000. Верно?";
+				next;
+				switch( select( "Да","Нет" ) ) {
+				case 1:
+					set $top_ptmin, @record_minpt;
+					set $top_ptsec, @record_secpt;
+					set $arena_pttopn$,.@arnparty$;
+					donpcevent "Vendigos::OnLineRec_pt";
+					mes "[Персонал]";
+					mes "Ваш рекорд записан.";
+					next;
+					break;
+				case 2:
+					mes "[Персонал]";
+					mes "Не торопись и придумай красивое имя.";
+					close;
+				}
+				break;
+			case 2:
+				mes "[Персонал]";
+				mes "Не торопись и придумай красивое имя.";
+				close;
+			}
+		}
+		if (arena_point > 29900) {
+			mes "[Персонал]";
+			mes "Тогда позволь наградить тебя очками арены....э?";
+			mes "Твои очки арены превысили максимальное количество. Я не могу дать тебе больше, пока ты не потратишь часть очков.";
+			next;
+			mes "[Персонал]";
+			mes "Количество твоих очков арены можно проверить в комнате ожидания арены.";
+			next;
+			mes "[Персонал]";
+			mes "Надеюсь, ты хорошо провёл время, и позволь проводить тебя ко входу на арену.";
+			mes "Спасибо.";
+			close2;
+		} else {
+			mes "[Персонал]";
+			mes "Позволь наградить тебя очками арены.";
+			mes "И заодно, раз вы обновили рекорд, в этот раз вы получите дополнительную порцию очков.";
+			next;
+			set arena_point, arena_point + 100;
+			mes "[Персонал]";
+			mes "Позволь наградить тебя очками арены.";
+			mes "Если хочешь проверить количество твоих очков арены, сходи поговори с ^3131FFВендигосом^000000 у входа на арену.";
+			next;
+			mes "[Персонал]";
+			mes "Провожу тебя ко входу на арену.";
+			mes "До встречи~";
+			close2;
+		}
+		if (is_party_leader() == true) {
+			donpcevent "#arn_timer_pt::OnStop";
+			donpcevent "alloff#pt::OnEnable";
+			donpcevent "Ponox::OnStart";
+		}
+		specialeffect2 EF_HIT5;
+		warp "arena_room",100,75;
+		end;
+	}
+}
+
+-	script	#arn_timer_pt	-1,{
+OnEnter:
+	initnpctimer;
+	end;
+
+OnTimer2000:
+	mapannounce "prt_are_in","Это оповещение информирует об ограничениях пати-арены.",0,0xFFCE00;
+	end;
+
+OnTimer3000:
+	mapannounce "prt_are_in","Для плавной игры выходной варп-портал откроется через 1 минуту.",0,0xFFCE00;
+	end;
+
+OnTimer4000:
+	mapannounce "prt_are_in","Пожалуйста, завершите бой как можно быстрее, чтобы избежать неудобств. Спасибо за понимание.",0,0xFFCE00;
+	end;
+
+OnTimer60000:
+ 	donpcevent "cast#pt::OnTimeOver2";
+	donpcevent "arn_warp_pt::OnOut";
+	donpcevent "#arn_timer_pt::OnStop";
+	donpcevent "alloff#pt::OnEnable";
+	donpcevent "Ponox::OnStart";
+	end;
+
+OnStop:
+	stopnpctimer;
+	end; 
+}
+
+-	script	arn_warp_pt	-1,{
+OnOut:
+	areawarp "prt_are_in",66,143,81,126,"arena_room",100,75;
+	end;
+}
+
+-	script	cast#pt	-1,{
+OnTimeOver1:
+	mapannounce "force_2-1","Арена будет перезапущена из-за ошибки, возникшей во время битвы.",0,0xFFCE00;
+	end;
+
+OnNomal1:
+	mapannounce "force_2-1","Арена будет перезапущена.",0,0xFFCE00;
+	end;
+
+OnNomal2:
+	mapannounce "force_2-1","Арена будет перезапущена.",0,0xFFCE00;
+	end;
+
+OnTimeOver2:
+	mapannounce "force_2-1","Арена будет перезапущена из-за ошибки в комнате ожидания.",0,0xFFCE00;
+	end;
+}
+
+-	script	alloff#pt	-1,{
+OnEnable:
+	mapwarp "force_1-2","prt_are_in",126,139,0,0;
+	donpcevent "force_01mob#party::OnReset";
+	donpcevent "force_02mob#party::OnReset";
+	donpcevent "force_03mob#party::OnReset";
+	donpcevent "force_04mob#party::OnReset";
+	donpcevent "force_05mob#party::OnReset";
+	donpcevent "force_06mob#party::OnReset";
+	donpcevent "force_07mob#party::OnReset";
+	donpcevent "force_08mob#party::OnReset";
+	donpcevent "force_09mob#party::OnReset";
+	donpcevent "force_10mob-1#party::OnReset";
+	donpcevent "force_10mob-2#party::OnReset";
+	donpcevent "force_exitmob#party::OnReset";
+	//disablenpc "force_01mob#party";
+	//disablenpc "force_02mob#party";
+	//disablenpc "force_03mob#party";
+	//disablenpc "force_04mob#party";
+	//disablenpc "force_05mob#party";
+	//disablenpc "force_06mob#party";
+	//disablenpc "force_07mob#party";
+	//disablenpc "force_08mob#party";
+	//disablenpc "force_09mob#party";
+	//disablenpc "force_10mob-1#party";
+	//disablenpc "force_10mob-2#party";
+	enablenpc "force_01start#party";
+	enablenpc "force_02start#party";
+	enablenpc "force_03start#party";
+	disablenpc "force_04start#party";
+	disablenpc "force_05start#party";
+	disablenpc "force_06start#party";
+	disablenpc "force_07start#party";
+	disablenpc "force_08start#party";
+	disablenpc "force_09start#party";
+	disablenpc "force_10start#party";
+	disablenpc "force_exit#party";
+	disablenpc "force_01_00";
+	disablenpc "force_02_00";
+	disablenpc "force_03_00";
+	disablenpc "force_03_05";
+	disablenpc "force_03_04";
+	disablenpc "force_04_03";
+	disablenpc "force_05_03";
+	disablenpc "force_05_06";
+	disablenpc "force_06_07";
+	disablenpc "force_07_08";
+	disablenpc "force_08_09";
+	disablenpc "force_09_10";
+	disablenpc "force_10_09";
+	disablenpc "force_09_exit";
+	disablenpc "arena_p";
+	donpcevent "Slipslowrun#party::OnTimerOff";
+	disablenpc "Slipslowrun#party";
+	disablenpc "arn_warp_pt";
+	set $arn_partywait,0;
+	set $arn_partyc,0;
+	donpcevent "#arn_timer_pt::OnStop";
+	enablenpc "Slipslowrun#party";
+	enablenpc "arena_p";
+	end;
+
+OnInit:
+	if(!$top_ptmin && !$top_ptsec) set $top_ptmin,10;
+	end;
+}

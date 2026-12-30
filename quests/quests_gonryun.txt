@@ -1,0 +1,3805 @@
+//===== rAthena Script ======================================= 
+//= Quest NPCs related to Kunlun
+//===== By: ==================================================
+//= KarLaeda
+//===== Current Version: ===================================== 
+//= 1.2
+//===== Compatible With: ===================================== 
+//= rAthena Project
+//===== Description: ========================================= 
+//= [Official Conversion]
+//= Квест «Сломанный меч» (старая механика сохранена)
+//= Квест «Потерянный нож»
+//===== Additional Comments: ================================= 
+//= 1.1 Fixed bad NPC header data to comply with rev. 11603. [L0ne_W0lf]
+//= 1.2 Rescripted to Aegis 10.3 standards. [L0ne_W0lf]
+//=     Added Lost Knife, updated dialog for Broken Sword
+//=     dungeon quest mechanics aportion is still the same.
+//= 1.2a Bugfixes (bugreport:2404) [Paradox924X]
+//= 1.2b More Bugfixes (bugreport:2407) [Paradox924X]
+//============================================================ 
+
+// Сломанный меч :: broken_sword
+//============================================================ 
+gon_in,17,93,5	script	Chief#gon	775,{
+	if (BaseLevel > 50) {
+		if (b_sword == 0) {
+			set b_sword,1;
+			mes "[Ши Янь Вэнь]";
+			mes "Хмм...?";
+			mes "О, приветствую~";
+			mes "Я Ши Янь Вэнь, старейшина";
+			mes "этой деревни. Позволь лично приветствовать тебя в Куньлуне.";
+			next;
+			mes "[Ши Янь Вэнь]";
+			mes "Хоть наша деревня и не сильно";
+			mes "общалась с другими городами,";
+			mes "мы недавно начали пускать";
+			mes "путешественников из Альберты.";
+			next;
+			mes "[Ши Янь Вэнь]";
+			mes "Чувствую, что этот город слишком";
+			mes "долго жил изоляции. Из-за этого";
+			mes "люди здесь пока не слишком приветливы с гостями.";
+			next;
+			mes "[Ши Янь Вэнь]";
+			mes "Более того, у нас в последнее время проблемы с ворами,";
+			mes "которые слишком уж разузвеселились в Куньлуне...";
+			mes "Ну, раз ты прибыл сюда с визитом,";
+			mes "надеюсь, тебе понравится.";
+			close;
+		}
+		else if (b_sword < 18) {
+			switch (b_sword) {
+			case 1:
+				mes "[Ши Янь Вэнь]";
+				mes "О, приветствую~";
+				mes "Я Ши Янь Вэнь, старейшина";
+				mes "этой деревни. Позволь лично приветствовать тебя в Куньлуне.";
+				next;
+				mes "[Ши Янь Вэнь]";
+				mes "Хоть наша деревня и не сильно";
+				mes "общалась с другими городами,";
+				mes "мы недавно начали пускать";
+				mes "путешественников из Альберты.";
+				next;
+				mes "[Ши Янь Вэнь]";
+				mes "Чувствую, что этот город слишком";
+				mes "долго жил в изоляции. Из-за этого";
+				mes "люди здесь пока не слишком приветливы с гостями.";
+				next;
+				mes "[Ши Янь Вэнь]";
+				mes "Более того, у нас в последнее время проблемы с ворами,";
+				mes "которые слишком уж развеселились в Куньлуне...";
+				mes "Ну, раз ты прибыл сюда с визитом,";
+				mes "надеюсь, тебе понравится.";
+				close;
+			case 2:
+				mes "[Ши Янь Вэнь]";
+				mes "О, это же ты~";
+				mes "Как тебе тут пока?";
+				mes "Ты наверняка заметил,";
+				mes "что деревня не такая уж и мирная, а?";
+				next;
+				if (select("Ничего страшного.:Я слышал, что что-то украли...") == 1) {
+					mes "[Ши Янь Вэнь]";
+					mes "Что ж, рад, что ты не против.";
+					mes "Только остерегайся грабителей,";
+					mes "и постарайся не вести себя";
+					mes "в деревне подозрительно.";
+					close;
+				}
+				mes "[Ши Янь Вэнь]";
+				mes "Хмм... ты слышал об этом?";
+				mes "Это было прошлой ночью. Слухи";
+				mes "правдивы. Увы, в деревне полно воров...";
+				next;
+				switch(select("......:Что украли?:Кто-нибудь пострадал?")) {
+				case 1:
+					mes "[Ши Янь Вэнь]";
+					mes "Не могу поверить, что это";
+					mes "и вправду случилось... Ну, если заметишь";
+					mes "подозрительных личностей";
+					mes "или найдёшь украденное, дай мне знать.";
+					set b_sword,3;
+					close;
+				case 2:
+					mes "[Ши Янь Вэнь]";
+					mes "Ну...";
+					mes "Эм... это был...";
+					mes "...просто обычный меч.";
+					mes "Но для нас он — семейная реликвия многих поколений.";
+					next;
+					mes "[Ши Янь Вэнь]";
+					mes "Я должен найти этот меч";
+					mes "любой ценой!";
+					mes "...но я не могу отправиться на поиски один. Я слишком занят.";
+					next;
+					mes "[Ши Янь Вэнь]";
+					mes "Ты ведь знаешь, каково это —";
+					mes "быть старейшиной деревни. Это большая беда...*вздох*";
+					next;
+					if (select("Надеюсь, вы найдёте его скоро.:Могу я найти его для вас?") == 1) {
+						mes "[Ши Янь Вэнь]";
+						mes "Эм.. спасибо.";
+						mes "Если как-нибудь наткнёшься на него,";
+						mes "дай мне знать.";
+						set b_sword,11;
+						close;
+					}
+					mes "[Ши Янь Вэнь]";
+					mes "О!~ Ты серьёзно??";
+					mes "...Люди в деревне в эти дни";
+					mes "очень напуганы из-за воров. Просить";
+					mes "их о помощи так трудно...";
+					next;
+					mes "[Ши Янь Вэнь]";
+					mes "Если поможешь мне найти меч, я непременно отплатю за твои труды.";
+					set b_sword,3;
+					close;
+				case 3:
+					mes "[Ши Янь Вэнь]";
+					mes "К счастью, никто не пострадал.";
+					mes "Но воры забрали ценную";
+					mes "семейную реликвию, что";
+					mes "передавалась из поколения";
+					mes "в поколение.";
+					next;
+					mes "[Ши Янь Вэнь]";
+					mes "Я должен найти этот меч";
+					mes "любой ценой!";
+					mes "...Но я не могу отправиться на поиски один. Я слишком занят.";
+					next;
+					mes "[Ши Янь Вэнь]";
+					mes "Ты ведь знаешь, каково это —";
+					mes "быть старейшиной деревни. Это большая беда...*вздох*";
+					next;
+					if (select("Надеюсь, вы найдёте его скоро.:Могу я найти его для вас?") == 1) {
+						mes "[Ши Янь Вэнь]";
+						mes "Эм.. спасибо.";
+						mes "Если как-нибудь наткнёшься на него,";
+						mes "дай мне знать.";
+						set b_sword,11;
+						close;
+					}
+					mes "[Ши Янь Вэнь]";
+					mes "О!~ Ты серьёзно??";
+					mes "...Люди в деревне в эти дни";
+					mes "очень напуганы из-за воров. Просить";
+					mes "их о помощи так трудно...";
+					next;
+					mes "[Ши Янь Вэнь]";
+					mes "Если поможешь мне найти меч, я непременно отплатю за твои труды.";
+					set b_sword,3;
+					close;
+				}
+			case 3:
+			case 4:
+			case 5:
+				mes "[Ши Янь Вэнь]";
+				mes "Ещё не нашёл?";
+				mes "Торопиться некуда, не суетись.";
+				mes "Сперва заботься о себе,";
+				mes "а уже потом";
+				mes "делай милости другим.";
+				close;
+			case 6:
+				mes "[Ши Янь Вэнь]";
+				mes "О, ты нашёл ключ?";
+				mes "Пока что выходит,";
+				mes "что ты справляешься отлично.";
+				mes "Возьми это старое семейное снадобье, оно, возможно, скоро пригодится.";
+				set b_sword,7;
+				getitem 504,3; //White_Potion
+				close;
+			case 7:
+				mes "[Ши Янь Вэнь]";
+				mes "Тебе может быть полезно знать, что вор получил ранение, так что, вероятно, он недалеко отсюда.";
+				close;
+			case 8:
+				mes "[Ши Янь Вэнь]";
+				mes "Что...?";
+				mes "Мой меч сломан!?";
+				mes "Невероятно~!!";
+				mes "Как это могло случиться??";
+				next;
+				mes "[Ши Янь Вэнь]";
+				mes "Сначала его украли, а теперь";
+				mes "он в кусках... *всхлип*";
+				mes "Не мог бы ты поискать";
+				mes "остальные части моего меча?";
+				mes "Он столько значит для моей семьи...";
+				close;
+			case 9:
+				mes "[Ши Янь Вэнь]";
+				mes "*всхлип*...";
+				mes "...мой меч... в кусках...";
+				mes "Умоляю, найди их";
+				mes "для меня. Я вручу тебе что-нибудь в ответ.";
+				close;
+			case 10:
+				mes "[Ши Янь Вэнь]";
+				mes "О!~";
+				mes "Ты нашёл все кусочки~";
+				mes "Я знал, что ты справишься.";
+				mes "Но меч всё ещё разбит.";
+				mes "Что же делать...?";
+				next;
+				mes "[Ши Янь Вэнь]";
+				mes "Если ты не против,";
+				mes "мог бы ты починить мой меч?";
+				mes "Я отплатю за твою помощь.";
+				next;
+				if (select("Ни за что.:Ладно.") == 1) {
+					mes "[Ши Янь Вэнь]";
+					mes "Что ж, понимаю... ты был таким";
+					mes "добрым человеком. Я искренне ценю";
+					mes "твои труды. Было бы чудесно,";
+					mes "если бы ты помог мне";
+					mes "починить меч, но я";
+					mes "не стану тебя заставлять.";
+					next;
+					mes "[Ши Янь Вэнь]";
+					mes "Я как-нибудь отремонтирую";
+					mes "его. Без твоей помощи";
+					mes "я бы никогда его не нашёл.";
+					mes "Прими это в знак";
+					mes "моей благодарности...";
+					set b_sword,15;
+					getitem 603,1; //Old_Blue_Box
+					next;
+					mes "[Ши Янь Вэнь]";
+					mes "Если найдёшь какие-нибудь сведения";
+					mes "или ключи об этом проклятом";
+					mes "воре, дай мне знать.";
+					mes "Меч у меня вернулся, но";
+					mes "простить это оскорбление";
+					mes "моих предков я не в силах...";
+					close;
+				}
+				mes "[Ши Янь Вэнь]";
+				mes "Какая щедрость...";
+				mes "Я в неоплатном долгу перед тобой...";
+				mes "Хоть я и понятия не имею, как этот меч";
+				mes "разбился в куски.";
+				mes "Тебе, вероятно, понадобится знаменитый кузнец, чтобы починить его.";
+				next;
+				mes "[Ши Янь Вэнь]";
+				mes "Как я уже говорил, это";
+				mes "важная семейная реликвия...";
+				mes "О! Вспомнил—";
+				next;
+				mes "[Ши Янь Вэнь]";
+				mes "В деревне есть человек по имени ^555555Цзо Хэй^000000.";
+				mes "Он побывал во многих местах мира.";
+				mes "Может, он знает такого оружейника. Отыщи этого человека.";
+				next;
+				mes "[Ши Янь Вэнь]";
+				mes "О, и последнее. Это всего безделушка, но, пожалуйста, прими этот подарок.";
+				set b_sword,14;
+				getitem 603,1; //Old_Blue_Box
+				close;
+			case 11:
+				mes "[Ши Янь Вэнь]";
+				mes "В деревне в эти дни не самое";
+				mes "весёлое настроение, но в Куньлуне";
+				mes "всё ещё есть много интересного.";
+				close;
+			case 12:
+				mes "[Ши Янь Вэнь]";
+				mes "Хмм.. ни следов? Ни ключей?";
+				mes "... Ничего? Что ж, ничего страшного.";
+				mes "Спасибо, что пытался помочь.";
+				mes "Хмм....";
+				next;
+				mes "[Ши Янь Вэнь]";
+				mes "Вот... возьми это.";
+				mes "Приятного времени в Куньлуне~";
+				set b_sword,13;
+				getitem 504,1; //White_Potion
+				close;
+			case 13:
+				mes "[Ши Янь Вэнь]";
+				mes "Всё ли идёт хорошо?";
+				mes "В деревне в последнее время";
+				mes "не самое весёлое настроение.";
+				mes "Но всё же постарайся";
+				mes "повеселиться.";
+				close;
+			case 14:
+			case 15:
+			case 16:
+			case 17:
+				mes "[Ши Янь Вэнь]";
+				mes "Я очень ценю твои труды. Большое облегчение, что";
+				mes "с этими кражами наконец";
+				mes "что-то делается.";
+				next;
+				mes "[Ши Янь Вэнь]";
+				mes "Возможно, теперь в деревню наконец";
+				mes "придёт покой, как в старые дни...";
+				close;
+			}
+		}
+		else if (b_sword < 32) {
+			mes "[Ши Янь Вэнь]";
+			mes "Я ценю твои труды,";
+			mes "и твоя помощь стала мне";
+			mes "облегчением. Деревня";
+			mes "кажется менее напряжённой,";
+			mes "почти как в старые дни.";
+			next;
+			mes "[Ши Янь Вэнь]";
+			mes "Хоть я и надеюсь, что";
+			mes "ты сможешь починить мой";
+			mes "меч поскорее, ты";
+			mes "уже сделал для меня так";
+			mes "много. Мне совестно";
+			mes "просить тебя о большем.";
+			close;
+		}
+		else if (b_sword == 32) {
+			if (countitem(1123) < 1) {
+				mes "[Ши Янь Вэнь]";
+				mes "Хм.....";
+				mes "Ещё не готов, а?";
+				mes "Но всё же приятно знать,";
+				mes "что его чинят...";
+				mes "Тогда я подожду.";
+				close;
+			}
+			mes "[Ши Янь Вэнь]";
+			mes "О, это же ты~ Привет.";
+			mes "............";
+			mes "Это мой меч?";
+			mes "Ух, ты справился!";
+			mes "Отличная работа!";
+			next;
+			mes "[Ши Янь Вэнь]";
+			mes "Это небольшой подарок тебе.";
+			mes "Прими его как благодарность за хорошо сделанную работу!";
+			delitem 1123,1; //Haedonggum
+			set b_sword,33;
+			getitem 2404,1; //Shoes_
+			next;
+			mes "[Ши Янь Вэнь]";
+			mes "Спасибо за все твои труды.";
+			mes "С отремонтированным мечом я больше";
+			mes "не чувствую, что позорю";
+			mes "своих предков...";
+			mes "Хе-хе...";
+			mes "Приятного времени в Куньлуне.";
+			close;
+		}
+		mes "[Ши Янь Вэнь]";
+		mes "О, это же ты~";
+		mes "Ещё раз хочу поблагодарить";
+		mes "тебя за всю помощь.";
+		mes "Приятного пребывания в нашей деревне.";
+		mes "Хе-хе~";
+		close;
+	}
+	mes "[Ши Янь Вэнь]";
+	mes "Хмм...?";
+	mes "О, приветствую~";
+	mes "Я Ши Янь Вэнь, старейшина";
+	mes "этой деревни. Позволь лично приветствовать тебя в Куньлуне.";
+	next;
+	mes "[Ши Янь Вэнь]";
+	mes "Хоть наша деревня и не сильно";
+	mes "общалась с другими городами,";
+	mes "мы недавно начали пускать";
+	mes "путешественников из Альберты.";
+	next;
+	mes "[Ши Янь Вэнь]";
+	mes "Чувствую, что этот город слишком";
+	mes "долго жил в изоляции. Из-за этого";
+	mes "люди здесь пока не слишком приветливы с гостями.";
+	next;
+	mes "[Ши Янь Вэнь]";
+	mes "Более того, у нас в последнее время проблемы с ворами,";
+	mes "которые слишком уж развеселились в Куньлуне...";
+	mes "Ну, раз ты прибыл сюда с визитом,";
+	mes "надеюсь, тебе понравится.";
+	close;
+}
+
+gon_in,152,35,4	script	Hostess#gon	702,{
+	if (b_sword < 1) {
+		mes "[Мэй Янь Фан]";
+		mes "Ох... ты тут новенький, да?";
+		mes "Прибыл из-за города?";
+		mes "В эти дни тут повсюду чужеземцы.";
+		mes "Из-за них у людей в деревне всё заботы.";
+		next;
+		mes "[Мэй Янь Фан]";
+		mes "О, что это я говорю...";
+		mes "Вина?";
+		next;
+		if (select("Да, пожалуйста:Нет, не стоит.") == 1) {
+			mes "[Мэй Янь Фан]";
+			mes "Ой!.. О нет...";
+			mes "Раньше приходило много клиентов,";
+			mes "так что вино у нас кончилось...";
+			mes "Всё труднее угнаться за растущим числом клиентов...";
+			close;
+		}
+		mes "[Мэй Янь Фан]";
+		mes "Что ж, веселись в деревне.";
+		mes "Заходи как-нибудь снова.";
+		close;
+	}
+	switch(b_sword) {
+	case 1:
+	case 2:
+		mes "[Мэй Янь Фан]";
+		mes "Эй, знаешь что?";
+		mes "Дом старейшины ограбили";
+		mes "прошлой ночью. Не могу поверить,";
+		mes "что это случилось... Кажется, это проделки тех воров...";
+		next;
+		mes "[Мэй Янь Фан]";
+		mes "Как всё это тревожно...";
+		mes "Со мной такое тоже может случиться!";
+		mes "Лучше буду начеку...";
+		mes "О, что это я говорю?";
+		mes "Приятно провести время в моей лавке... хе-хе~";
+		set b_sword,2;
+		close;
+	case 3:
+		mes "[Мэй Янь Фан]";
+		mes "О, это снова ты~";
+		mes "Я слышала, ты решил";
+		mes "помочь нашему старейшине.";
+		mes "Постарайся изо всех сил ради него!";
+		mes "Вся деревня на взводе...";
+		next;
+		mes "[Мэй Янь Фан]";
+		mes "Видишь того парня вон там,";
+		mes "навалившегося на стол?";
+		mes "Похоже, он что-то знает";
+		mes "о происшествии прошлой ночи, но...";
+		mes "Он пьёт всю ночь напролёт.";
+		set b_sword,4;
+		close;
+	}
+	if (b_sword > 3 && b_sword < 11) {
+		mes "[Мэй Янь Фан]";
+		mes "Приветствую~";
+		mes "Чувствуешь напряжение в деревне,";
+		mes "а? Это всё из-за тех воров...";
+		next;
+		mes "[Мэй Янь Фан]";
+		mes "Они и моим делам мешают...";
+		mes " ";
+		mes "*вздох*";
+		close;
+	}
+	else if (b_sword == 11 || b_sword == 12) {
+		mes "[Мэй Янь Фан]";
+		mes "Чувствуешь напряжение в деревне,";
+		mes "а? Надеюсь, вора скоро поймают.";
+		mes "...";
+		close;
+	}
+	mes "[Мэй Янь Фан]";
+	mes "Ты его поймал?!";
+	mes "Ух, ты очень смелый.";
+	mes "Пора готовиться снова открыть лавку. Но мне сперва нужно";
+	mes "заказать вина.";
+	next;
+	mes "[Мэй Янь Фан]";
+	mes "Сюэ Бон выпил всё вино в";
+	mes "лавке, а я не пополняла запасы,";
+	mes "потому что всех распугали кражи...";
+	mes "Но заходи в следующий раз.";
+	mes "Я приготовлю вина.";
+	close;
+}
+
+gon_in,165,16,4	script	Man in hangover#gon	748,{
+	if (b_sword < 4) {
+		mes "[Сюэ Бон]";
+		mes "Ааах.. живот мой.. голова..";
+		mes "Не следовало пить так много..";
+		mes "Эхххх....";
+		emotion ET_PROFUSELY_SWEAT;
+		close;
+	}
+	else if (b_sword < 6) {
+		switch(b_sword) {
+		case 4:
+			if (countitem(506) < 1) {
+				mes "[Сюэ Бон]";
+				mes "*Тошнит!* Плохо мне...";
+				mes "Принёс бы кто-нибудь зелье...";
+				mes "*Стон*....";
+				emotion ET_PROFUSELY_SWEAT;
+				close;
+			}
+			mes "[Сюэ Бон]";
+			mes "Оххх... мой живот...";
+			mes "Мне нужно что-нибудь...";
+			mes "Стон~ Э, эй, ты!";
+			mes "Мог бы ты дать мне одну";
+			mes "свою ^00FF00Зелёную жидкость^000000?";
+			mes "Меня сейчас вырвёт...";
+			next;
+			switch(select("Нет.:Вот, выпей это!")) {
+			case 1:
+				mes "[Сюэ Бон]";
+				mes "Ух...";
+				mes "Ты уверен?";
+				next;
+				switch(select("Извини, у меня нет.:Вот, держи!")) {
+				case 1:
+					mes "[Сюэ Бон]";
+					mes "Ну ты чего, мужик...";
+					mes "Я... я в чёртовой боли тут...";
+					set b_sword,12;
+					close;
+				case 2:
+					delitem 506,1; //Green_Potion
+					set b_sword,5;
+					mes "[Сюэ Бон]";
+					mes "Ох... спасибо.";
+					mes "Я думал, ты надо мной насмехаешься.";
+					mes "Теперь мне гораздо легче.";
+					mes "Так... эм, что привело тебя сюда?";
+					next;
+					if (select("Слышал о воре?:Ничего.") == 1) {
+						mes "[Сюэ Бон]";
+						mes "Ах, вор~";
+						mes "Хмм... дай подумать..";
+						mes "Я вышел на прогулку посреди";
+						mes "ночи, пока пил.";
+						mes "И услышал шум.";
+						next;
+						mes "[Сюэ Бон]";
+						mes "Я огляделся и увидел, что";
+						mes "область у дома старейшины";
+						mes "светлее любой другой...";
+						mes "Это было странно...";
+						next;
+						mes "[Сюэ Бон]";
+						mes "Так я продолжал следить, и";
+						mes "вдруг увидел, как нечто";
+						mes "шаркает по крышам...";
+						next;
+						mes "[Сюэ Бон]";
+						mes "Оно исчезло за секунду.";
+						mes "Я был пьян, а снаружи";
+						mes "было темно. Понятия не имею,";
+						mes "было ли это человеком,";
+						mes "порингом, или я просто";
+						mes "перебрал.. е-хе-хе.";
+						set b_sword,6;
+						close;
+					}
+					mes "[Сюэ Бон]";
+					mes "Ладно, тогда ещё раз спасибо.";
+					mes "Не будь пьяницей, как я,";
+					mes "если не хочешь страдать от";
+					mes "жестокого похмелья. Увидимся~";
+					close;
+				}
+			case 2:
+				delitem 506,1; //Green_Potion
+				set b_sword,5;
+				emotion ET_THANKS;
+				mes "[Сюэ Бон]";
+				mes "Уф, спасибо!";
+				mes "Теперь мне гораздо легче.";
+				mes "Хмм... ты, кажется, тут новенький.";
+				mes "Что-нибудь хочешь узнать?";
+				next;
+				switch(select("О воре...:Сколько ты выпил?:Ничего~")) {
+				case 1:
+					mes "[Сюэ Бон]";
+					mes "Ах, вор, да? Так-так...";
+					mes "Я вышел на прогулку посреди";
+					mes "ночи, пока пил.";
+					mes "Вдруг услышал странный шум...";
+					next;
+					mes "[Сюэ Бон]";
+					mes "Я огляделся и увидел, что";
+					mes "область у дома старейшины";
+					mes "светлее любой другой. Странно...";
+					next;
+					mes "[Сюэ Бон]";
+					mes "Так я продолжал следить, и";
+					mes "вдруг увидел, как нечто шаркает по крышам...";
+					next;
+					if (select("Куда направился?:Наверное, Дикая Роза.") == 1) {
+						mes "[Сюэ Бон]";
+						mes "Умм?";
+						mes "Ну.. дай подумать..";
+						mes "Он шёл из... и направился в... эм...";
+						mes "бормоч..";
+						next;
+						mes "^3355FFОн стал что-то невнятно бормотать^000000";
+						mes "......";
+						next;
+						mes "[Сюэ Бон]";
+						mes "А, вот оно!! Точно...";
+						mes "К святилищу, да, вор направлялся";
+						mes "к святилищу и исчез. Не уверен,";
+						mes "человек ли это или";
+						mes "животное...";
+						set b_sword,6;
+						next;
+						mes "[Сюэ Бон]";
+						mes "Что-нибудь ещё, чем я могу помочь?";
+						mes "Благодарю за зелье.";
+						next;
+						switch(select("Спасибо за сведения.:Поменьше пей.:Ладно, пока")) {
+						case 1:
+							mes "[Сюэ Бон]";
+							mes "Тогда до встречи.";
+							mes "Я всегда здесь пью.. е-хе-хе.";
+							close;
+						case 2:
+							mes "[Сюэ Бон]";
+							mes "Эх.. не обращай на меня внимания.";
+							mes "Я пью в компании...";
+							mes " ";
+							mes "Просто мне не с кем быть в компании.";
+							close;
+						case 3:
+							mes "[Сюэ Бон]";
+							mes "Ладно.";
+							mes "Приходи, когда возникнут";
+							mes "ещё вопросы.";
+							close;
+						}
+					}
+					mes "[Сюэ Бон]";
+					mes "Да.. может и так.";
+					mes "Снаружи было так темно, и я был";
+					mes "пьян, так что не помню";
+					mes "отчётливо. Но уверен, оно было больше, чем та.";
+					close;
+				case 2:
+					mes "[Сюэ Бон]";
+					mes "Ах.. эм.... я.. я не помню.";
+					mes "Когда я проснулся, вокруг меня";
+					mes "лежали груды пустых бутылок.";
+					mes "...";
+					next;
+					mes "^3355FF.......";
+					mes "По какой-то причине невозможно";
+					mes "оценить достоверность его показаний...^000000";
+					close;
+				case 3:
+					mes "[Сюэ Бон]";
+					mes "Ладно.";
+					mes "Надеюсь, ты никогда не будешь пить, как я.";
+					mes "Иначе будешь долго страдать.";
+					mes "Ты ведь знаешь, что такое похмелье, правда?";
+					close;
+				}
+			}
+		case 5:
+			mes "[Сюэ Бон]";
+			mes "О, это ты. Привет.";
+			mes "Спасибо за зелье в прошлый раз.";
+			mes "Чем занимаешься?";
+			mes "Есть вопросы?";
+			next;
+			switch(select("О воре прошлой ночи...:Неа, просто мимо проходил..")) {
+			case 1:
+				mes "[Сюэ Бон]";
+				mes "Ах~ вор...?";
+				mes "Хмм... дай подумать...";
+				mes "Я вышел на прогулку посреди";
+				mes "ночи, пока пил.";
+				mes "Вдруг услышал странный шум...";
+				next;
+				mes "[Сюэ Бон]";
+				mes "Я огляделся и увидел, что";
+				mes "область у дома старейшины";
+				mes "светлее любой другой. Странно...";
+				next;
+				mes "[Сюэ Бон]";
+				mes "Так я продолжал следить, и";
+				mes "вдруг увидел, как нечто шаркает по крышам...";
+				next;
+				mes "[Сюэ Бон]";
+				mes "Оно исчезло за секунду.";
+				mes "Я был пьян, а снаружи";
+				mes "было темно. Понятия не имею,";
+				mes "было ли это человеком, порингом,";
+				mes "или я просто перебрал... хе-хе~";
+				set b_sword,6;
+				close;
+			case 2:
+				mes "[Сюэ Бон]";
+				mes "Ладно, тогда ещё раз спасибо.";
+				mes "Не будь пьяницей, как я,";
+				mes "если не хочешь страдать от";
+				mes "жестокого похмелья. Увидимся~";
+				close;
+			}
+		}
+	}
+	else if (b_sword < 11) {
+		mes "[Сюэ Бон]";
+		mes "Ну, надеюсь, ты найдёшь тех воров.";
+		mes "Чтобы сохранить мир в нашей деревне,";
+		mes "нужно помочь нашему старейшине...";
+		close;
+	}
+	else if (b_sword <14) {
+		switch(b_sword) {
+		case 11:
+			mes "[Сюэ Бон]";
+			mes "Ааах.. живот мой.. голова..";
+			mes "Не следовало пить так много..";
+			mes "угх....";
+			emotion ET_PROFUSELY_SWEAT;
+			close;
+		case 12:
+			mes "[Сюэ Бон]";
+			mes "Эхххх.. убирайся.";
+			mes "Ты безжалостен...";
+			mes "Как можно закрыть глаза";
+			mes "на страдания";
+			mes "выпивающего человека?";
+			mes "Урк...!";
+			emotion ET_FRET;
+			close;
+		case 13:
+			mes "[Сюэ Бон]";
+			mes "Эхххх... убирайся.";
+			mes "Ты так бессердечен...";
+			mes "Как можно отвернуться";
+			mes "от пьяного в беде...?";
+			mes "*стон*...";
+			emotion ET_FRET;
+			close;
+		}
+	}
+	mes "[Сюэ Бон]";
+	mes "Так ты нашёл вещи";
+	mes "старейшины?! Я так и знал!";
+	mes "Я знал, что ты справишься!";
+	mes "Ты достаточно смел,";
+	mes "чтобы справиться с чем угодно!";
+	mes "Отличная работа!";
+	close;
+}
+
+gon_dun01,148,156,0	script	start01#gnbs	-1,{
+OnInit:
+	sleep 100000;
+OnCommandOn:
+	donpcevent "trace1-"+rand(1,5)+"#gnbs::OnCommandOn";
+	end;
+}
+
+gon_dun01,201,25,0	script	trace1-1#gnbs	139,1,1,{
+	if (b_sword == 7) donpcevent "timer1-1::OnCommandOn";
+	end;
+
+OnTimer100000:
+	stopnpctimer;
+	disablenpc "trace1-1#gnbs";
+	donpcevent "start01#gnbs::OnCommandOn";
+	end;
+
+OnInit:
+	initnpctimer;
+	stopnpctimer;
+	disablenpc "trace1-1#gnbs";
+	end;
+
+OnCommandOn:
+	enablenpc "trace1-1#gnbs";
+	setnpctimer 0;
+	startnpctimer;
+	end;
+}
+
+gon_dun01,2,1,0	script	timer1-1	-1,{
+OnInit:
+	initnpctimer;
+	stopnpctimer;
+	disablenpc "timer1-1";
+	end;
+
+OnCommandOn:
+	enablenpc "timer1-1";
+	setnpctimer 0;
+	startnpctimer;
+	end;
+
+OnCommandOff:
+	stopnpctimer;
+	disablenpc "timer1-1";
+	end;
+
+OnTimer3000:
+	donpcevent "#getitem1-1::OnCommandOn";
+	end;
+}
+
+gon_dun01,202,25,0	script	#getitem1-1	111,2,1,{
+	if (b_sword != 7) end;
+	set b_sword,8;
+	mes "Ты нашёл ^FF0000кусок клинка^000000.";
+	mes "Кажется, это часть меча,";
+	mes "который ты искал.";
+	close;
+
+OnInit:
+	disablenpc "#getitem1-1";
+	end;
+
+OnCommandOn:
+	enablenpc "#getitem1-1";
+	donpcevent "timer1-1::OnCommandOff";
+	donpcevent "start01#gnbs::OnCommandOn";
+	end;
+
+OnCommandOff:
+	disablenpc "#getitem1-1";
+	end;
+}
+
+gon_dun01,190,160,0	script	trace1-2#gnbs	139,1,1,{
+	if (b_sword == 7) donpcevent "timer1-2::OnCommandOn";
+	end;
+
+OnTimer100000:
+	stopnpctimer;
+	disablenpc "trace1-2#gnbs";
+	donpcevent "start01#gnbs::OnCommandOn";
+	end;
+
+OnInit:
+	initnpctimer;
+	stopnpctimer;
+	disablenpc "trace1-2#gnbs";
+	end;
+
+OnCommandOn:
+	enablenpc "trace1-2#gnbs";
+	setnpctimer 0;
+	startnpctimer;
+	end;
+}
+
+gon_dun01,3,1,0	script	timer1-2	-1,{
+OnInit:
+	initnpctimer;
+	stopnpctimer;
+	disablenpc "timer1-2";
+	end;
+
+OnCommandOn:
+	enablenpc "timer1-2";
+	setnpctimer 0;
+	startnpctimer;
+	end;
+
+OnCommandOff:
+	stopnpctimer;
+	disablenpc "timer1-2";
+	end;
+
+OnTimer3000:
+	donpcevent "#getitem1-2::OnCommandOn";
+	end;
+}
+
+gon_dun01,190,159,0	script	#getitem1-2	111,2,1,{
+	if (b_sword != 7) end;
+	set b_sword,8;
+	mes "Ты нашёл ^FF0000кусок клинка^000000.";
+	mes "Кажется, это часть меча,";
+	mes "который ты искал.";
+	close;
+
+OnInit:
+	disablenpc "#getitem1-2";
+	end;
+
+OnCommandOn:
+	enablenpc "#getitem1-2";
+	donpcevent "timer1-2::OnCommandOff";
+	donpcevent "start01#gnbs::OnCommandOn";
+	end;
+
+OnCommandOff:
+	disablenpc "#getitem1-2";
+	end;
+}
+
+gon_dun01,163,53,0	script	trace1-3#gnbs	139,1,1,{
+	if (b_sword == 7) donpcevent "timer1-3::OnCommandOn";
+	end;
+
+OnTimer90000:
+	stopnpctimer;
+	disablenpc "trace1-3#gnbs";
+	donpcevent "start01#gnbs::OnCommandOn";
+	end;
+
+OnInit:
+	initnpctimer;
+	stopnpctimer;
+	disablenpc "trace1-3#gnbs";
+	end;
+
+OnCommandOn:
+	enablenpc "trace1-3#gnbs";
+	setnpctimer 0;
+	startnpctimer;
+	end;
+}
+
+gon_dun01,4,1,0	script	timer1-3	-1,{
+OnInit:
+	initnpctimer;
+	stopnpctimer;
+	disablenpc "timer1-3";
+	end;
+
+OnCommandOn:
+	enablenpc "timer1-3";
+	setnpctimer 0;
+	startnpctimer;
+	end;
+
+OnCommandOff:
+	stopnpctimer;
+	disablenpc "timer1-3";
+	end;
+
+OnTimer3000:
+	donpcevent "#getitem1-3::OnCommandOn";
+	end;
+}
+
+gon_dun01,164,53,0	script	#getitem1-3	111,2,1,{
+	if (b_sword != 7) end;
+	set b_sword,8;
+	mes "Ты нашёл ^FF0000кусок клинка^000000.";
+	mes "Кажется, это часть меча,";
+	mes "который ты искал.";
+	close;
+
+OnInit:
+	disablenpc "#getitem1-3";
+	end;
+
+OnCommandOn:
+	enablenpc "#getitem1-3";
+	donpcevent "timer1-3::OnCommandOff";
+	donpcevent "start01#gnbs::OnCommandOn";
+	end;
+
+OnCommandOff:
+	disablenpc "#getitem1-3";
+	end;
+}
+
+gon_dun01,133,183,0	script	trace1-4#gnbs	139,1,1,{
+	if (b_sword == 7) donpcevent "timer1-4::OnCommandOn";
+	end;
+
+OnTimer150000:
+	stopnpctimer;
+	disablenpc "trace1-4#gnbs";
+	donpcevent "start01#gnbs::OnCommandOn";
+	end;
+
+OnInit:
+	initnpctimer;
+	stopnpctimer;
+	disablenpc "trace1-4#gnbs";
+	end;
+
+OnCommandOn:
+	enablenpc "trace1-4#gnbs";
+	setnpctimer 0;
+	startnpctimer;
+	end;
+}
+
+gon_dun01,5,1,0	script	timer1-4	-1,{
+OnInit:
+	initnpctimer;
+	stopnpctimer;
+	disablenpc "timer1-4";
+	end;
+
+OnCommandOn:
+	enablenpc "timer1-4";
+	setnpctimer 0;
+	startnpctimer;
+	end;
+
+OnCommandOff:
+	stopnpctimer;
+	disablenpc "timer1-4";
+	end;
+
+OnTimer3000:
+	donpcevent "#getitem1-4::OnCommandOn";
+	end;
+}
+
+gon_dun01,134,183,0	script	#getitem1-4	111,2,1,{
+	if (b_sword != 7) end;
+	set b_sword,8;
+	mes "Ты нашёл ^FF0000кусок клинка^000000.";
+	mes "Кажется, это часть меча,";
+	mes "который ты искал.";
+	close;
+
+OnInit:
+	disablenpc "#getitem1-4";
+	end;
+
+OnCommandOn:
+	enablenpc "#getitem1-4";
+	donpcevent "timer1-4::OnCommandOff";
+	donpcevent "start01#gnbs::OnCommandOn";
+	end;
+
+OnCommandOff:
+	disablenpc "#getitem1-4";
+	end;
+}
+
+gon_dun01,139,257,0	script	trace1-5#gnbs	139,1,1,{
+	if (b_sword == 7) donpcevent "timer1-5::OnCommandOn";
+	end;
+
+OnTimer170000:
+	stopnpctimer;
+	disablenpc "trace1-5#gnbs";
+	donpcevent "start01#gnbs::OnCommandOn";
+	end;
+
+OnInit:
+	initnpctimer;
+	stopnpctimer;
+	disablenpc "trace1-5#gnbs";
+	end;
+
+OnCommandOn:
+	enablenpc "trace1-5#gnbs";
+	setnpctimer 0;
+	startnpctimer;
+	end;
+}
+
+gon_dun01,6,1,0	script	timer1-5	-1,{
+OnInit:
+	initnpctimer;
+	stopnpctimer;
+	disablenpc "timer1-5";
+	end;
+
+OnCommandOn:
+	enablenpc "timer1-5";
+	setnpctimer 0;
+	startnpctimer;
+	end;
+
+OnCommandOff:
+	stopnpctimer;
+	disablenpc "timer1-5";
+	end;
+
+OnTimer3000:
+	donpcevent "#getitem1-5::OnCommandOn";
+	end;
+}
+
+gon_dun01,140,257,0	script	#getitem1-5	111,2,1,{
+	if (b_sword != 7) end;
+	set b_sword,8;
+	mes "Ты нашёл ^FF0000кусок клинка^000000.";
+	mes "Кажется, это часть меча,";
+	mes "который ты искал.";
+	close;
+
+OnInit:
+	disablenpc "#getitem1-5";
+	end;
+
+OnCommandOn:
+	enablenpc "#getitem1-5";
+	donpcevent "timer1-5::OnCommandOff";
+	donpcevent "start01#gnbs::OnCommandOn";
+	end;
+
+OnCommandOff:
+	disablenpc "#getitem1-5";
+	end;
+}
+
+gon_dun02,1,1,0	script	start02#gnbs	-1,{
+OnInit:
+	sleep 10000;
+OnCommandOn:
+	donpcevent "trace2-"+rand(1,6)+"#gnbs::OnCommandOn";
+	end;
+}
+
+gon_dun02,65,168,0	script	trace2-1#gnbs	139,1,1,{
+	if (b_sword == 8) donpcevent "timer2-1::OnCommandOn";
+	end;
+
+OnTimer80000:
+	stopnpctimer;
+	disablenpc "trace2-1#gnbs";
+	donpcevent "start02#gnbs::OnCommandOn";
+	end;
+
+OnInit:
+	initnpctimer;
+	stopnpctimer;
+	disablenpc "trace2-1#gnbs";
+	end;
+
+OnCommandOn:
+	enablenpc "trace2-1#gnbs";
+	setnpctimer 0;
+	startnpctimer;
+	end;
+}
+
+gon_dun02,2,1,0	script	timer2-1	-1,{
+OnInit:
+	initnpctimer;
+	stopnpctimer;
+	disablenpc "timer2-1";
+	end;
+
+OnCommandOn:
+	enablenpc "timer2-1";
+	setnpctimer 0;
+	startnpctimer;
+	end;
+
+OnCommandOff:
+	stopnpctimer;
+	disablenpc "timer2-1";
+	end;
+
+OnTimer3000:
+	donpcevent "#getitem2-1::OnCommandOn";
+	end;
+}
+
+gon_dun02,202,25,0	script	#getitem2-1	111,2,1,{
+	if (b_sword != 8) end;
+	set b_sword,9;
+	mes "Ты нашёл ^FF0000кусок клинка^000000.";
+	mes "Кажется, это часть меча,";
+	mes "который ты искал.";
+	close;
+
+OnInit:
+	disablenpc "#getitem2-1";
+	end;
+
+OnCommandOn:
+	enablenpc "#getitem2-1";
+	donpcevent "timer2-1::OnCommandOff";
+	donpcevent "start02#gnbs::OnCommandOn";
+	end;
+
+OnCommandOff:
+	disablenpc "#getitem2-1";
+	end;
+}
+
+gon_dun02,265,200,0	script	trace2-2#gnbs	139,1,1,{
+	if (b_sword == 8) donpcevent "timer2-2::OnCommandOn";
+	end;
+
+OnTimer130000:
+	stopnpctimer;
+	disablenpc "trace2-2#gnbs";
+	donpcevent "start02#gnbs::OnCommandOn";
+	end;
+
+OnInit:
+	initnpctimer;
+	stopnpctimer;
+	disablenpc "trace2-2#gnbs";
+	end;
+
+OnCommandOn:
+	enablenpc "trace2-2#gnbs";
+	setnpctimer 0;
+	startnpctimer;
+	end;
+}
+
+gon_dun02,3,1,0	script	timer2-2	-1,{
+OnInit:
+	initnpctimer;
+	stopnpctimer;
+	disablenpc "timer2-2";
+	end;
+
+OnCommandOn:
+	enablenpc "timer2-2";
+	setnpctimer 0;
+	startnpctimer;
+	end;
+
+OnCommandOff:
+	stopnpctimer;
+	disablenpc "timer2-2";
+	end;
+
+OnTimer3000:
+	donpcevent "#getitem2-2::OnCommandOn";
+	end;
+}
+
+gon_dun02,265,201,0	script	#getitem2-2	111,2,1,{
+	if (b_sword != 8) end;
+	set b_sword,9;
+	mes "Ты нашёл ^FF0000кусок клинка^000000.";
+	mes "Кажется, это часть меча,";
+	mes "который ты искал.";
+	close;
+
+OnInit:
+	disablenpc "#getitem2-2";
+	end;
+
+OnCommandOn:
+	enablenpc "#getitem2-2";
+	donpcevent "timer2-2::OnCommandOff";
+	donpcevent "start02#gnbs::OnCommandOn";
+	end;
+
+OnCommandOff:
+	disablenpc "#getitem2-2";
+	end;
+}
+
+gon_dun02,247,129,0	script	trace2-3#gnbs	139,1,1,{
+	if (b_sword == 8) donpcevent "timer2-3::OnCommandOn";
+	end;
+
+OnTimer110000:
+	stopnpctimer;
+	disablenpc "trace2-3#gnbs";
+	donpcevent "start02#gnbs::OnCommandOn";
+	end;
+
+OnInit:
+	initnpctimer;
+	stopnpctimer;
+	disablenpc "trace2-3#gnbs";
+	end;
+
+OnCommandOn:
+	enablenpc "trace2-3#gnbs";
+	setnpctimer 0;
+	startnpctimer;
+	end;
+}
+
+gon_dun02,4,1,0	script	timer2-3	-1,{
+OnInit:
+	initnpctimer;
+	stopnpctimer;
+	disablenpc "timer2-3";
+	end;
+
+OnCommandOn:
+	enablenpc "timer2-3";
+	setnpctimer 0;
+	startnpctimer;
+	end;
+
+OnCommandOff:
+	stopnpctimer;
+	disablenpc "timer2-3";
+	end;
+
+OnTimer3000:
+	donpcevent "#getitem2-3::OnCommandOn";
+	end;
+}
+
+gon_dun02,247,128,0	script	#getitem2-3	111,2,1,{
+	if (b_sword != 8) end;
+	set b_sword,9;
+	mes "Ты нашёл ^FF0000кусок клинка^000000.";
+	mes "Кажется, это часть меча,";
+	mes "который ты искал.";
+	close;
+
+OnInit:
+	disablenpc "#getitem2-3";
+	end;
+
+OnCommandOn:
+	enablenpc "#getitem2-3";
+	donpcevent "timer2-3::OnCommandOff";
+	donpcevent "start02#gnbs::OnCommandOn";
+	end;
+
+OnCommandOff:
+	disablenpc "#getitem2-3";
+	end;
+}
+
+gon_dun02,149,74,0	script	trace2-4#gnbs	139,1,1,{
+	if (b_sword == 8) donpcevent "timer2-4::OnCommandOn";
+	end;
+
+OnTimer230000:
+	stopnpctimer;
+	disablenpc "trace2-4#gnbs";
+	donpcevent "start02#gnbs::OnCommandOn";
+	end;
+
+OnInit:
+	initnpctimer;
+	stopnpctimer;
+	disablenpc "trace2-4#gnbs";
+	end;
+
+OnCommandOn:
+	enablenpc "trace2-4#gnbs";
+	setnpctimer 0;
+	startnpctimer;
+	end;
+}
+
+gon_dun02,5,1,0	script	timer2-4	-1,{
+OnInit:
+	initnpctimer;
+	stopnpctimer;
+	disablenpc "timer2-4";
+	end;
+
+OnCommandOn:
+	enablenpc "timer2-4";
+	setnpctimer 0;
+	startnpctimer;
+	end;
+
+OnCommandOff:
+	stopnpctimer;
+	disablenpc "timer2-4";
+	end;
+
+OnTimer3000:
+	donpcevent "#getitem2-4::OnCommandOn";
+	end;
+}
+
+gon_dun02,149,75,0	script	#getitem2-4	111,2,1,{
+	if (b_sword != 8) end;
+	set b_sword,9;
+	mes "Ты нашёл ^FF0000кусок клинка^000000.";
+	mes "Кажется, это часть меча,";
+	mes "который ты искал.";
+	close;
+
+OnInit:
+	disablenpc "#getitem2-4";
+	end;
+
+OnCommandOn:
+	enablenpc "#getitem2-4";
+	donpcevent "timer2-4::OnCommandOff";
+	donpcevent "start02#gnbs::OnCommandOn";
+	end;
+
+OnCommandOff:
+	disablenpc "#getitem2-4";
+	end;
+}
+
+gon_dun02,23,105,0	script	trace2-5#gnbs	139,1,1,{
+	if (b_sword == 8) donpcevent "timer2-5::OnCommandOn";
+	end;
+
+OnTimer190000:
+	stopnpctimer;
+	disablenpc "trace2-5#gnbs";
+	donpcevent "start02#gnbs::OnCommandOn";
+	end;
+
+OnInit:
+	initnpctimer;
+	stopnpctimer;
+	disablenpc "trace2-5#gnbs";
+	end;
+
+OnCommandOn:
+	enablenpc "trace2-5#gnbs";
+	setnpctimer 0;
+	startnpctimer;
+	end;
+}
+
+gon_dun02,6,1,0	script	timer2-5	-1,{
+OnInit:
+	initnpctimer;
+	stopnpctimer;
+	disablenpc "timer2-5";
+	end;
+
+OnCommandOn:
+	enablenpc "timer2-5";
+	setnpctimer 0;
+	startnpctimer;
+	end;
+
+OnCommandOff:
+	stopnpctimer;
+	disablenpc "timer2-5";
+	end;
+
+OnTimer3000:
+	donpcevent "#getitem2-5::OnCommandOn";
+	end;
+}
+
+gon_dun02,23,106,0	script	#getitem2-5	111,2,1,{
+	if (b_sword != 8) end;
+	set b_sword,9;
+	mes "Ты нашёл ^FF0000кусок клинка^000000.";
+	mes "Кажется, это часть меча,";
+	mes "который ты искал.";
+	close;
+
+OnInit:
+	disablenpc "#getitem2-5";
+	end;
+
+OnCommandOn:
+	enablenpc "#getitem2-5";
+	donpcevent "timer2-5::OnCommandOff";
+	donpcevent "start02#gnbs::OnCommandOn";
+	end;
+
+OnCommandOff:
+	disablenpc "#getitem2-5";
+	end;
+}
+
+gon_dun02,249,39,0	script	trace2-6#gnbs	139,1,1,{
+	if (b_sword == 8) donpcevent "timer2-6::OnCommandOn";
+	end;
+
+OnTimer110000:
+	stopnpctimer;
+	disablenpc "trace2-6#gnbs";
+	donpcevent "start02#gnbs::OnCommandOn";
+	end;
+
+OnInit:
+	initnpctimer;
+	stopnpctimer;
+	disablenpc "trace2-6#gnbs";
+	end;
+
+OnCommandOn:
+	enablenpc "trace2-6#gnbs";
+	setnpctimer 0;
+	startnpctimer;
+	end;
+}
+
+gon_dun02,7,1,0	script	timer2-6	-1,{
+OnInit:
+	initnpctimer;
+	stopnpctimer;
+	disablenpc "timer2-6";
+	end;
+
+OnCommandOn:
+	enablenpc "timer2-6";
+	setnpctimer 0;
+	startnpctimer;
+	end;
+
+OnCommandOff:
+	stopnpctimer;
+	disablenpc "timer2-6";
+	end;
+
+OnTimer3000:
+	donpcevent "#getitem2-6::OnCommandOn";
+	end;
+}
+
+gon_dun02,249,40,0	script	#getitem2-6	111,2,1,{
+	if (b_sword != 8) end;
+	set b_sword,9;
+	mes "Ты нашёл ^FF0000кусок клинка^000000.";
+	mes "Кажется, это часть меча,";
+	mes "который ты искал.";
+	close;
+
+OnInit:
+	disablenpc "#getitem2-6";
+	end;
+
+OnCommandOn:
+	enablenpc "#getitem2-6";
+	donpcevent "timer2-6::OnCommandOff";
+	donpcevent "start02#gnbs::OnCommandOn";
+	end;
+
+OnCommandOff:
+	disablenpc "#getitem2-6";
+	end;
+}
+
+gon_dun03,1,1,0	script	start03#gnbs	-1,{
+OnInit:
+	sleep 10000;
+OnCommandOn:
+	donpcevent "trace3-"+rand(1,7)+"#gnbs::OnCommandOn";
+	end;
+}
+
+gon_dun03,11,75,0	script	trace3-1#gnbs	139,1,1,{
+	if (b_sword == 9) donpcevent "timer3-1::OnCommandOn";
+	end;
+
+OnTimer200000:
+	stopnpctimer;
+	disablenpc "trace3-1#gnbs";
+	donpcevent "start03#gnbs::OnCommandOn";
+	end;
+
+OnInit:
+	initnpctimer;
+	stopnpctimer;
+	disablenpc "trace3-1#gnbs";
+	end;
+
+OnCommandOn:
+	enablenpc "trace3-1#gnbs";
+	setnpctimer 0;
+	startnpctimer;
+	end;
+}
+
+gon_dun03,2,1,0	script	timer3-1	-1,{
+OnInit:
+	initnpctimer;
+	stopnpctimer;
+	disablenpc "timer3-1";
+	end;
+
+OnCommandOn:
+	enablenpc "timer3-1";
+	setnpctimer 0;
+	startnpctimer;
+	end;
+
+OnCommandOff:
+	stopnpctimer;
+	disablenpc "timer3-1";
+	end;
+
+OnTimer3000:
+	donpcevent "#getitem3-1::OnCommandOn";
+	end;
+}
+
+gon_dun03,10,74,0	script	#getitem3-1	111,2,1,{
+	if (b_sword != 9) end;
+	set b_sword,10;
+	mes "Ты нашёл ^FF0000кусок клинка^000000.";
+	mes "Кажется, это часть меча,";
+	mes "который ты искал.";
+	next;
+	mes "Ты разложил все куски";
+	mes "на земле и собрал их.";
+	mes "Похоже, ты нашёл все части клинка.";
+	close;
+
+OnInit:
+	disablenpc "#getitem3-1";
+	end;
+
+OnCommandOn:
+	enablenpc "#getitem3-1";
+	donpcevent "timer3-1::OnCommandOff";
+	donpcevent "start03#gnbs::OnCommandOn";
+	end;
+
+OnCommandOff:
+	disablenpc "#getitem3-1";
+	end;
+}
+
+gon_dun03,199,103,0	script	trace3-2#gnbs	139,1,1,{
+	if (b_sword == 9) donpcevent "timer3-2::OnCommandOn";
+	end;
+
+OnTimer130000:
+	stopnpctimer;
+	disablenpc "trace3-2#gnbs";
+	donpcevent "start03#gnbs::OnCommandOn";
+	end;
+
+OnInit:
+	initnpctimer;
+	stopnpctimer;
+	disablenpc "trace3-2#gnbs";
+	end;
+
+OnCommandOn:
+	enablenpc "trace3-2#gnbs";
+	setnpctimer 0;
+	startnpctimer;
+	end;
+}
+
+gon_dun03,3,1,0	script	timer3-2	-1,{
+OnInit:
+	initnpctimer;
+	stopnpctimer;
+	disablenpc "timer3-2";
+	end;
+
+OnCommandOn:
+	enablenpc "timer3-2";
+	setnpctimer 0;
+	startnpctimer;
+	end;
+
+OnCommandOff:
+	stopnpctimer;
+	disablenpc "timer3-2";
+	end;
+
+OnTimer3000:
+	donpcevent "#getitem3-2::OnCommandOn";
+	end;
+}
+
+gon_dun03,199,102,0	script	#getitem3-2	111,2,1,{
+	if (b_sword != 9) end;
+	set b_sword,10;
+	mes "Ты нашёл ^FF0000кусок клинка^000000.";
+	mes "Кажется, это часть меча,";
+	mes "который ты искал.";
+	next;
+	mes "Ты разложил все куски";
+	mes "на земле и собрал их.";
+	mes "Похоже, ты нашёл все части клинка.";
+	close;
+
+OnInit:
+	disablenpc "#getitem3-2";
+	end;
+
+OnCommandOn:
+	enablenpc "#getitem3-2";
+	donpcevent "timer3-2::OnCommandOff";
+	donpcevent "start03#gnbs::OnCommandOn";
+	end;
+
+OnCommandOff:
+	disablenpc "#getitem3-2";
+	end;
+}
+
+gon_dun03,14,162,0	script	trace3-3#gnbs	139,1,1,{
+	if (b_sword == 9) donpcevent "timer3-3::OnCommandOn";
+	end;
+
+OnTimer110000:
+	stopnpctimer;
+	disablenpc "trace3-3#gnbs";
+	donpcevent "start03#gnbs::OnCommandOn";
+	end;
+
+OnInit:
+	initnpctimer;
+	stopnpctimer;
+	disablenpc "trace3-3#gnbs";
+	end;
+
+OnCommandOn:
+	enablenpc "trace3-3#gnbs";
+	setnpctimer 0;
+	startnpctimer;
+	end;
+}
+
+gon_dun03,4,1,0	script	timer3-3	-1,{
+OnInit:
+	initnpctimer;
+	stopnpctimer;
+	disablenpc "timer3-3";
+	end;
+
+OnCommandOn:
+	enablenpc "timer3-3";
+	setnpctimer 0;
+	startnpctimer;
+	end;
+
+OnCommandOff:
+	stopnpctimer;
+	disablenpc "timer3-3";
+	end;
+
+OnTimer3000:
+	donpcevent "#getitem3-3::OnCommandOn";
+	end;
+}
+
+gon_dun03,14,163,0	script	#getitem3-3	111,2,1,{
+	if (b_sword != 9) end;
+	set b_sword,10;
+	mes "Ты нашёл ^FF0000кусок клинка^000000.";
+	mes "Кажется, это часть меча,";
+	mes "который ты искал.";
+	next;
+	mes "Ты разложил все куски";
+	mes "на земле и собрал их.";
+	mes "Похоже, ты нашёл все части клинка.";
+	close;
+
+OnInit:
+	disablenpc "#getitem3-3";
+	end;
+
+OnCommandOn:
+	enablenpc "#getitem3-3";
+	donpcevent "timer3-3::OnCommandOff";
+	donpcevent "start03#gnbs::OnCommandOn";
+	end;
+
+OnCommandOff:
+	disablenpc "#getitem3-3";
+	end;
+}
+
+gon_dun03,155,263,0	script	trace3-4#gnbs	139,1,1,{
+	if (b_sword == 9) donpcevent "timer3-4::OnCommandOn";
+	end;
+
+OnTimer230000:
+	stopnpctimer;
+	disablenpc "trace3-4#gnbs";
+	donpcevent "start03#gnbs::OnCommandOn";
+	end;
+
+OnInit:
+	initnpctimer;
+	stopnpctimer;
+	disablenpc "trace3-4#gnbs";
+	end;
+
+OnCommandOn:
+	enablenpc "trace3-4#gnbs";
+	setnpctimer 0;
+	startnpctimer;
+	end;
+}
+
+gon_dun03,5,1,0	script	timer3-4	-1,{
+OnInit:
+	initnpctimer;
+	stopnpctimer;
+	disablenpc "timer3-4";
+	end;
+
+OnCommandOn:
+	enablenpc "timer3-4";
+	setnpctimer 0;
+	startnpctimer;
+	end;
+
+OnCommandOff:
+	stopnpctimer;
+	disablenpc "timer3-4";
+	end;
+
+OnTimer3000:
+	donpcevent "#getitem3-4::OnCommandOn";
+	end;
+}
+
+gon_dun03,156,263,0	script	#getitem3-4	111,2,1,{
+	if (b_sword != 9) end;
+	set b_sword,10;
+	mes "Ты нашёл ^FF0000кусок клинка^000000.";
+	mes "Кажется, это часть меча,";
+	mes "который ты искал.";
+	next;
+	mes "Ты разложил все куски";
+	mes "на земле и собрал их.";
+	mes "Похоже, ты нашёл все части клинка.";
+	close;
+
+OnInit:
+	disablenpc "#getitem3-4";
+	end;
+
+OnCommandOn:
+	enablenpc "#getitem3-4";
+	donpcevent "timer3-4::OnCommandOff";
+	donpcevent "start03#gnbs::OnCommandOn";
+	end;
+
+OnCommandOff:
+	disablenpc "#getitem3-4";
+	end;
+}
+
+gon_dun03,169,90,0	script	trace3-5#gnbs	139,1,1,{
+	if (b_sword == 9) donpcevent "timer3-5::OnCommandOn";
+	end;
+
+OnTimer190000:
+	stopnpctimer;
+	disablenpc "trace3-5#gnbs";
+	donpcevent "start03#gnbs::OnCommandOn";
+	end;
+
+OnInit:
+	initnpctimer;
+	stopnpctimer;
+	disablenpc "trace3-5#gnbs";
+	end;
+
+OnCommandOn:
+	enablenpc "trace3-5#gnbs";
+	setnpctimer 0;
+	startnpctimer;
+	end;
+}
+
+gon_dun03,6,1,0	script	timer3-5	-1,{
+OnInit:
+	initnpctimer;
+	stopnpctimer;
+	disablenpc "timer3-5";
+	end;
+
+OnCommandOn:
+	enablenpc "timer3-5";
+	setnpctimer 0;
+	startnpctimer;
+	end;
+
+OnCommandOff:
+	stopnpctimer;
+	disablenpc "timer3-5";
+	end;
+
+OnTimer3000:
+	donpcevent "#getitem3-5::OnCommandOn";
+	end;
+}
+
+gon_dun03,170,90,0	script	#getitem3-5	111,2,1,{
+	if (b_sword != 9) end;
+	set b_sword,10;
+	mes "Ты нашёл ^FF0000кусок клинка^000000.";
+	mes "Кажется, это часть меча,";
+	mes "который ты искал.";
+	next;
+	mes "Ты разложил все куски";
+	mes "на земле и собрал их.";
+	mes "Похоже, ты нашёл все части клинка.";
+	close;
+
+OnInit:
+	disablenpc "#getitem3-5";
+	end;
+
+OnCommandOn:
+	enablenpc "#getitem3-5";
+	donpcevent "timer3-5::OnCommandOff";
+	donpcevent "start03#gnbs::OnCommandOn";
+	end;
+
+OnCommandOff:
+	disablenpc "#getitem3-5";
+	end;
+}
+
+gon_dun03,162,40,0	script	trace3-6#gnbs	139,1,1,{
+	if (b_sword == 9) donpcevent "timer3-6::OnCommandOn";
+	end;
+
+OnTimer110000:
+	stopnpctimer;
+	disablenpc "trace3-6#gnbs";
+	donpcevent "start03#gnbs::OnCommandOn";
+	end;
+
+OnInit:
+	initnpctimer;
+	stopnpctimer;
+	disablenpc "trace3-6#gnbs";
+	end;
+
+OnCommandOn:
+	enablenpc "trace3-6#gnbs";
+	setnpctimer 0;
+	startnpctimer;
+	end;
+}
+
+gon_dun03,7,1,0	script	timer3-6	-1,{
+OnInit:
+	initnpctimer;
+	stopnpctimer;
+	disablenpc "timer3-6";
+	end;
+
+OnCommandOn:
+	enablenpc "timer3-6";
+	setnpctimer 0;
+	startnpctimer;
+	end;
+
+OnCommandOff:
+	stopnpctimer;
+	disablenpc "timer3-6";
+	end;
+
+OnTimer3000:
+	donpcevent "#getitem3-6::OnCommandOn";
+	end;
+}
+
+gon_dun03,163,40,0	script	#getitem3-6	111,1,2,{
+	if (b_sword != 9) end;
+	set b_sword,10;
+	mes "Ты нашёл ^FF0000кусок клинка^000000.";
+	mes "Кажется, это часть меча,";
+	mes "который ты искал.";
+	next;
+	mes "Ты разложил все куски";
+	mes "на земле и собрал их.";
+	mes "Похоже, ты нашёл все части клинка.";
+	close;
+
+OnInit:
+	disablenpc "#getitem3-6";
+	end;
+
+OnCommandOn:
+	enablenpc "#getitem3-6";
+	donpcevent "timer3-6::OnCommandOff";
+	donpcevent "start03#gnbs::OnCommandOn";
+	end;
+
+OnCommandOff:
+	disablenpc "#getitem3-6";
+	end;
+}
+
+gon_dun03,68,212,0	script	trace3-7#gnbs	139,1,1,{
+	if (b_sword == 9) donpcevent "timer3-7::OnCommandOn";
+	end;
+
+OnTimer110000:
+	stopnpctimer;
+	disablenpc "trace3-7#gnbs";
+	donpcevent "start03#gnbs::OnCommandOn";
+	end;
+
+OnInit:
+	initnpctimer;
+	stopnpctimer;
+	disablenpc "trace3-7#gnbs";
+	end;
+
+OnCommandOn:
+	enablenpc "trace3-7#gnbs";
+	setnpctimer 0;
+	startnpctimer;
+	end;
+}
+
+gon_dun03,6,1,0	script	timer3-7	-1,{
+OnInit:
+	initnpctimer;
+	stopnpctimer;
+	disablenpc "timer3-7";
+	end;
+
+OnCommandOn:
+	enablenpc "timer3-7";
+	setnpctimer 0;
+	startnpctimer;
+	end;
+
+OnCommandOff:
+	stopnpctimer;
+	disablenpc "timer3-7";
+	end;
+
+OnTimer3000:
+	donpcevent "#getitem3-7::OnCommandOn";
+	end;
+}
+
+gon_dun03,68,213,0	script	#getitem3-7	111,1,2,{
+	if (b_sword != 9) end;
+	set b_sword,10;
+	mes "Ты нашёл ^FF0000кусок клинка^000000.";
+	mes "Кажется, это часть меча,";
+	mes "который ты искал.";
+	next;
+	mes "Ты разложил все куски";
+	mes "на земле и собрал их.";
+	mes "Похоже, ты нашёл все части клинка.";
+	close;
+
+OnInit:
+	disablenpc "#getitem3-7";
+	end;
+
+OnCommandOn:
+	enablenpc "#getitem3-7";
+	donpcevent "timer3-7::OnCommandOff";
+	donpcevent "start03#gnbs::OnCommandOn";
+	end;
+
+OnCommandOff:
+	disablenpc "#getitem3-7";
+	end;
+}
+
+gon_in,18,27,5	script	Madam#gnbs	771,{
+	mes "[Шан Хуа Янь]";
+	mes "Хо-хо-хо~";
+	mes "И кто бы это мог быть?";
+	mes "Гость из-за города~";
+	mes "Добро пожаловать!";
+	next;
+	if (select("Приветствую, мадам~:А где старейшина?") == 1) {
+		mes "[Шан Хуа Янь]";
+		mes "Приветствую, милый~";
+		close;
+	}
+	if (Sex == SEX_FEMALE) {
+		mes "[Шан Хуа Янь]";
+		mes "Хо-хо~ он наверху.";
+		mes "Ну надо же, какая хорошенькая девочка~";
+		mes "Только не увлекайся моим мужем, ладно?";
+		mes "Хи-хи~";
+		close;
+	}
+	mes "[Шан Хуа Янь]";
+	mes "Ох, он наверху...";
+	mes "Ох!~ Какой же ты милый";
+	mes "юноша. Но всё же куда менее";
+	mes "красивый, чем мой муж~";
+	mes "Хи-хи~";
+	emotion ET_THROB;
+	close;
+}
+
+gon_dun03,62,222,0	script	Strange dead body#gnbs	111,{
+	if (b_sword < 7) {
+		mes "Здесь разлагающийся труп.";
+		mes "Похоже, его сожрали монстры.";
+		close;
+	}
+	else if (b_sword > 6 && b_sword < 11) {
+		mes "Между костей трупа зажата записка.";
+		mes "Взглянуть?";
+		next;
+		if (select("Да.:Фу, нет!") == 1) {
+			mes "^3355FFБумага стара и тускнеет,";
+			mes "но на ней есть слова.";
+			mes "Они написаны кровью.";
+			mes "Буквы бледны, и прочесть";
+			mes "почти невозможно...^000000 ";
+			next;
+			mes "^FF0000Проклятье, не могу.. поверить.. провалился..";
+			mes "Саюм... Надо было мне..";
+			mes "осторожней.. эхх.. но.. разбить";
+			mes "..куски.. и разлучить..";
+			mes "Я.. с";
+			mes "этим...^000000";
+			next;
+			mes "^3355FFОстальное нечитаемо...";
+			mes "Он, вероятно, уже не смог больше терпеть...^000000";
+			close;
+		}
+		mes "[ ^6699FF" + strcharinfo(0) + "^000000 ]";
+		mes "Фу, нет!";
+		mes " ";
+		mes "Противно противно ПРОТИВНО!";
+		next;
+		mes "^3355FFКажется, здесь есть что-то важное...";
+		mes "Но от гниющей падали несёт";
+		mes "зловонием, от которого тошнит.^000000";
+		close;
+	}
+	else if (b_sword == 11 || b_sword == 12) {
+		mes "^3355FFЭто гниющий человеческий труп...";
+		mes "Лучше пройти мимо.^000000";
+		close;
+	}
+	mes "^3355FFСкелет, истерзанный";
+	mes "монстрами... Мне жаль его, но";
+	mes "после долгого разглядывания";
+	mes "становится по-настоящему жутко.^000000";
+	close;
+}
+
+gonryun,139,142,7	script	Girl##gnbs1	772,{
+	if (b_sword < 12) {
+		mes "[Ши Ин Сяо]";
+		mes "..........";
+		mes "Я была счастлива знакомиться";
+		mes "с гостями извне деревни,";
+		mes "но из-за вора мне теперь ужасно...";
+		emotion ET_THINK;
+		close;
+	}
+	mes "[Ши Ин Сяо]";
+	mes "Хе-хе...";
+	mes "Я так счастлива теперь~";
+	mes "В нашу деревню приходит";
+	mes "много гостей. Но главное,";
+	mes "кто-то нашёл реликвию моего отца~";
+	next;
+	if (select("Рад, что тебе полегчало.:Это я нашёл!") == 1) {
+		mes "[Ши Ин Сяо]";
+		mes "Да, настроение всей деревни,";
+		mes "кажется, успокоилось...";
+		mes "Тот, кто нашёл меч моего отца, — наверняка великий человек.";
+		close;
+	}
+	mes "[ ^6699FF" + strcharinfo(0) + "^000000 ]";
+	mes "Это я нашёл!";
+	next;
+	mes "[ ^6699FF" + strcharinfo(0) + "^000000 ]";
+	mes "Я ТВОЙ ГЕРОЙ!";
+	next;
+	emotion ET_SMILE;
+	mes "[Ши Ин Сяо]";
+	mes "Огромное спасибо за то, что принёс надежду в нашу деревню, герой~";
+	close;
+}
+
+gonryun,100,241,0	script	Stranger#gnbs	733,{
+	if (b_sword < 14) {
+		mes "[Цзо Хэй]";
+		mes "Хмм...";
+		mes "Я сейчас очень занят, приходи позже.";
+		emotion ET_THINK;
+		close;
+	}
+	else if (b_sword < 17) {
+		switch(b_sword) {
+		case 14:
+			switch(nakha) {
+			case 0:
+				mes "[Цзо Хэй]";
+				mes "Хмм...";
+				mes "Что за дело?";
+				mes "Что тебе нужно?";
+				mes "Не люблю, когда меня дёргают.";
+				next;
+				if (select("Спросить о кузнеце.:Почему вы такой грубый?") == 1) {
+					mes "[Цзо Хэй]";
+					mes "Ахх..";
+					mes "Так это ты нашёл";
+					mes "меч, да?";
+					mes "Тебя и чинить его отправили, полагаю?";
+					next;
+					if (select("Именно.:Нет.. я просто...") == 1) {
+						mes "[Цзо Хэй]";
+						mes "Хмм...";
+						mes "Если хочешь от меня сведений,";
+						mes "приходи, когда поможешь тому,";
+						mes "кто в деревне сейчас в беде.";
+						next;
+						mes "[Цзо Хэй]";
+						mes "Тоже, выходит, история с реликвией,";
+						mes "но я хочу своими глазами";
+						mes "убедиться, что ты действительно";
+						mes "заинтересован помогать другим.";
+						set b_sword,16;
+						close;
+					}
+					mes "[Цзо Хэй]";
+					mes "Хм, я так и думал...";
+					mes "А теперь не дёргай меня больше.";
+					mes "У меня куча дел.";
+					close;
+				}
+				mes "[Цзо Хэй]";
+				mes "Грр...";
+				mes "С чего вдруг тебя заботит";
+				mes "чужой характер?";
+				mes "Это меня не касается.";
+				mes "Сперва загляни в зеркало,";
+				mes "потом такое говори.";
+				emotion ET_ANGER;
+				close;
+			case 1:
+				mes "[Цзо Хэй]";
+				mes "Хмм...";
+				mes "Я слышал, ты сейчас занят помощью";
+				mes "кому-то.";
+				mes "Почему бы не заняться этим сперва?";
+				mes "Раз уж начал помогать кому-то,";
+				mes "нельзя бросать на полпути.";
+				set b_sword,16;
+				close;
+			case 2:
+				mes "[Цзо Хэй]";
+				mes "Хмм...";
+				mes "Я слышал, ты сейчас занят помощью";
+				mes "кому-то.";
+				mes "Почему бы не заняться этим сперва?";
+				mes "Раз уж начал помогать кому-то,";
+				mes "нельзя бросать на полпути.";
+				set b_sword,16;
+				close;
+			case 3:
+				mes "[Цзо Хэй]";
+				mes "Хмм...";
+				mes "Что тебе нужно??";
+				next;
+				if (select("Спросить о кузнеце.:Почему вы такой грубый?") == 1) {
+					mes "[Цзо Хэй]";
+					mes "Ах...";
+					mes "Так это ты нашёл";
+					mes "меч, да? Полагаю, тебя и чинить его отправили...";
+					next;
+					if (select("Именно.:Нет... я просто...") == 1) {
+						mes "[Цзо Хэй]";
+						mes "Хмм...";
+						mes "Раз он разбит в куски,";
+						mes "тебе нужен очень искусный кузнец.";
+						mes "Иди в ^FF0000Геффен^000000 — там найдётся тот,";
+						mes "кто тебе поможет.";
+						set b_sword,17;
+						close;
+					}
+					mes "[Цзо Хэй]";
+					mes "Хм, я так и думал...";
+					mes "А теперь не дёргай меня больше.";
+					mes "У меня куча дел.";
+					close;
+				}
+				mes "[Цзо Хэй]";
+				mes "Грр...";
+				mes "С чего вдруг тебя заботит";
+				mes "чужой характер?";
+				mes "Это меня не касается.";
+				mes "Сперва загляни в зеркало,";
+				mes "потом такое говори.";
+				emotion ET_ANGER;
+				close;
+			case 4:
+				mes "[Цзо Хэй]";
+				mes "Выходит, я напрасно тратил время.";
+				mes "Раз пообещал кому-то,";
+				mes "твой долг — довести";
+				mes "дело до конца.";
+				next;
+				mes "[Цзо Хэй]";
+				mes "Не люблю людей, которые не";
+				mes "держат обещаний.";
+				mes "От меня ты сведений не получишь.";
+				mes "Не тревожь меня больше.";
+				set b_sword,15;
+				close;
+			}
+			break;
+		case 15:
+			mes "[Цзо Хэй]";
+			mes "Извини, я сейчас занят.";
+			mes "Почему бы тебе не прийти позже.";
+			emotion ET_THINK;
+			close;
+		case 16:
+			switch(nakha) {
+			case 0:
+				mes "[Цзо Хэй]";
+				mes "Хмм......";
+				mes "Ты ещё не закончил";
+				mes "то, что я тебе задал...";
+				mes "Не могу дать тебе сведений,";
+				mes "пока не завершишь дело.";
+				close;
+			case 1:
+				mes "[Цзо Хэй]";
+				mes "Хмм....";
+				mes "Раз уж начал помогать кому-то,";
+				mes "нельзя бросать на полпути.";
+				mes "Почему бы не заняться этим сперва?";
+				close;
+			case 2:
+				mes "[Цзо Хэй]";
+				mes "Хмм....";
+				mes "Раз уж начал помогать кому-то,";
+				mes "нельзя бросать на полпути.";
+				mes "Почему бы не заняться этим сперва?";
+				close;
+			case 3:
+				mes "[Цзо Хэй]";
+				mes "Хмм......";
+				mes "Что тебе нужно?";
+				next;
+				if (select("Спросить о кузнеце.:Почему вы такой грубый?") == 1) {
+					mes "[Цзо Хэй]";
+					mes "Ах...";
+					mes "Так это ты нашёл";
+					mes "меч, да?";
+					mes "И чинить его тебя отправили, полагаю?";
+					next;
+					if (select("Именно.:Нет, я просто...") == 1) {
+						mes "[Цзо Хэй]";
+						mes "Хмм...";
+						mes "Раз он разбит в куски,";
+						mes "тебе нужен очень искусный кузнец.";
+						mes "Иди в ^FF0000Геффен^000000 — там найдётся тот,";
+						mes "кто тебе поможет.";
+						set b_sword,17;
+						close;
+					}
+					mes "[Цзо Хэй]";
+					mes "Ох, полагаю, нет.";
+					mes "Тогда чего спрашиваешь?";
+					mes "Не дёргай меня больше.";
+					mes "У меня куча дел.";
+					close;
+				}
+				mes "[Цзо Хэй]";
+				mes "Грр...";
+				mes "С чего вдруг тебя заботит";
+				mes "чужой характер?";
+				mes "Это меня не касается.";
+				mes "Сперва загляни в зеркало,";
+				mes "потом такое говори.";
+				emotion ET_ANGER;
+				close;
+			case 4:
+				mes "[Цзо Хэй]";
+				mes "Выходит, я напрасно тратил время.";
+				mes "Раз пообещал кому-то,";
+				mes "твой долг —";
+				mes "довести дело";
+				mes "до конца.";
+				next;
+				mes "[Цзо Хэй]";
+				mes "Не люблю людей, которые не";
+				mes "держат обещаний.";
+				mes "От меня ты сведений не получишь. Не тревожь меня больше.";
+				set b_sword,15;
+				close;
+			}
+		}
+	}
+	else if (b_sword < 33) {
+		mes "[Цзо Хэй]";
+		mes "Ну что... эм..";
+		mes "Разве я не велел тебе идти в ^FF0000Геффен^000000?";
+		mes "Там ты найдёшь знаменитого кузнеца,";
+		mes "который починит меч.";
+		mes "Это, честно, всё мои сведения.";
+		next;
+		mes "[Цзо Хэй]";
+		mes "Как распорядиться ими — твоё дело.";
+		close;
+	}
+	mes "[Цзо Хэй]";
+	mes "Хмм...";
+	mes "Помогать тем, кто в беде, —";
+	mes "поистине доброе дело.";
+	mes "Ты поступаешь правильно.";
+	close;
+}
+
+geffen_in,71,112,2	script	Blacksmith#SaYumMoon	731,{
+	if (b_sword < 17) {
+		mes "[Омгарл]";
+		mes "*всхлип*.. *всхлип*....";
+		mes "Моя бедная девочка Лиру..";
+		mes "*сопит*...";
+		close;
+	}
+	else if (b_sword < 32) {
+		switch(b_sword) {
+		case 17:
+			mes "[Омгарл]";
+			mes "*всхлип*...";
+			mes "Моя бедная девочка Лиру..";
+			mes "*сопит*...";
+			next;
+			if (select("Простите...?:...........") == 1) {
+				mes "[Омгарл]";
+				mes "Хмм... Кто ты?";
+				mes "Тебе что-то нужно?";
+				mes "Если нет, уйдите...";
+				next;
+				if (select("Я пришёл починить этот меч.:Я слышал, вы знаменитый кузнец...") == 1) {
+					mes "[Омгарл]";
+					mes "Эм...";
+					mes "Прошу прощения, но мы закрыты.";
+					mes "Приходите в другой раз.";
+					mes "Прощайте.";
+					set b_sword,18;
+					close;
+				}
+				mes "[Омгарл]";
+				mes "Да, я кузнец,";
+				mes "но, не думаю, что знаменитый.";
+				mes "И, к несчастью, мы сейчас закрыты.";
+				close;
+			}
+			mes "[Омгарл]";
+			mes "Если тебе нечего мне сказать,";
+			mes "то, пожалуйста, оставь меня одного.";
+			close;
+		case 18:
+			mes "[Омгарл]";
+			mes "Как я и говорил, мы закрыты!";
+			mes "Приходи позже.";
+			if (rand(1,8) == 7) {
+				set b_sword,19;
+				mes "Ты глухой?! Ай, да ну!";
+			}
+			close2;
+			warp "geffen",173,169;
+			end;
+		case 19:
+			mes "[Омгарл]";
+			mes "Хмм...";
+			mes "Ну и настырный же ты!!";
+			mes "Чего тебе нужно?";
+			next;
+			switch(select("Хочу жениться на вашей внучке.:Ваша внучка такая красавица.:Я пришёл починить меч.")) {
+			case 1:
+				mes "[Омгарл]";
+				mes ".....";
+				mes ".........";
+				mes ".............";
+				mes "...................";
+				mes "........................";
+				next;
+				mes "[Омгарл]";
+				mes "Какого чёрта ты за такой?";
+				mes "Что тебе надо от моей";
+				mes "внучки, сдуру?!";
+				mes "Вон отсюда немедленно!";
+				mes "И больше не возвращайся!";
+				emotion ET_HNG;
+				close;
+			case 2:
+				mes "[Омгарл]";
+				mes "Точно говоришь~";
+				mes "Моя внучка такааа~я красавица.";
+				mes "Хахаха...ах....хах...";
+				mes ".....*всхлип, всхлип*....";
+				next;
+				switch(select("Хочу на ней жениться...:Я пришёл починить меч.:Всё ли в порядке?")) {
+				case 1:
+					mes "[Омгарл]";
+					mes ".....";
+					mes ".........";
+					mes ".............";
+					mes "...................";
+					mes "........................";
+					next;
+					mes "[Омгарл]";
+					mes "Какого чёрта ты за такой?";
+					mes "Что тебе надо от моей";
+					mes "внучки, сдуру?!";
+					mes "Вон отсюда, извращенец!";
+					mes "И больше не возвращайся!";
+					emotion ET_HNG;
+					close;
+				case 2:
+					mes "[Омгарл]";
+					mes "...............";
+					mes "Меч?";
+					mes "Не помню, когда я в последний";
+					mes "раз работал со сталью.";
+					mes "Хмм...";
+					mes "Можно взглянуть на меч?";
+					next;
+					mes "[Омгарл]";
+					mes "Хмм......";
+					mes "Хмммм......";
+					mes "............";
+					next;
+					mes "^0000FFОн некоторое время с сосредоточенностью изучал куски меча.^000000";
+					next;
+					mes "[Омгарл]";
+					mes "Хмм...";
+					mes "Так вот какой он, а?";
+					mes "Ну... прошу прощения, но этот меч";
+					mes "не то, что я смогу починить";
+					mes "сейчас.";
+					next;
+					mes "[Омгарл]";
+					mes "Почему бы тебе не поискать";
+					mes "другого кузнеца?";
+					mes "Искренне сожалею.";
+					close;
+				case 3:
+					mes "[Омгарл]";
+					mes "Эм.. что ж...";
+					mes "Обычно я не рассказываю такое";
+					mes "посторонним, но....";
+					mes "У моей внучки Лиру";
+					mes "неизлечимая болезнь...";
+					next;
+					mes "[Омгарл]";
+					mes "Вскоре после её рождения";
+					mes "её родители погибли в несчастном случае.";
+					mes "С того дня я о ней заботлюсь...";
+					next;
+					mes "[Омгарл]";
+					mes "Но этим всё не кончилось...";
+					mes "Вскоре она стала страдать";
+					mes "от тяжёлой болезни. Я повидал";
+					mes "докторов со всего Мидгарда...";
+					next;
+					mes "[Омгарл]";
+					mes "Но ни один не смог";
+					mes "поставить ей диагноз...";
+					next;
+					switch(select("Скорблю вместе с вами.:Я сделаю её счастливой.:Я хочу её исцелить.")) {
+					case 1:
+						mes "[Омгарл]";
+						mes "*вздох*...";
+						mes "Придётся принять это";
+						mes "как её судьбу. Мне лишь";
+						mes "так жаль Лиру.";
+						mes "...";
+						emotion ET_THINK;
+						close;
+					case 2:
+						mes "[Омгарл]";
+						mes "Эм...";
+						mes "Что ты имеешь в виду...?";
+						mes "«Сделаю её счастливой?»";
+						mes "Ты ничего внятного не говоришь...";
+						mes "Я сбит с толку...";
+						next;
+						switch(select("Я сделаю её счастливой всегда.:Хочу взять её с собой.:Я её исцелю.")) {
+						case 1:
+							mes "[Омгарл]";
+							mes "...";
+							mes "О чём ты говоришь?";
+							mes "Сделаю её счастливой всегда?";
+							mes "Она умирает прямо";
+							mes "сейчас.";
+							next;
+							mes "[Омгарл]";
+							mes "Думаю, ты свихнулся,";
+							mes "извращенец!";
+							mes "Вон отсюда!";
+							close;
+						case 2:
+							mes "[Омгарл]";
+							mes "...Что ты имеешь в виду?";
+							mes "Взять её куда?";
+							mes "Что ты собираешься делать?";
+							next;
+							if (select("Я её исцелю.:Простите.") == 1) {
+								mes "[Омгарл]";
+								mes "Больше нет смысла";
+								mes "об этом говорить. Не думаю,";
+								mes "что найдётся кто-то, кто";
+								mes "сумеет исцелить мою внучку.";
+								close;
+							}
+							mes "[Омгарл]";
+							mes "Ах...";
+							mes "Я не в укор тебе.";
+							mes "Это ведь не твоя вина.";
+							mes "...*вздох*...";
+							next;
+							if (select("Ну...:Я буду молиться о её выздоровлении.") == 1) {
+								mes "[Омгарл]";
+								mes "Эм..";
+								mes "Простите, что прошу вас об этом...";
+								mes "Но не окажете ли вы мне услугу?";
+								mes "Эм...";
+								next;
+								if (select("Нет.:Конечно.") == 1) {
+									mes "[Омгарл]";
+									mes "Эр...";
+									mes "Хорошо, не буду вас тревожить..";
+									mes "Прощайте...";
+									close;
+								}
+								mes "[Омгарл]";
+								mes "Это будет нелегко, но";
+								mes "не поможешь ли ты мне найти";
+								mes "доктора... нет, вообще кого-нибудь,";
+								mes "кто сумеет исцелить Лиру...";
+								next;
+								mes "[Омгарл]";
+								mes "Кто-нибудь, у кого есть хоть какие-то сведения о её болезни?? Пожалуйста...";
+								mes "...*всхлип*...";
+								next;
+								select("Да, сэр.");
+								mes "[Омгарл]";
+								mes "О...";
+								mes "Огромное спасибо.";
+								mes "Если Лиру вернётся здоровье,";
+								mes "я не забуду вашей помощи.";
+								next;
+								mes "[Омгарл]";
+								mes "Спасибо...";
+								mes "Спасибо...";
+								set b_sword,20;
+								close;
+							}
+							mes "[Омгарл]";
+							mes "Что ж... спасибо.";
+							mes "Я буду изо всех сил";
+							mes "делать её счастливой до";
+							mes "самого конца..";
+							mes "Заходи как-нибудь,";
+							mes "передай привет Лиру.";
+							close;
+						case 3:
+							mes "[Омгарл]";
+							mes ".............";
+							mes "Как ты собираешься";
+							mes "исцелить мою внучку?";
+							mes "Ты не выглядишь";
+							mes "доктором, по-моему.";
+							next;
+							switch(select("Я доктор.:Я знаю знаменитого доктора.:Исцелю её любой ценой.")) {
+							case 1:
+								mes "[Омгарл]";
+								mes "Эм...";
+								mes "Ты меня за дурака держишь?";
+								mes "Терпеть не могу лжецов. Прочь с моих глаз.";
+								mes "Прочь с моих глаз.";
+								mes " ";
+								emotion ET_HNG;
+								close2;
+								warp "geffen",173,169;
+								end;
+							case 2:
+								mes "[Омгарл]";
+								mes "Знаменитого доктора?";
+								mes "Я повидал всяческих";
+								mes "знаменитых докторов. Наверняка";
+								mes "повидал и того, кого";
+								mes "ты можешь знать.";
+								close;
+							case 3:
+								mes "[Омгарл]";
+								mes "................";
+								mes "Хочешь исцелить её";
+								mes "любой ценой?";
+								mes "Как именно?";
+								mes "А если ей станет хуже,";
+								mes "а?";
+								next;
+								mes "[Омгарл]";
+								mes "Я сыт по горло твоим бахвальством.";
+								mes "Пожалуйста, оставьте нас в покое.";
+								close;
+							}
+						}
+					case 3:
+						mes "[Омгарл]";
+						mes ".................";
+						mes "Спасибо за участие...";
+						mes "но ты для нас чужак.";
+						mes "Я не могу это позволить.";
+						mes "Всё равно спасибо.";
+						close;
+					}
+				}
+			case 3:
+				mes "[Омгарл]";
+				mes ".........";
+				mes "Эм...";
+				mes "Прошу прощения, но я";
+				mes "сейчас очень устал.";
+				mes "Ничем не помогу...";
+				close;
+			}
+		case 20:
+		case 21:
+		case 22:
+		case 23:
+			mes "[Омгарл]";
+			mes "Хмммм...";
+			mes "Попробуй поискать там,";
+			mes "где всегда людно. Уверен,";
+			mes "кто-то да знает...";
+			close;
+		case 24:
+		case 25:
+		case 26:
+			mes "[Омгарл]";
+			mes "Ах...";
+			mes "Лиру наверху...";
+			mes "Но ей плохо.";
+			mes "Не говори с ней";
+			mes "слишком долго.";
+			close;
+		case 27:
+			mes "[Омгарл]";
+			mes "Ох, боже...";
+			mes "Спасибо...";
+			mes "Я и не думал, что ты";
+			mes "вправду поможешь.";
+			mes "Иди, увидишься с Лиру.";
+			close;
+		case 28:
+			mes "[Омгарл]";
+			mes "Огромное спасибо...";
+			mes "Без твоей помощи...";
+			emotion ET_CRY;
+			mes "всё было бы безнадёжно.";
+			next;
+			mes "[Омгарл]";
+			mes "Хорошо....";
+			mes "Могу ли я чем-то";
+			mes "отплатить? Я хочу";
+			mes "как-то вернуть твой долг.";
+			next;
+			switch(select("Нет... мне ничего не нужно.:Не почините ли вы этот меч?")) {
+			case 1:
+				mes "[Омгарл]";
+				mes "Хмм...";
+				mes "Когда у тебя будет просьба,";
+				mes "приходи и найди меня. Я";
+				mes "сделаю всё, что в моих силах.";
+				set b_sword,29;
+				close;
+			case 2:
+				mes "[Омгарл]";
+				mes "Хмм....";
+				mes "Покажи-ка мне этот меч.";
+				mes "Мне нужно сперва взглянуть,";
+				mes "могу ли я его починить.";
+				next;
+				mes "^0000FFТы показываешь куски";
+				mes "разбитого меча Омгарлу.";
+				mes "....................";
+				mes "Омгарл ещё мгновение";
+				mes "внимательно разглядывал куски...^000000";
+				next;
+				mes "...";
+				mes "...";
+				mes "...";
+				mes "...";
+				next;
+				mes "[Омгарл]";
+				mes "Хмм...";
+				mes "Начать работу сразу";
+				mes "невозможно. Мне понадобятся";
+				mes "материалы.";
+				next;
+				mes "[Омгарл]";
+				mes "Чтобы починить этот меч,";
+				mes "мне нужно пополнить припасы.";
+				mes "Лиру наверху и ей плохо,";
+				mes "я не могу покинуть дом.";
+				next;
+				mes "[Омгарл]";
+				mes "Так что... не принесёшь";
+				mes "материалы за меня?";
+				mes "Простите, что и об этом";
+				mes "прошу.";
+				next;
+				if (select("Эм... давайте в другой раз.:Ладно, принесу.") == 1) {
+					mes "[Омгарл]";
+					mes "Эм.....";
+					mes "Простите, что не могу";
+					mes "помочь сразу.";
+					mes "Тогда приходи, когда";
+					mes "понадобится моя помощь.";
+					close;
+				}
+				mes "[Омгарл]";
+				mes "О~~ правда?";
+				mes "Спасибо!";
+				mes "Уверен, я сумею его починить.";
+				mes "Итак, слушай внимательно,";
+				mes "мне понадобится:";
+				next;
+				mes "[Омгарл]";
+				mes "^FF00FF Одна наковальня";
+				mes "2 куска оридекона";
+				mes "5 сломанных мечей";
+				mes "2 стали";
+				mes "1 молот кузнеца";
+				mes "2 крошки звезды";
+				mes "5 горящих углей^000000";
+				next;
+				mes "[Омгарл]";
+				mes "Немалый список, а?";
+				mes "Но это припасы, необходимые";
+				mes "чтобы починить меч.";
+				mes "Остальные материалы найду сам.";
+				set b_sword,30;
+				close;
+			}
+		case 29:
+			mes "[Омгарл]";
+			mes "Ох~ Это ты.";
+			mes "Есть просьбы?";
+			mes "Я сделаю всё,";
+			mes "что в моих силах.";
+			next;
+			switch(select("Может, в другой раз...:Почините, пожалуйста, этот меч.")) {
+			case 1:
+				mes "[Омгарл]";
+				mes "Ну...";
+				mes "Если у тебя будет просьба,";
+				mes "приходи и найди меня.";
+				close;
+			case 2:
+				mes "[Омгарл]";
+				mes "Хмм....";
+				mes "Покажи-ка мне этот меч.";
+				mes "Мне нужно сперва взглянуть,";
+				mes "могу ли я его починить.";
+				next;
+				mes "^0000FFТы показываешь куски";
+				mes "разбитого меча Омгарлу.";
+				mes "....................";
+				mes "Омгарл ещё мгновение";
+				mes "внимательно разглядывал куски...^000000";
+				next;
+				mes "...";
+				mes "...";
+				mes "...";
+				mes "...";
+				next;
+				mes "[Омгарл]";
+				mes "Хмм...";
+				mes "Что ж,";
+				mes "начать работу сразу";
+				mes "невозможно.";
+				mes "Мне нужны материалы.";
+				next;
+				mes "[Омгарл]";
+				mes "Чтобы починить этот меч,";
+				mes "мне нужно пополнить припасы.";
+				mes "Лиру наверху и ей плохо,";
+				mes "я не могу покинуть дом.";
+				next;
+				mes "[Омгарл]";
+				mes "Так что... не принесёшь";
+				mes "материалы за меня?";
+				mes "Простите, что и об этом";
+				mes "прошу.";
+				next;
+				if (select("Эм.. давайте в другой раз.:Ладно, принесу.") == 1) {
+					mes "[Омгарл]";
+					mes "Эм.....";
+					mes "Простите, что не могу";
+					mes "помочь сразу.";
+					mes "Тогда приходи, когда";
+					mes "понадобится моя помощь.";
+					close;
+				}
+				mes "[Омгарл]";
+				mes "О~~ правда?";
+				mes "Спасибо!";
+				mes "Уверен, я сумею его починить.";
+				mes "Итак, слушай внимательно,";
+				mes "мне понадобится:";
+				next;
+				mes "[Омгарл]";
+				mes "^FF00FF Одна наковальня";
+				mes "2 куска оридекона";
+				mes "5 сломанных мечей";
+				mes "2 стали";
+				mes "1 молот кузнеца";
+				mes "2 крошки звезды";
+				mes "5 горящих углей^000000";
+				next;
+				mes "[Омгарл]";
+				mes "Немалый список, а?";
+				mes "Это необходимые припасы.";
+				mes "Они нужны, чтобы починить меч.";
+				mes "Остальные материалы найду сам.";
+				set b_sword,30;
+				close;
+			}
+		case 30:
+			if (countitem(986) > 0 && countitem(756) > 1 && countitem(7110) > 4 && countitem(999) > 1 && countitem(1005) > 0 && countitem(1000) > 1 && countitem(7098) > 4) {
+				mes "[Омгарл]";
+				mes "Ох, славно! У тебя всё есть.";
+				mes "Хорошо, приходи позже,";
+				mes "и я его починю.";
+				delitem 986,1; //Anvil
+				delitem 756,2; //Oridecon_Stone
+				delitem 7110,5; //Vroken_Sword
+				delitem 999,2; //Steel
+				delitem 1005,1; //Hammer_Of_Blacksmith
+				delitem 1000,2; //Star_Crumb
+				delitem 7098,5; //Live_Coal
+				set b_sword,31;
+				close;
+			}
+			mes "[Омгарл]";
+			mes "Хмм.....";
+			mes "Ещё не нашёл всё?";
+			mes "Вот список снова:";
+			next;
+			mes "[Омгарл]";
+			mes "^FF00FF 1 наковальня";
+			mes "2 куска оридекона";
+			mes "5 сломанных мечей";
+			mes "2 стали";
+			mes "1 молот кузнеца";
+			mes "2 крошки звезды";
+			mes "5 горящих углей^000000";
+			next;
+			mes "[Омгарл]";
+			mes "Записал?";
+			mes "Остальные материалы я почти нашёл.";
+			close;
+		case 31:
+			if (rand(1,5) == 2) {
+				mes "[Омгарл]";
+				mes "Эй, вернулся.";
+				mes "Вот он! Этот меч";
+				mes "великолепен, уж";
+				mes "поверь. Я заметил это";
+				mes "с первого взгляда.";
+				mes "И в самом деле...";
+				next;
+				mes "[Омгарл]";
+				mes "Такого качества";
+				mes "я давно не видел.";
+				mes "Мне бы такую удачу...";
+				mes "Хехехе......";
+				next;
+				mes "'Ты получил отремонтированный";
+				mes "'^FF0000меч Са Юм Муна^000000'.";
+				set b_sword,32;
+				getitem 1123,1; //Haedonggum
+				close;
+			}
+			mes "[Омгарл]";
+			mes "Эм... ещё не готов.";
+			mes "Дашь мне ещё немного";
+			mes "времени? Вышло дольше,";
+			mes "чем я думал. Прости.";
+			close;
+		}
+	}
+	mes "[Омгарл]";
+	mes "Спасибо...";
+	mes "Ты нам очень помог.";
+	mes "Надеюсь, моя работа";
+	mes "тебе чем-то пригодилась.";
+	close;
+}
+
+geffen_in,106,106,7	script	Girl#gnbs2	716,{
+	if (b_sword < 20) {
+		mes "[Лиру]";
+		mes "Ах...Ах....";
+		mes "Ах...Привет.......";
+		next;
+		mes "^0000FFЭта девочка, похоже, страдает от сильной боли...^000000";
+		close;
+	}
+	else if (b_sword < 24) {
+		mes "[Лиру]";
+		mes "Ааа....Ааа....";
+		mes "ты...ты....";
+		mes "ты тот, кто....вылечит....";
+		mes "...меня? Ах....";
+		next;
+		mes "[Лиру]";
+		mes "..спа...спасибо тебе....";
+		next;
+		mes "^0000FFЛучше не мучить её разговором,";
+		mes "а поскорее отправиться за лекарством.^000000";
+		close;
+	}
+	else if (b_sword == 24 || b_sword == 25 || b_sword == 26) {
+		mes "[Лиру]";
+		mes "Ахх...ахх....";
+		if (Sex == SEX_FEMALE)
+			mes "Это ..ты.. хорошенькая...сестричка..";
+		else
+			mes "Это ..ты.. красивый...братишка..";
+		mes "Ахх... хе-хе...";
+		next;
+		if (select("Спросить о её состоянии.:Поболтать с ней немного.") == 1) {
+			if (rand(1,4) == 3) {
+				mes "[Лиру]";
+				mes "Ух....эмм...?";
+				mes "Эмм... я...";
+				mes "Я не могу говорить...слишком долго..";
+				mes "Так что... слушай....";
+				mes "внимательно.. пожалуйста...";
+				next;
+				mes "[Лиру]";
+				mes "^0030FFМоё тело... то вспыхивает жаром, то";
+				mes "проваливается в холод... Я совсем не потею...";
+				mes "....Но меня парализует... часто";
+				mes "часто.. и... сердце моё бьётся...";
+				mes "...неравномерно.^000000";
+				next;
+				mes "[Лиру]";
+				mes "Ахх... хах~";
+				mes "...........";
+				next;
+				mes "^0000FFПохоже, она заснула.^000000";
+				close;
+			}
+			mes "[Лиру]";
+			mes "Я...так...";
+			mes "...устала.";
+			mes ".............";
+			next;
+			mes "^0000FFПохоже, она заснула.^000000";
+			close;
+		}
+		mes "[Лиру]";
+		mes "Ахх........";
+		mes "Я..хочу с...тобой..поговорить..";
+		mes "но.... прости....";
+		next;
+		mes "^0000FFПохоже, она заснула.^000000";
+		close;
+	}
+	else if (b_sword == 27) {
+		mes "[Лиру]";
+		mes "ух...эм?";
+		if (Sex == SEX_FEMALE)
+			mes "Ах....Это ты, хорошенькая сестричка...";
+		else
+			mes "Ах....Это ты, красивый братишка...";
+		mes "Умм? что это у тебя?";
+		next;
+		if (select("Ничего.:Это твоё лекарство.") == 1) {
+			mes "[Лиру]";
+			mes "О...";
+			mes "Хорошо...";
+			mes "...";
+			next;
+			mes "^0000FFТебе и вправду стоит дать ей лекарство.^000000";
+			close;
+		}
+		mes "[Лиру]";
+		mes "Ах!";
+		mes "Ты нашёл лекарство~!";
+		mes "Я так...облегчена...";
+		next;
+		mes "^0000FFТы даёшь ей лекарство,";
+		mes "полученное от Цилрнел.";
+		mes "Приняв его, Лиру";
+		mes "заснула.^000000";
+		delitem 606,1; //Aloebera
+		set b_sword,28;
+		close;
+	}
+	mes "[Лиру]";
+	mes "Хи-хи-хи...";
+	if (Sex == SEX_FEMALE)
+		mes "Спасибо, моя хорошенькая сестричка.";
+	else 
+		mes "Спасибо, красивый братишка~";
+	mes "Я поправлюсь";
+	mes "и стану сильной девочкой!";
+	close;
+}
+
+prontera,275,86,2	script	Young man#SaYumMoon	97,{
+	if (b_sword < 20) {
+		mes "[Нил]";
+		mes "Ох, как же здорово";
+		mes "снова быть вне больницы...";
+		mes "Я уж думал, застряну";
+		mes "там навсегда~!";
+		next;
+		mes "[Нил]";
+		mes "Слушай, цени своё";
+		mes "здоровье, ведь почти";
+		mes "ничто не хуже, чем";
+		mes "быть по-настоящему больным...";
+		close;
+	}
+	mes "[Нил]";
+	mes "Недавно я лежал в";
+	mes "больнице, прикованный к постели...";
+	mes "Никто не знал, что со мной";
+	mes "не так... но я слабел с каждым днём...";
+	next;
+	mes "[Нил]";
+	mes "Но затем прибыла эта ^FF5000доктор из Юно^000000";
+	mes "и она помогла мне";
+	mes "выкарабкаться вмиг!";
+	mes "Хотя... я всё ещё хожу неважно.";
+	next;
+	mes "[Нил]";
+	mes "Все прочие доктора говорили,";
+	mes "что мой случай безнадёжен и";
+	mes "я никогда не поправлюсь. К счастью,";
+	mes "этой докторше из Юно удалось";
+	mes "отыскать лекарство...";
+	next;
+	mes "[Нил]";
+	mes "Это было чудо!";
+	mes "Как хорошо быть живым!";
+	if (b_sword == 20) set b_sword,21;
+	close;
+}
+
+yuno,208,164,4	script	Active little girl#gnbs	101,{
+	if (b_sword < 21) {
+		mes "[Хиса]";
+		mes ".....";
+		mes "Этот город такой скучный.";
+		mes "Никаких событий, никаких праздников...";
+		mes "Все люди целыми днями сидят";
+		mes "дома и учатся. Как уныло!";
+		close;
+	}
+	mes "[Хиса]";
+	mes "Есть в Юно человек,";
+	mes "которого я до сих пор уважаю. Её зовут ^FF5500Цилрнел^000000.";
+	next;
+	mes "[Хиса]";
+	mes "Она мастер по медицинскому";
+	mes "исцелению. Стоит в городе кому-то";
+	mes "заболеть, как она приходит и";
+	mes "вылечивает его тут же...";
+	next;
+	mes "[Хиса]";
+	mes "Она ещё и рассказывает мне уйму";
+	mes "интересных историй о";
+	mes "своих приключениях. Она даже";
+	mes "совершила путешествие вокруг";
+	mes "мира... Как интересно!";
+	next;
+	mes "[Хиса]";
+	mes "Наверное, она сейчас дома, вернувшись";
+	mes "из какой-нибудь поездки.";
+	mes "Ха-ха~";
+	if (b_sword == 21) set b_sword,22;
+	if (rand(1,2) == 2) {
+		next;
+		mes "[Хиса]";
+		mes "О, точно~!";
+		mes "Ещё известно, что она женщина капризная";
+		mes "и рассеянная. Так что держись настороже, хе-хе~";
+	}
+	close;
+}
+
+yuno_in01,99,101,4	script	Doctor#gnbs	744,{
+	if (b_sword < 23) {
+		mes "[??????]";
+		mes "Не думаю, что мы знакомы,";
+		mes "но не мог бы ты прийти позже? У меня сейчас много работы.";
+		close;
+	}
+	else if (b_sword < 27) {
+		switch(b_sword) {
+		case 23:
+			mes "[Цилрнел]";
+			mes "Приветствую, чем могу помочь?";
+			mes "Если не срочно,";
+			mes "приходи позже.";
+			next;
+			if (rand(1,4) == 2) {
+				mes "[Цилрнел]";
+				mes "Хмм... похоже, ты";
+				mes "хочешь меня о чём-то спросить?";
+				next;
+				if (select("Вы так красивы.:Вы любите путешествовать?") == 1) {
+					if (rand(1,4) == 4) {
+						mes "[Цилрнел]";
+						mes "...простите?";
+						mes "А-ха-ха~";
+						mes "Ты забавный малый.";
+						mes "Пытаешься за мной поухаживать?";
+						mes "А-ха-ха-ха.";
+						next;
+						if (select("Да, я полюбил вас с первого взгляда.:У меня просьба.") == 1) {
+							if (rand(1,3) == 3) {
+								mes "[Цилрнел]";
+								mes "ХАХАХАХАХАХАХА!";
+								mes "Ах... извини..";
+								mes "Таких, как ты, я давно";
+								mes "не встречала.";
+								emotion ET_SMILE;
+								next;
+								mes "[Цилрнел]";
+								mes "Ты рассмешил меня...";
+								mes "Но угадай что?";
+								mes "Я и так знаю, что ты";
+								mes "пришёл не флиртовать.";
+								mes "Так чего тебе в самом деле?";
+								next;
+								select("Ну, вообще-то...");
+								mes "^FF0000Ты рассказываешь Цилрнел о Лиру";
+								mes "и о просьбе кузнеца Омгарла.^000000";
+								next;
+								if (rand(1,3) == 2) {
+									mes "[Цилрнел]";
+									mes "Хмм.....";
+									mes "Так вот как всё вышло...";
+									mes "Что ж, мне нужно знать точные симптомы... сходи и";
+									mes "выясни их для меня, а потом";
+									mes "возвращайся.";
+									next;
+									mes "[Цилрнел]";
+									mes "Без точных симптомов я не сумею поставить точный диагноз.";
+									set b_sword,24;
+									close;
+								}
+								mes "[Цилрнел]";
+								mes "Ну вот...";
+								mes "Довольно длинная история.";
+								next;
+								mes "[Цилрнел]";
+								mes "Понятия не имею, почему ты";
+								mes "пытаешься помочь этим людям,";
+								mes "так что поверить тебе немного";
+								mes "трудно...";
+								close;
+							}
+							mes "[Цилрнел]";
+							mes "Ох, батюшки!";
+							mes "Не думала, что такие, как ты,";
+							mes "ещё существуют.";
+							mes "Прости, но ты мне";
+							mes "совсем не в моём вкусе.";
+							close;
+						}
+						if (rand(1,3) == 3) {
+							mes "[Цилрнел]";
+							mes "Неужели?";
+							mes "что ж,";
+							mes "Расскажи свою историю.";
+							next;
+							select("Ну, дело вот в чём...");
+							mes "^FF0000Ты рассказываешь Цилрнел о Лиру";
+							mes "и о просьбе кузнеца Омгарла.^000000";
+							next;
+							if (rand(1,3) == 2) {
+								mes "[Цилрнел]";
+								mes "Хмм.....";
+								mes "Так вот как всё вышло...";
+								mes "Что ж, мне нужно знать точные симптомы... сходи и";
+								mes "выясни их для меня, а потом";
+								mes "возвращайся.";
+								next;
+								mes "[Цилрнел]";
+								mes "Без точных симптомов я не сумею поставить точный диагноз.";
+								set b_sword,24;
+								close;
+							}
+							mes "[Цилрнел]";
+							mes "Ну вот...";
+							mes "Довольно длинная история.";
+							next;
+							mes "[Цилрнел]";
+							mes "Понятия не имею, почему ты";
+							mes "пытаешься помочь этим людям,";
+							mes "так что поверить тебе немного";
+							mes "трудно...";
+							close;
+						}
+						mes "[Цилрнел]";
+						mes "Что ж...";
+						mes "Хоть я и хотела бы помочь,";
+						mes "ты чужак, а";
+						mes "жителям нужна моя помощь.";
+						mes "У меня нет лишнего времени";
+						mes "для тебя. Пожалуйста, уходи.";
+						close2;
+						warp "yuno",246,143;
+						end;
+					}
+					mes "[Цилрнел]";
+					mes "Ахахаха..";
+					mes "Ты забавный малый.";
+					mes "Но на меня это";
+					mes "не подействует!";
+					close;
+				}
+				mes "[Цилрнел]";
+				mes "Эр... что ж, да, но...";
+				mes "Если у тебя нет просьб,";
+				mes "пожалуйста, уходи.";
+				mes "Я очень занята прямо сейчас.";
+				close;
+			}
+			mes "[Цилрнел]";
+			mes "Прошу прощения, но у меня";
+			mes "сейчас нет на тебя времени.";
+			close;
+		case 24:
+			mes "[Цилрнел]";
+			mes "О, ты вернулся...";
+			mes "Выяснил симптомы?";
+			mes "Я хотела пойти с тобой, но";
+			mes "была очень занята.";
+			next;
+			if (select("Ещё нет...:Да, вот.") == 1) {
+				mes "[Цилрнел]";
+				mes "Что! Почему нет!?";
+				mes "Скорее к ней домой!";
+				mes "Она в сильной боли!";
+				mes "Её тело может парализовать";
+				mes "в любую минуту!";
+				close;
+			}
+			mes "[Цилрнел]";
+			mes "Какое облегчение...";
+			mes "Ты раньше, чем я думала.";
+			mes "Я задам тебе несколько вопросов";
+			mes "о её состоянии. Отвечай точно.";
+			next;
+			mes "[Цилрнел]";
+			mes "Во-первых, какой была температура её тела?";
+			set sick,0;
+			next;
+			switch(select("Очень высокой.:Очень низкой.:Нормальной.:Постоянно меняется от жара к холоду.")) {
+			case 1:
+				set .@sick1$,"Очень высокой.";
+				break;
+			case 2:
+				set .@sick1$,"Очень низкой.";
+				break;
+			case 3:
+				set .@sick1$,"Нормальной.";
+				break;
+			case 4:
+				set .@sick1$,"Постоянно меняется от жара к холоду";
+				set .@sick,.@sick+1;
+				break;
+			}
+			mes "[Цилрнел]";
+			mes "Понятно...";
+			mes "Теперь о потоотделении.";
+			next;
+			switch(select("Совсем не потеет.:Потеет всем телом.:Насморк.:Ни слёз, ни пота совсем.")) {
+			case 1:
+				set .@sick2$,"Совсем не потеет.";
+				set .@sick,.@sick+1;
+				break;
+			case 2:
+				set .@sick2$,"Потеет всем телом.";
+				break;
+			case 3:
+				set .@sick2$,"Насморк.";
+				break;
+			case 4:
+				set .@sick2$,"Ни слёз, ни пота совсем.";
+				break;
+			}
+			mes "[Цилрнел]";
+			mes "Далее, расскажи";
+			mes "о её физическом состоянии.";
+			next;
+			switch(select("Ничего особенного.:Нередко наступает паралич.:Мышцы стали мягкими.:Мышцы стали твёрдыми.")) {
+			case 1:
+				set .@sick3$,"Ничего особенного.";
+				break;
+			case 2:
+				set .@sick3$,"Нередко наступает паралич.";
+				set .@sick,.@sick+1;
+				break;
+			case 3:
+				set .@sick3$,"Мышцы стали мягкими.";
+				break;
+			case 4:
+				set .@sick3$,"Мышцы стали твёрдыми.";
+				break;
+			}
+			mes "[Цилрнел]";
+			mes "Как насчёт внутренних органов?";
+			next;
+			switch(select("Живот болит, словно пронзён ножом.:Голова болит, словно раздавлена молотом.:Сердце бьётся неравномерно.:Затруднённое дыхание.")) {
+			case 1:
+				set .@sick4$,"Живот болит, словно пронзён ножом.";
+				break;
+			case 2:
+				set .@sick4$,"Голова болит, словно раздавлена молотом.";
+				break;
+			case 3:
+				set .@sick4$,"Сердце бьётся неравномерно.";
+				set .@sick,.@sick+1;
+				break;
+			case 4:
+				set .@sick4$,"Затруднённое дыхание.";
+				break;
+			}
+			mes "[Цилрнел]";
+			mes "Хмм.. ясно.";
+			mes "Дай-ка проверю.";
+			mes "итак, симптомы таковы:";
+			mes "..............";
+			next;
+			mes "[Цилрнел]";
+			mes "^FF0000"+.@sick1$+"";
+			mes ""+.@sick2$+"";
+			mes ""+.@sick3$+"";
+			mes ""+.@sick4$+"^000000";
+			mes "так?";
+			next;
+			if (select("Нет.. не совсем..:Да, я уверен.") == 1) {
+				mes "[Цилрнел]";
+				mes "Тогда возвращайся к ней и";
+				mes "немедленно выясни точные";
+				mes "симптомы~!!";
+				close;
+			}
+			mes "[Цилрнел]";
+			mes "Ты уверен, что всё верно?";
+			mes "Если симптомы ошибочны,";
+			mes "я за это не отвечаю.";
+			next;
+			if (select("Эр.. дайте перепроверю.:Уверен.") == 1) {
+				mes "[Цилрнел]";
+				mes "Тогда возвращайся к ней и";
+				mes "немедленно выясни точные";
+				mes "симптомы~!!";
+				close;
+			}
+			mes "[Цилрнел]";
+			mes "Хмм.....";
+			mes "Ладно. Я тебе поверю.";
+			mes "А теперь сходи за этими";
+			mes "ингредиентами.";
+			mes "Постарайся как можно быстрее.";
+			mes "Ясно?";
+			next;
+			if (.@sick == 4) {
+				mes "[Цилрнел]";
+				mes "^FF00002 семени Иггдрасиля";
+				mes "3 алоэ";
+				mes "1 неувядшая роза";
+				mes "10 ведьминых звёздных песков";
+				mes "5 горящих сердец";
+				mes "5 кусочков льда^000000";
+				set b_sword,26;
+				next;
+				mes "[Цилрнел]";
+				mes "Записал?";
+				mes "Повторю ещё раз.";
+				mes "Нам нужны...";
+				next;
+				mes "[Цилрнел]";
+				mes "^FF00002 семени Иггдрасиля";
+				mes "3 алоэ";
+				mes "1 неувядшая роза";
+				mes "10 ведьминых звёздных песков";
+				mes "5 горящих сердец";
+				mes "5 кусочков льда^000000";
+				next;
+			}
+			else {
+				mes "[Цилрнел]";
+				mes "^FF00001 семя Иггдрасиля";
+				mes "1 алоэ";
+				mes "5 ведьминых звёздных песков";
+				mes "3 горящих сердца";
+				mes "3 кусочка льда^000000";
+				set b_sword,25;
+				next;
+				mes "[Цилрнел]";
+				mes "Записал?";
+				mes "Повторю ещё раз.";
+				mes "Нам нужны...";
+				next;
+				mes "[Цилрнел]";
+				mes "^FF00001 семя Иггдрасиля";
+				mes "1 алоэ";
+				mes "5 ведьминых звёздных песков";
+				mes "3 горящих сердца";
+				mes "3 кусочка льда^000000";
+				next;
+			}
+			mes "[Цилрнел]";
+			mes "Постарайся как можно быстрее.";
+			mes "У Лиру совсем мало времени.";
+			close;
+		case 25:
+			if (countitem(608) > 0 && countitem(704) > 0 && countitem(1061) > 2 && countitem(7066) > 2) {
+				mes "[Цилрнел]";
+				mes "Хмм...";
+				mes "Славно, у тебя всё есть.";
+				mes "Так, дайте посмотреть...";
+				mes ".............";
+				next;
+				mes "^FF0000Цилрнел принялась";
+				mes "смешивать ингредиенты.";
+				mes "................";
+				mes ".............";
+				mes ".........";
+				mes "......^000000";
+				next;
+				mes "[Цилрнел]";
+				mes "............";
+				mes "Да что такое?!?!";
+				mes "...";
+				mes "Эй, ты...";
+				mes "Ты дал мне неверные сведения!";
+				delitem 608,1; //Seed_Of_Yggdrasil
+				delitem 704,1; //Aloe
+				delitem 1061,5; //Starsand_Of_Witch
+				delitem 7097,3; //Burning_Heart
+				delitem 7066,3; //Ice_Piece
+				set b_sword,24;
+				next;
+				mes "[Цилрнел]";
+				mes "Я подобрала ингредиенты";
+				mes "по симптомам,";
+				mes "что ты описал...";
+				mes "Но это же не лекарство!!";
+				mes "Так что ступай и выясни её точные симптомы!";
+				close2;
+				warp "yuno",246,143;
+				end;
+			}
+			mes "[Цилрнел]";
+			mes "...";
+			mes "Эй~ у тебя ещё не все";
+			mes "ингредиенты.";
+			mes "Собери их все немедленно.";
+			next;
+			mes "[Цилрнел]";
+			mes "^FF00001 семя Иггдрасиля";
+			mes "1 алоэ";
+			mes "5 ведьминых звёздных песков";
+			mes "3 горящих сердца";
+			mes "3 кусочка льда";
+			next;
+			mes "[Цилрнел]";
+			mes "Ясно?";
+			mes "Так, живо!";
+			close2;
+			warp "yuno",246,143;
+			end;
+		case 26:
+			if (countitem(608) > 1 && countitem(704) > 2 && countitem(748) > 0 && countitem(1061) > 9 && countitem(7097) > 4 && countitem(7066) > 4) {
+				mes "[Цилрнел]";
+				mes "Хмм...";
+				mes "Славно, у тебя всё есть.";
+				mes "Так, посмотрим..";
+				mes ".............";
+				next;
+				mes "^FF0000Цилрнел принялась";
+				mes "смешивать ингредиенты.";
+				mes "................";
+				mes ".............";
+				mes ".........";
+				mes "......^000000";
+				next;
+				mes "[Цилрнел]";
+				mes "Вот~! Готово...";
+				mes "Не думаю, что это лекарство";
+				mes "излечит её болезнь целиком.";
+				mes "Однако оно сильно облегчит её боль.";
+				next;
+				mes "[Цилрнел]";
+				mes "Это лекарство далось мне нелегко.";
+				mes "Береги себя, отнеси его";
+				mes "Лиру и передай ей мои приветствия...";
+				delitem 608,2; //Seed_Of_Yggdrasil
+				delitem 704,3; //Aloe
+				delitem 748,1; //Witherless_Rose
+				delitem 1061,10; //Starsand_Of_Witch
+				delitem 7097,5; //Burning_Heart
+				delitem 7066,5; //Ice_Piece
+				set b_sword,27;
+				getitem 606,1; //Aloebera
+				close;
+			}
+			mes "[Цилрнел]";
+			mes "...";
+			mes "Эй~ у тебя ещё не все";
+			mes "ингредиенты.";
+			mes "Собери их все немедленно!";
+			next;
+			mes "[Цилрнел]";
+			mes "^FF00002 семени Иггдрасиля";
+			mes "3 алоэ";
+			mes "1 неувядшая роза";
+			mes "10 ведьминых звёздных песков";
+			mes "5 горящих сердец";
+			mes "5 кусочков льда^000000";
+			next;
+			mes "[Цилрнел]";
+			mes "Ясно?";
+			mes "Постарайся как можно быстрее.";
+			close2;
+			warp "yuno",246,143;
+			end;
+		}
+	}
+	mes "[Цилрнел]";
+	mes "Ну что...";
+	mes "Как она?";
+	mes "Идёт на поправку?";
+	mes "Приняв это лекарство,";
+	mes "она поправится быстро.";
+	next;
+	mes "[Цилрнел]";
+	mes "Скажи ей, чтобы зашла ко мне";
+	mes "как-нибудь за лечением.";
+	mes "Прогулка от её дома до меня";
+	mes "и обратно тоже будет";
+	mes "хорошим упражнением.";
+	next;
+	mes "[Цилрнел]";
+	mes "Её болезнь называется";
+	mes "«^FF0000Амархаде^000000».";
+	mes "Это редкая, почти неизвестная";
+	mes "болезнь, поэтому точное лечение";
+	mes "пока не найдено.";
+	next;
+	mes "[Цилрнел]";
+	mes "Но я нашла лечение...";
+	mes "А вот какое.. это... секрет! Ха-ха~!";
+	emotion ET_DELIGHT;
+	close;
+}
+
+yuno_in01,104,94,0	script	go away#gnbs	139,2,1,{
+OnTouch_:
+	if (b_sword < 22) {
+		mes "[??????]";
+		mes "^FF0000Что ты здесь делаешь?";
+		mes "Убирайся отсюда!^000000";
+		close2;
+		warp "yuno",246,143;
+		end;
+	}
+	else if (b_sword == 22) {
+		if (rand(1,10) == 10) {
+			mes "[??????]";
+			mes "Я сейчас очень занята. Пожалуйста, уходи.";
+			set b_sword,23;
+			close;
+		}
+		mes "[??????]";
+		mes "^FF0000Что ты здесь делаешь?";
+		mes "Убирайся отсюда!^000000";
+		close2;
+		warp "yuno",246,143;
+		end;
+	}
+	end;
+}
+
+// Потерянный нож :: gon_npc
+//============================================================ 
+gonryun,237,226,3	script	Han Ran Jiao#gon	776,{
+	if (nakha == 0) {
+		mes "[Хань Жань Цзяо]";
+		mes "О нет! Что же мне делать?!";
+		mes "Не могу поверить, что я выронила";
+		mes "свой незаменимый нож! Аххххх!";
+		next;
+		if (BaseLevel >= 20) {
+			set nakha,1;
+			mes "[Хань Жань Цзяо]";
+			mes "Мне нужно спуститься за ним,";
+			mes "но... монстры...";
+			mes "Мне так страшно... Что мне делать?!";
+			close;
+		}
+	}
+	if (nakha == 1) {
+		mes "[Хань Жань Цзяо]";
+		mes "О нет! Что же мне делать?";
+		mes "Не могу поверить, что я выронила";
+		mes "свой незаменимый нож! Аххххх!";
+		next;
+		mes "[Хань Жань Цзяо]";
+		mes "Мне нужно спуститься за ним,";
+		mes "но... монстры...";
+		mes "Мне так страшно... Что мне делать?!";
+		close;
+	}
+	if (nakha == 2 && countitem(1201) > 0) {
+		mes "[Хань Жань Цзяо]";
+		mes "Эххх... что мне делать...";
+		mes "О~! А я и не заметила тебя.";
+		mes "Могу ли я чем-нибудь помочь?";
+		mes "Хмм?";
+		next;
+		mes "[Хань Жань Цзяо]";
+		mes "Тот... тот нож!";
+		mes "Это священный нож моего предка,";
+		mes "что я нечаянно выронила";
+		mes "отсюда! Откуда он у тебя!?";
+		next;
+		mes "[Хань Жань Цзяо]";
+		mes "Я выронила его по неосторожности.";
+		mes "Он принадлежал одному из моих";
+		mes "предков. Я знаю, что выглядит он";
+		mes "как дешёвый нож...";
+		next;
+		mes "[Хань Жань Цзяо]";
+		mes "Но он в нашей семье";
+		mes "очень давно.";
+		mes "Не вернёшь ли ты";
+		mes "мне этот нож?";
+		next;
+		if (select("Вернуть нож.:Отказаться.") == 1) {
+			set nakha,3;
+			delitem 1201,1; //Knife
+			mes "[Хань Жань Цзяо]";
+			mes "Спасибо! Огромное спасибо!";
+			mes "Возьми эти зелья.";
+			mes "Может, немного, но";
+			mes "лучшего я дать не могу.";
+			getitem 505,2; //Blue_Potion
+			next;
+			mes "[Хань Жань Цзяо]";
+			mes "Ты сберёг реликвию моей семьи!";
+			mes "Прими мою глубочайшую";
+			mes "признательность за возвращение.";
+			close;
+		}
+		mes "[Хань Жань Цзяо]";
+		mes "Нет~! Реликвия моей семьи!!";
+		mes "Мерзавец! Пусть духи";
+		mes "навеки терзают тебя! Моё проклятие ляжет на твою голову!";
+		close;
+	}
+	if (nakha == 2) {
+		mes "[Хань Жань Цзяо]";
+		mes "О нет! Что же мне делать?";
+		mes "Не могу поверить, что я выронила";
+		mes "свой незаменимый нож! Аххххх!";
+		next;
+		mes "[Хань Жань Цзяо]";
+		mes "Мне нужно спуститься за ним,";
+		mes "но... монстры...";
+		mes "Мне так страшно... Что мне делать?!";
+		close;
+	}
+	if (nakha == 3) {
+		mes "[Хань Жань Цзяо]";
+		mes "Мой сосед, кажется, был чем-то сильно озабочен...";
+		mes "Ну и ладно, у меня есть дела поважнее его вычурного чая.";
+		close;
+	}
+}
+
+gon_fild01,245,257,0	script	#gonknife	111,3,3,{
+OnTouch_:
+	if (nakha == 1) {
+		set nakha,2;
+		mes "^3355FFХм? Что это?";
+		mes " ";
+		mes "Что-то было спрятано под листьями...^000000";
+		mes " ";
+		mes "- Вы нашли старый нож -";
+		close2;
+		getitem 1201,1; //Knife
+	}
+	end;
+}

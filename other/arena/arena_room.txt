@@ -1,0 +1,1022 @@
+//===== rAthena Script =======================================
+//= Комната арены Излюда
+//===== By: ==================================================
+//= SinSloth
+//===== Current Version: =====================================
+//= 1.4
+//===== Compatible With: =====================================
+//= rAthena Project
+//===== Description: =========================================
+//= Главный зал боевой арены Излюда
+//===== Additional Comments: =================================
+//= 1.0 First version.
+//= 1.1 Fixed a small reward typo (was giving potato.) [L0ne_W0lf]
+//= 1.2 Label standardization, disabled GM NPCs. [Euphy]
+//= 1.2a Added Renewal level checksk. [Euphy]
+//= 1.3 Script updates. [Euphy]
+//= 1.4 Added GM management function. [Euphy]
+//============================================================
+
+arena_room,94,93,5	script	Vendigos	97,{
+	mes "[Вендигос]";
+	mes "Добро пожаловать в мир Арены — битвы с пределом времени.";
+	mes "Меня зовут Вендигос, я здесь, чтобы помочь тебе.";
+	next;
+	mes "[Вендигос]";
+	mes "Если есть вопросы — обращайся смело.";
+	next;
+	while(1) {
+		switch(select("Как бросить вызов:Об очках Арены:Мои текущие очки Арены:Отмена")) {
+		case 1:
+			mes "[Вендигос]";
+			mes "Есть два разных режима арены: ^3131FFрежим одиночки^000000 и ^3131FFрежим пати^000000.";
+			next;
+			mes "[Вендигос]";
+			mes "^3131FFРежим одиночки^000000 состоит из 4 разных этапов по уровню персонажа — с 50-го по 80-й.";
+			mes "Пати из 5 человек может участвовать в ^3131FFрежиме пати^000000.";
+			next;
+			mes "[Вендигос]";
+			mes "На ^3131FFкаждый этап режима одиночки^000000 персонажи, у которых на 20 уровней больше требуемого уровня этапа, попасть не могут. Это чтобы персонажи высокого уровня не занимали этапы низкого уровня.";
+			next;
+			mes "[Вендигос]";
+			mes "NPC этапов режима одиночки стоят от 12 часов по часовой стрелке до её обратного направления.";
+			mes "Пока вы ждёте в чат-комнате, вы будете автоматически перенесены в зал арены согласно очереди ожидания.";
+			break;
+		case 2:
+			mes "[Вендигос]";
+			mes "Позволь объяснить про ^3131FFочки Арены^000000.";
+			mes "Это очки-награда для игроков, ^3131FFуспешно прошедших этап арены^000000; максимум у игрока может быть 30 000 очков.";
+			next;
+			mes "[Вендигос]";
+			mes "Даже если вы не прошли этап из-за истечения времени или прочих ошибок, вам дадут совсем малую долю очков арены.";
+			next;
+			mes "[Вендигос]";
+			mes "Что касается использования очков Арены,";
+			mes "мы предоставляем разные услуги — например, услуги сувенирных фотографий через NPC по имени Гиву.";
+			break;
+		case 3:
+			mes "[Вендигос]";
+			mes "Позволь проверить текущие очки арены "+strcharinfo(0)+".";
+			next;
+			mes "[Вендигос]";
+			mes "У "+strcharinfo(0)+" всего ^3131FF"+arena_point+"^000000 очков.";
+			next;
+			mes "[Вендигос]";
+			mes "Если хочешь знать, как использовать очки арены, см. второй пункт меню — ^3131FF«Об очках Арены»^000000.";
+			break;
+		case 4:
+			mes "[Вендигос]";
+			mes "Ну что ж,";
+			mes "получай";
+			mes "удовольствие.";
+			close;
+		}
+		next;
+		mes "[Вендигос]";
+		mes "Могу ли я чем-нибудь";
+		mes "ещё помочь?";
+		next;
+	}
+	close;
+
+OnLineRec_50:
+	mapannounce "arena_room",""+$arena_50topn$+" обновил лучший результат в Битве со временем арены, уровень 50. Поздравляем!",0;
+	end;
+
+OnLineRec_60:
+	mapannounce "arena_room",""+$arena_60topn$+" обновил лучший результат в Битве со временем арены, уровень 60. Поздравляем!",0;
+	end;
+
+OnLineRec_70:
+	mapannounce "arena_room",""+$arena_70topn$+" обновил лучший результат в Битве со временем арены, уровень 70. Поздравляем!",0;
+	end;
+OnLineRec_80:
+	mapannounce "arena_room",""+$arena_80topn$+" обновил лучший результат в Битве со временем арены, уровень 80. Поздравляем!",0;
+	end;
+
+OnLineRec_pt:
+	mapannounce "arena_room","Пати "+$arena_pttopn$+" обновило лучший результат в Битве со временем арены. Поздравляем!",0;
+	end;
+
+//OnLineRec_vs:
+//	mapannounce "arena_room","Party "+$040611_arn_vstopn$+" has renewed the top record in the Arena Time Force Battle. Congratulations!",0;
+//	end;
+}
+
+arena_room,105,82,5	script	Arena Record Staff	57,{
+	mes "[Оуэн Кев]";
+	mes "Привет, меня зовут Оуэн Кев,";
+	mes "я веду все рекорды этапов арены среди игроков.";
+	next;
+	mes "[Оуэн Кев]";
+	mes "Хочешь посмотреть лучших игроков на каждом этапе?";
+	mes "Если так, выбери пункт меню ниже.";
+	next;
+	switch(select("Этап 50 lvl:Этап 60 lvl:Этап 70 lvl:Этап 80 lvl:Этап пати")) {
+	case 1:
+		mes "[Оуэн Кев]";
+		mes "Сейчас лучший игрок этапа 50 lvl арены — ^3131FF "+$arena_50topn$+"^000000, лучший результат — ^3131FF"+$top_50min+"^000000 мин. ^3131FF"+$top_50sec+"^000000 сек.";
+		close;
+	case 2:
+		mes "[Оуэн Кев]";
+		mes "Сейчас лучший игрок этапа 60 lvl арены — ^3131FF"+$arena_60topn$+"^000000, лучший результат — ^3131FF"+$top_60min+"^000000 мин. ^3131FF"+$top_60sec+"^000000 сек.";
+		close;
+	case 3:
+		mes "[Оуэн Кев]";
+		mes "Сейчас лучший игрок этапа 70 lvl арены — ^3131FF"+$arena_70topn$+"^000000, лучший результат — ^3131FF"+$top_70min+"^000000 мин. ^3131FF"+$top_70sec+"^000000 сек.";
+		close;
+	case 4:
+		mes "[Оуэн Кев]";
+		mes "Сейчас лучший игрок этапа 80 lvl арены — ^3131FF"+$arena_80topn$+"^000000, лучший результат — ^3131FF"+$top_80min+"^000000 мин. ^3131FF"+$top_80sec+"^000000 сек.";
+		close;
+	case 5:
+		mes "[Оуэн Кев]";
+		mes "Сейчас лучшее пати — ^3131FF"+$arena_pttopn$+"^000000, лучший результат — ^3131FF"+$top_ptmin+"^000000 мин. ^3131FF"+$top_ptsec+"^000000 сек.";
+		close;
+	}
+}
+
+arena_room,68,135,3	script	Helper Pat	726,{
+	mes "[Пэт]";
+	mes "Добро пожаловать, добро пожаловать.";
+	mes "Я помощник этапа 50 lvl.";
+	next;
+	mes "[Пэт]";
+	mes "Этот ^3131FFэтап 50 lvl^000000";
+	mes "доступен персонажам от ^FF0000уровня 50^000000 до ^FF0000уровня 69^000000.";
+	next;
+	mes "[Пэт]";
+	mes "Это ограничение — чтобы персонажи высокого уровня не пользовались этапами низкого. Надеюсь, ты поймёшь.";
+	mes "Также мы берём входную плату: 1000 зени.";
+	next;
+	mes "[Пэт]";
+	mes "Позволь рассказать правила игры на арене.";
+	next;
+	mes "[Пэт]";
+	mes "^3131FFЖди в чат-комнате своей очереди.^000000";
+	mes "Когда настанет твой ход, тебя автоматически перенесут на карту арены.";
+	next;
+	mes "[Пэт]";
+	mes "Как только ты войдёшь, запустится таймер твоего игрового времени.";
+	mes "Следуй за тем, кем ^3131FFПята и Пятка^000000 тебя ведут. ";
+	next;
+	mes "[Пэт]";
+	mes "Тебе даётся ^3131FF5 минут^000000 боевого времени.";
+	next;
+	mes "[Пэт]";
+	mes "После того как пройдёшь все комнаты, включая комнату босса, тебя снова перенесут в ^3131FFконечную комнату ожидания^000000.";
+	mes "В комнате ожидания можно оставаться лишь ^3131FF1 минуту^000000 — поторопись получить очки арены и уйти.";
+	next;
+	mes "[Пэт]";
+	mes "Если просидишь в конечной комнате ожидания дольше минуты, тебя выставят наружу и очков арены ты не получишь. Помни об этом.";
+	next;
+	mes "[Пэт]";
+	mes "Надеюсь, ты хорошо проведёшь время.";
+	close;
+}
+
+arena_room,41,93,5	script	Helper Ben	750,{
+	mes "[Бен]";
+	mes "Добро пожаловать, добро пожаловать.";
+	mes "Я помощник этапа 60 lvl.";
+	next;
+	mes "[Бен]";
+	mes "Этот ^3131FFэтап 60 lvl^000000";
+	mes "доступен персонажам от ^FF0000уровня 60^000000 до ^FF0000уровня 79^000000.";
+	next;
+	mes "[Бен]";
+	mes "Это ограничение — чтобы персонажи высокого уровня не пользовались этапами низкого. Надеюсь, ты поймёшь.";
+	mes "Также мы берём входную плату: 1000 зени.";
+	next;
+	mes "[Бен]";
+	mes "Позволь рассказать правила игры на арене.";
+	next;
+	mes "[Бен]";
+	mes "^3131FFЖди в чат-комнате своей очереди.^000000";
+	mes "Когда настанет твой ход, тебя автоматически перенесут на карту арены.";
+	next;
+	mes "[Бен]";
+	mes "Как только ты войдёшь, запустится таймер твоего игрового времени.";
+	mes "Следуй за тем, кем ^3131FFМиниловер^000000 тебя ведут. ";
+	next;
+	mes "[Бен]";
+	mes "Тебе даётся ^3131FF6 минут^000000 боевого времени.";
+	next;
+	mes "[Бен]";
+	mes "После того как пройдёшь все комнаты, включая комнату босса, тебя снова перенесут в ^3131FFконечную комнату ожидания^000000.";
+	mes "В комнате ожидания можно оставаться лишь ^3131FF1 минуту^000000 — поторопись получить очки арены и уйти.";
+	next;
+	mes "[Бен]";
+	mes "Если просидишь в конечной комнате ожидания дольше минуты, тебя выставят наружу и очков арены ты не получишь. Помни об этом.";
+	next;
+	mes "[Бен]";
+	mes "Надеюсь, ты хорошо проведёшь время.";
+	close;
+}
+
+arena_room,53,49,5	script	Helper Vicious	730,{
+	mes "[Вишес]";
+	mes "О, привет.";
+	mes "Меня зовут Вишес, я помощник этапа 70 lvl.";
+	mes "(...жить не могу без понятия, как я впутался в эту халтуру...мыр-мыр...бурч-бурч..)";
+	next;
+	mes "[Вишес]";
+	mes "Этот ^3131FFэтап 70 lvl^000000";
+	mes "доступен персонажам от ^FF0000уровня 70^000000 до ^FF0000уровня 89^000000.";
+	next;
+	mes "[Вишес]";
+	mes "Это ограничение — чтобы персонажи высокого уровня не пользовались этапами низкого. Надеюсь, ты поймёшь.";
+	mes "Также мы берём входную плату: 1000 зени.";
+	next;
+	mes "[Вишес]";
+	mes "Позволь рассказать правила игры на арене.";
+	next;
+	mes "[Вишес]";
+	mes "^3131FFЖди в чат-комнате своей очереди.^000000";
+	mes "Когда настанет твой ход, тебя автоматически перенесут на карту арены.";
+	next;
+	mes "[Вишес]";
+	mes "Как только ты войдёшь, запустится таймер твоего игрового времени.";
+	mes "Следуй за тем, кем ^3131ffКадилак^000000 тебя ведут. ";
+	next;
+	mes "[Вишес]";
+	mes "Тебе даётся ^3131FF7 минут^000000 боевого времени.";
+	next;
+	mes "[Вишес]";
+	mes "После того как пройдёшь все комнаты, включая комнату босса, тебя снова перенесут в ^3131FFконечную комнату ожидания^000000.";
+	mes "В комнате ожидания можно оставаться лишь ^3131FF1 минуту^000000 — поторопись получить очки арены и уйти.";
+	next;
+	mes "[Вишес]";
+	mes "Если просидишь в конечной комнате ожидания дольше минуты, тебя выставят наружу и очков арены ты не получишь. Помни это.";
+	next;
+	mes "[Вишес]";
+	mes "Ладно, береги себя.";
+	close;
+}
+
+arena_room,147,49,3	script	Helper Epin	727,{
+	mes "[Эпин]";
+	mes "Добрый день,";
+	mes "я помощник этапа 80 lvl, и меня зовут Эпин.";
+	mes "Я люблю читать, и мне 19 лет... хм...? Не хочешь обо мне послушать...?";
+	next;
+	emotion ET_CRY;
+	mes "[Эпин]";
+	mes "Ладно...";
+	next;
+	mes "[Эпин]";
+	mes "Этот ^3131FFэтап 80 lvl^000000";
+	mes "доступен персонажам от ^FF0000уровня 80^000000 до ^FF0000уровня "+(checkre(0)?"160":"99")+"^000000.";
+	next;
+	mes "[Эпин]";
+	mes "Это ограничение — чтобы персонажи высокого уровня не пользовались этапами низкого. Надеюсь, ты поймёшь.";
+	mes "Также мы берём входную плату: 1000 зени.";
+	next;
+	mes "[Эпин]";
+	mes "Позволь рассказать правила игры на арене.";
+	next;
+	mes "[Эпин]";
+	mes "^3131FFЖди в чат-комнате своей очереди.^000000";
+	mes "Когда настанет твой ход, тебя автоматически перенесут на карту арены.";
+	next;
+	mes "[Эпин]";
+	mes "Как только ты войдёшь, запустится таймер твоего игрового времени.";
+	mes "Следуй за тем, кем ^3131FFАктус^000000 тебя ведут. ";
+	next;
+	mes "[Эпин]";
+	mes "Тебе даётся ^3131FF8 минут^000000 боевого времени.";
+	next;
+	mes "[Эпин]";
+	mes "После того как пройдёшь все комнаты, включая комнату босса, тебя снова перенесут в ^3131FFконечную комнату ожидания^000000.";
+	mes "В комнате ожидания можно оставаться лишь ^3131FF1 минуту^000000 — поторопись получить очки арены и уйти.";
+	next;
+	mes "[Эпин]";
+	mes "Если просидишь в конечной комнате ожидания дольше минуты, тебя выставят наружу и очков арены ты не получишь. Помни об этом.";
+	next;
+	mes "[Эпин]";
+	mes "Надеюсь, ты хорошо проведёшь время.";
+	close;
+}
+
+arena_room,158,93,5	script	Helper Lunic	828,{
+	mes "[Луник]";
+	mes "Добро пожаловать на этап пати.";
+	mes "Надеюсь, ты внимательно выслушаешь моё вступление,";
+	mes "поскольку этап пати несколько отличается от этапов режима одиночки.";
+	next;
+	mes "[Луник]";
+	mes "^3131FFЭтап пати Арены^000000";
+	mes "доступен игрокам от ^FF0000уровня 10^000000 до ^FF0000уровня "+(checkre(0)?"160":"99")+"^000000.";
+	next;
+	mes "[Луник]";
+	mes "Также арена не начнётся, пока в комнату не войдут все 5 членов пати. Входная плата — 1000 зени.";
+	next;
+	mes "[Луник]";
+	mes "Позволь рассказать правила игры на арене.";
+	next;
+	mes "[Луник]";
+	mes "^3131FFСобери пати со своими друзьями и жди в чат-комнате^000000.";
+	mes "Пати нужно собрать заранее. Если не сделал — играть всё равно можно, но будет куча неудобств.";
+	next;
+	mes "[Луник]";
+	mes "Также помни: 5 игроков, автоматически перенесённых в зал арены, идут в порядке ^FF0000входа в чат-комнату^000000, а не в порядке ^FF0000пати^000000. Помни об этом.";
+	next;
+	mes "[Луник]";
+	mes "И собери пати из ^3131FF5 игроков^000000 до того, как войдёшь в чат-комнату.";
+	next;
+	mes "[Луник]";
+	mes "Когда настанет твой ход, тебя перенесут на маленькую карту, где стоят варп и NPC-помощник.";
+	mes "Если ты вошёл с членами чужого пати, используй варп, чтобы покинуть карту. Тогда ты вернёшься в комнату ожидания.";
+	next;
+	mes "[Луник]";
+	mes "Если вошёл со своими членами пати, продолжай разговор с NPC-помощником на маленькой карте.";
+	mes "С NPC-помощником может говорить лишь ^FF0000 1 игрок ^000000за раз.";
+	next;
+	mes "[Луник]";
+	mes "NPC отведёт тебя и членов твоего пати в настоящий зал арены.";
+	mes "Впрочем, если у кого-то в пати ^3131FFне хватит денег на входную плату, его выкинет наружу^000000.";
+	next;
+	mes "[Луник]";
+	mes "Также учти: на этой карте можно оставаться лишь ^FF0000 1 минуту^000000.";
+	next;
+	mes "[Луник]";
+	mes "Как только ты войдёшь на карту арены, запустится таймер, считающий твоё боевое время.";
+	mes "Следуй за тем, кем ^3131FFСлипслоуран^000000 тебя ведут. ";
+	next;
+	mes "[Луник]";
+	mes "На прохождение этапа у тебя будет ^3131FF10 минут^000000, но задача отнюдь не из простых. И советуй распоряжаться временем разумно.";
+	next;
+	mes "[Луник]";
+	mes "После того как пройдёшь все комнаты, включая комнату босса, тебя снова перенесут в ^3131FFконечную комнату ожидания^000000.";
+	mes "В комнате ожидания можно оставаться лишь ^3131FF1 минуту^000000 — поторопись получить очки арены и уйти.";
+	next;
+	mes "[Луник]";
+	mes "Если просидишь в конечной комнате ожидания дольше минуты, тебя выставят наружу и очков арены ты не получишь. Помни об этом.";
+	next;
+	mes "[Луник]";
+	mes "К тому же, если пати поставит новый рекорд времени прохождения карты,";
+	mes "^3131FFлидер пати^000000 может записать ^3131FFназвание пати^000000.";
+	next;
+	mes "[Луник]";
+	mes "В этом случае, если у пати больше одного лидера или ни одного, записать ^FF0000рекорд лучшего пати^000000 невозможно.";
+	mes "Поэтому настоятельно советую собрать одно пати до входа на карту арены.";
+	next;
+	mes "[Луник]";
+	mes "Спасибо за внимание и";
+	mes "надеюсь, ты хорошо проведёшь время.";
+	close;
+}
+
+arena_room,158,82,1	script	Helper Lonik	828,{
+	emotion ET_BEST;
+	mes "[Лоник]";
+	mes "Та-да! Вот и я!";
+	next;
+	mes "[Лоник]";
+	mes "Тебе любопытно, есть ли кто-нибудь внутри, не так ли?";
+	next;
+	mes "[Лоник]";
+	mes "Мой ответ...";
+	mes ".............";
+	if (getmapusers("force_1-2")) {
+		emotion ET_O;
+		mes "Да!";
+		mes "Внутри кто-то есть.";
+		next;
+		mes "[Лоник]";
+		mes "Тебе лучше подождать ещё немного!";
+	} else {
+		emotion ET_X;
+		mes "Нет!";
+		mes "Давай, удачи!";
+	}
+	close;
+}
+
+sec_in02,72,180,3	script	Arena Manager#arena	802,{
+	set .@i, callfunc("F_GM_NPC",1357,0);
+	if (.@i == -1) {
+		mes "[Управляющий ареной]";
+		mes "Команда отменена.";
+		close;
+	} else if (.@i == 0) {
+		mes "Пароль неверен.";
+		close;
+	} else {
+		mes "[Управляющий ареной]";
+		mes "Выбери опцию.";
+		next;
+		switch(select("Перезапустить арену:Перенастроить рекордное время")) {
+		case 1:
+			switch(select("50 lvl:60 lvl:70 lvl:80 lvl:Режим пати")) {
+			case 1:
+				set .@arena,50;
+				break;
+			case 2:
+				set .@arena,60;
+				break;
+			case 3:
+				set .@arena,70;
+				break;
+			case 4:
+				set .@arena,80;
+				break;
+			case 5:
+				mes "[Управляющий ареной]";
+				mes "== Внимание ==";
+				mes "Ты выбрал перезапуск этапа пати арены.";
+				mes "Продолжить?";
+				next;
+				switch(select("Да:Нет")) {
+				case 1:
+					donpcevent "Ponox::OnStart";
+					mes "[Управляющий ареной]";
+					mes "Этап арены успешно перезапущен.";
+					close;
+
+				case 2:
+					mes "[Управляющий ареной]";
+					mes "Команда отменена.";
+					close;
+				}
+			}
+			mes "[Управляющий ареной]";
+			mes "== Внимание ==";
+			mes "Ты выбрал перезапуск этапа "+.@arena+" lvl арены.";
+			mes "Продолжить?";
+			next;
+			switch(select("Да:Нет")) {
+			case 1:
+				donpcevent "Lv"+.@arena+" Waiting Room::OnStart";
+				mes "[Управляющий ареной]";
+				mes "Этап арены успешно перезапущен.";
+				close;
+			case 2:
+				mes "[Управляющий ареной]";
+				mes "Команда отменена.";
+				close;
+			}
+		case 2:
+			mes "[Управляющий ареной]";
+			mes "== Внимание ==";
+			mes "^CE0000Ты выбрал перенастройку рекордного времени. Уверяюсь: это не лучшее решение, если только не случилось нечто серьёзное!^000000";
+			next;
+			mes "[Управляющий ареной]";
+			mes "Точно хочешь перенастроить рекордное время?";
+			next;
+			switch(select("Нет:Да")) {
+			case 1:
+				mes "[Управляющий ареной]";
+				mes "Фух~ :)";
+				close;
+			case 2:
+				switch(select("50 lvl:60 lvl:70 lvl:80 lvl:Режим пати")) {
+				case 1:
+					set .@min$,"$top50min";
+					set .@sec$,"$top50sec";
+					set .@mode$,"50 lvl";
+					break;
+				case 2:
+					set .@min$,"$top60min";
+					set .@sec$,"$top60sec";
+					set .@mode$,"60 lvl";
+					break;
+				case 3:
+					set .@min$,"$top70min";
+					set .@sec$,"$top70sec";
+					set .@mode$,"70 lvl";
+					break;
+				case 4:
+					set .@min$,"$top80min";
+					set .@sec$,"$top80sec";
+					set .@mode$,"80 lvl";
+					break;
+				case 5:
+					set .@min$,"$top_ptmin";
+					set .@sec$,"$top_ptsec";
+					set .@mode$,"пати";
+					break;
+				}
+				mes "[Управляющий ареной]";
+				// Doesn't work with Athena's implementation.
+				//mes "Please enter 0 to cancel.";
+				//mes "If not, please enter a value for minutes first and then seconds.";
+				mes "Сначала введите значение минут, затем секунд.";
+				next;
+				input .@arenamin;
+				setd .@min$,.@arenamin;
+				input .@arenasec;
+				setd .@sec$,.@arenasec;
+				mes "[Управляющий ареной]";
+				mes "Игровое время текущего рекордсмена "+.@mode$+" перенастроено на ^FF0000"+getd(.@min$)+"^000000 мин. и ^FF0000"+getd(.@sec$)+"^000000 сек.";
+				close;
+			}
+		}
+	}
+}
+
+sec_in02,79,171,3	script	Reward Manager#arena	802,{
+	set .@i, callfunc("F_GM_NPC",1357,0);
+	if (.@i == -1) {
+		mes "[Управляющий наградами]";
+		mes "Команда отменена.";
+		close;
+	} else if (.@i == 0) {
+		mes "[Управляющий наградами]";
+		mes "Пароль неверен.";
+		close;
+	} else {
+		mes "[Управляющий наградами]";
+		mes "Ты выбрал скрыть NPC-телепортировщика.";
+		next;
+		switch(select("Отменить:Да:Включить")) {
+		case 1:
+			mes "[Управляющий наградами]";
+			mes "Команда отменена.";
+			close;
+		case 2:
+			mes "[Управляющий наградами]";
+			mes "NPC скрыт.";
+			disablenpc "Teleporter#arena";
+			close;
+		case 3:
+			mes "[Управляющий наградами]";
+			mes "NPC включён.";
+			enablenpc "Teleporter#arena";
+			close;
+		}
+	}
+}
+
+arena_room,105,93,5	script	Teleporter#arena	55,{
+	mes "[Телепортировщик]";
+	mes "Я могу перенести тебя в наградную арену!";
+	mes "Хочешь пойти туда?";
+	next;
+	switch(select("Да:Нет.")) {
+	case 1:
+		mes "[Телепортировщик]";
+		mes "Провожу тебя.";
+		close2;
+		warp "prt_are_in",60,14;
+		end;
+	case 2:
+		mes "[Телепортировщик]";
+		mes "Без проблем, приходи когда угодно.";
+		close;
+	}
+}
+
+prt_are_in,98,14,3	script	Givu#arena	728,{
+	if (checkweight(526,5) == 0) {
+		mes "- Погоди-ка! -";
+		mes "- Сейчас ты несёшь -";
+		mes "- слишком много предметов. -";
+		mes "- Разгрузись -";
+		mes "- и попробуй снова. -";
+		close;
+	}
+	mes "[Гиву]";
+	mes "Приветствую. Добро пожаловать в мир Арены.";
+	mes "Меня зовут Гиву, я заведую программой обмена очков арены.";
+	next;
+	mes "[Гиву]";
+	mes "Ты можешь обменять очки арены на разные штуки.";
+	mes "Выбери пункт меню ниже.";
+	next;
+	switch(select("Обмен на расходуемые предметы:Обмен на очки опыта:Сделать сувенирное фото:Проверить текущие очки арены")) {
+	case 1:
+		mes "[Гиву]";
+		mes "На какой расходуемый предмет хочешь обменять?";
+		next;
+		switch(select("Мёд:Королевское желе:Плоды мастелы:Сгущённое белое зелье:Анодин:Семя Иггдрасиля:Ягодка Иггдрасиля:Старая синяя коробка:Старая фиолетовая коробка:Старый альбом карт")) {
+			case 1: callfunc "Func_Are_Rew",518,5,20;
+			case 2: callfunc "Func_Are_Rew",526,5,30;
+			case 3: callfunc "Func_Are_Rew",522,5,30;
+			case 4: callfunc "Func_Are_Rew",547,8,30;
+			case 5: callfunc "Func_Are_Rew",605,3,20;
+			case 6: callfunc "Func_Are_Rew",608,1,20;
+			case 7: callfunc "Func_Are_Rew",607,1,40;
+			case 8: callfunc "Func_Are_Rew",603,1,100;
+			case 9: callfunc "Func_Are_Rew",617,1,300;
+			case 10: callfunc "Func_Are_Rew",616,1,1000;
+		}
+	case 2:
+		mes "[Гиву]";
+		mes "Хочешь обменять свои очки арены на очки опыта?";
+		mes "Требуется 40 очков арены.";
+		next;
+		switch(select("Отмена:Да")) {
+		case 1:
+			mes "[Гиву]";
+			mes "Твой запрос отменён.";
+			close;
+		case 2:
+			if (arena_point < 40) {
+				mes "[Гиву]";
+				mes "У тебя недостаточно очков арены.";
+				mes "Проверь общее количество твоих очков арены.";
+				close;
+			}
+			set arena_point, arena_point-40;
+			if (checkre(3)) {
+				if (BaseLevel < 70) getexp 300,0;
+				else if (BaseLevel < 80) getexp 900,0;
+				else if (BaseLevel < 90) getexp 1000,0;
+				else getexp 3000,0;
+			} else {
+				if (BaseLevel < 70) getexp 3000,0;
+				else if (BaseLevel < 80) getexp 9000,0;
+				else if (BaseLevel < 90) getexp 10000,0;
+				else getexp 30000,0;
+			}
+			mes "[Гиву]";
+			mes "Ты получил очки опыта. Спасибо.";
+			close;
+		}
+	case 3:
+		mes "[Гиву]";
+		mes "Ты выбрал услугу сувенирных фотографий.";
+		next;
+		switch(select("Об услуге сувенирных фотографий:Сделать фото")) {
+		case 1:
+			mes "[Гиву]";
+			mes "Видишь лестницу справа от меня?";
+			next;
+			mes "[Гиву]";
+			mes "На лестнице можно сделать скриншот с NPC или монстром.";
+			next;
+			mes "[Гиву]";
+			mes "Когда выберешь NPC или монстра, он покажет эмоции-иконки ^FF0000в течение 1 минуты^000000.";
+			next;
+			mes "[Гиву]";
+			mes "Не упусти шанс сфотографироваться с любимым NPC!";
+			close;
+		case 2:
+			if ($@arena_picture) {
+				mes "[Гиву]";
+				mes "Сеанс сувенирных фотографий идёт. Пожалуйста, подожди.";
+				close;
+			}
+			mes "[Гиву]";
+			mes "Выбери NPC ниже.";
+			mes "NPC появится на 1 минуту, и услуга стоит 10 очков арены.";
+			next;
+			switch(select("Бафомет:Тёмный Лорд:Доппельгангер:Эдга:Дракула:Самурай:Штормовой рыцарь:Фреони:Девушка:Валькирия")) {
+				case 1: set $@arena_picture_id,1039; break;
+				case 2: set $@arena_picture_id,1272; break;
+				case 3: set $@arena_picture_id,1046; break;
+				case 4: set $@arena_picture_id,1115; break;
+				case 5: set $@arena_picture_id,1389; break;
+				case 6: set $@arena_picture_id,1492; break;
+				case 7: set $@arena_picture_id,1251; break;
+				case 8: set $@arena_picture_id,1159; break;
+				case 9: set $@arena_picture_id,6969; break;
+				case 10: set $@arena_picture_id,7777; break;
+			}
+			if (arena_point < 10) {
+				mes "[Гиву]";
+				mes "У тебя недостаточно очков арены.";
+				mes "Проверь общее количество твоих очков арены.";
+				close;
+			}
+			mes "[Гиву]";
+			if ($@arena_picture_id == 6969)
+				mes "Хочешь сфотографироваться с хорошенькими девушками?";
+			else if ($@arena_picture_id == 7777)
+				mes "Хочешь сфотографироваться с Валькирией?";
+			else
+				mes "Хочешь сфотографироваться с "+getmonsterinfo($@arena_picture_id,0)+"?";
+			next;
+			switch(select("Да:Нет")) {
+			case 1:
+				set arena_point, arena_point-10;
+				set $@arena_picture,1;
+				enablenpc "#arena_"+$@arena_picture_id+"";
+				movenpc "#arena_"+$@arena_picture_id+"",96,28;
+				if ($@arena_picture_id == 6969) {
+					enablenpc "#arena_ss_2";
+					enablenpc "#arena_ss_3";
+					enablenpc "#arena_ss_4";
+				}
+				donpcevent "npctime#arena::OnStart";
+				mes "[Гиву]";
+				mes "Спасибо.";
+				close;
+			case 2:
+				mes "[Гиву]";
+				mes "Может, подумаешь ещё немножко?";
+				close;
+			}
+		}			
+		case 4:
+			mes "[Гиву]";
+			mes "Позволь проверить текущие очки арены "+strcharinfo(0)+".";
+			next;
+			mes "[Гиву]";
+			mes "У "+strcharinfo(0)+" всего ^3131FF"+arena_point+"^000000 очков.";
+			close;
+	}
+}
+
+prt_are_in,1,1,5	script	#arena_1039	1039,{
+	end;
+
+OnInit:
+	disablenpc "#arena_6969";
+	disablenpc "#arena_ss_2";
+	disablenpc "#arena_ss_3";
+	disablenpc "#arena_ss_4";
+	disablenpc "#arena_1272";
+	disablenpc "#arena_1046";
+	disablenpc "#arena_1115";
+	disablenpc "#arena_1389";
+	disablenpc "#arena_1492";
+	disablenpc "#arena_1251";
+	disablenpc "#arena_1159";
+	disablenpc "#arena_7777";
+	disablenpc "#arena_1039";
+	end;
+
+OnHeart:
+	emotion ET_THROB;
+	end;
+OnSci:
+	emotion ET_SCISSOR;
+	end;
+OnBest:
+	emotion ET_BEST;
+	end;
+OnOmg:
+	emotion ET_HUK;
+	end;
+OnKik:
+	emotion ET_KIK;
+	end;
+OnKis:
+	emotion ET_CHUP;
+	end;
+}
+prt_are_in,1,1,5	duplicate(#arena_1039)	#arena_6969	714
+prt_are_in,94,26,5	duplicate(#arena_1039)	#arena_ss_2	714
+prt_are_in,100,28,3	duplicate(#arena_1039)	#arena_ss_3	714
+prt_are_in,102,26,3	duplicate(#arena_1039)	#arena_ss_4	714
+prt_are_in,1,1,5	duplicate(#arena_1039)	#arena_1272	1272
+prt_are_in,1,1,5	duplicate(#arena_1039)	#arena_1046	1046
+prt_are_in,1,1,5	duplicate(#arena_1039)	#arena_1115	1115
+prt_are_in,1,1,5	duplicate(#arena_1039)	#arena_1389	1389
+prt_are_in,1,1,5	duplicate(#arena_1039)	#arena_1492	1492
+prt_are_in,1,1,5	duplicate(#arena_1039)	#arena_1251	1251
+prt_are_in,1,1,5	duplicate(#arena_1039)	#arena_1159	1159
+prt_are_in,1,1,5	duplicate(#arena_1039)	#arena_7777	811
+
+-	script	npctime#arena	-1,{
+OnStop:
+	stopnpctimer;
+	end;
+
+OnStart:
+	initnpctimer;
+	end;
+
+OnTimer2000:
+	mapannounce "prt_are_in","Гиву : Ты должен попадать в такт с выскакивающими иконками эмоций~",1,0xFFCE00;
+	end;
+
+OnTimer5000:
+	mapannounce "prt_are_in","Эмоция : /lv",1,0xFFCE00;
+	end;
+
+OnTimer7000:
+	mapannounce "prt_are_in"," 3 ",1,0xFFCE00;
+	end;
+
+OnTimer8000:
+	mapannounce "prt_are_in"," 2 ",1,0xFFCE00;
+	end;
+
+OnTimer9000:
+	mapannounce "prt_are_in"," 1 ",1,0xFFCE00;
+	end;
+
+OnTimer10000:
+	mapannounce "prt_are_in"," ",1,0xFFCE00;
+	donpcevent "#arena_"+$@arena_picture_id+"::OnHeart";
+	if ($@arena_picture_id == 6969) {
+		donpcevent "#arena_ss_2::OnHeart";
+		donpcevent "#arena_ss_3::OnHeart";
+		donpcevent "#arena_ss_4::OnHeart";
+	}
+	end;
+
+OnTimer15000:
+	mapannounce "prt_are_in","Эмоция : /gawi",1,0xFFCE00;
+	end;
+
+OnTimer17000:
+	mapannounce "prt_are_in"," 3 ",1,0xFFCE00;
+	end;
+
+OnTimer18000:
+	mapannounce "prt_are_in"," 2 ",1,0xFFCE00;
+	end;
+
+OnTimer19000:
+	mapannounce "prt_are_in"," 1 ",1,0xFFCE00;
+	end;
+
+OnTimer20000:
+	mapannounce "prt_are_in"," ",1,0xFFCE00;
+	donpcevent "#arena_"+$@arena_picture_id+"::OnSci";
+	if ($@arena_picture_id == 6969) {
+		donpcevent "#arena_ss_2::OnSci";
+		donpcevent "#arena_ss_3::OnSci";
+		donpcevent "#arena_ss_4::OnSci";
+	}
+	end;
+
+OnTimer25000:
+	mapannounce "prt_are_in","Эмоция : /no1",1,0xFFCE00;
+	end;
+
+OnTimer27000:
+	mapannounce "prt_are_in"," 3 ",1,0xFFCE00;
+	end;
+
+OnTimer28000:
+	mapannounce "prt_are_in"," 2 ",1,0xFFCE00;
+	end;
+
+OnTimer29000:
+	mapannounce "prt_are_in"," 1 ",1,0xFFCE00;
+	end;
+
+OnTimer30000:
+	mapannounce "prt_are_in"," ",1,0xFFCE00;
+	donpcevent "#arena_"+$@arena_picture_id+"::OnBest";
+	if ($@arena_picture_id == 6969) {
+		donpcevent "#arena_ss_2::OnBest";
+		donpcevent "#arena_ss_3::OnBest";
+		donpcevent "#arena_ss_4::OnBest";
+	}
+	end;
+
+OnTimer35000:
+	mapannounce "prt_are_in","Эмоция : /huk",1,0xFFCE00;
+	end;
+
+OnTimer37000:
+	mapannounce "prt_are_in"," 3 ",1,0xFFCE00;
+	end;
+
+OnTimer38000:
+	mapannounce "prt_are_in"," 2 ",1,0xFFCE00;
+	end;
+
+OnTimer39000:
+	mapannounce "prt_are_in"," 1 ",1,0xFFCE00;
+	end;
+
+OnTimer40000:
+	mapannounce "prt_are_in"," ",1,0xFFCE00;
+	donpcevent "#arena_"+$@arena_picture_id+"::OnOmg";
+	if ($@arena_picture_id == 6969) {
+		donpcevent "#arena_ss_2::OnOmg";
+		donpcevent "#arena_ss_3::OnOmg";
+		donpcevent "#arena_ss_4::OnOmg";
+	}
+	end;
+
+OnTimer45000:
+	mapannounce "prt_are_in","Эмоция : /gg",1,0xFFCE00;
+	end;
+
+OnTimer47000:
+	mapannounce "prt_are_in"," 3 ",1,0xFFCE00;
+	end;
+
+OnTimer48000:
+	mapannounce "prt_are_in"," 2 ",1,0xFFCE00;
+	end;
+
+OnTimer49000:
+	mapannounce "prt_are_in"," 1 ",1,0xFFCE00;
+	end;
+
+OnTimer50000:
+	mapannounce "prt_are_in"," ",1,0xFFCE00;
+	donpcevent "#arena_"+$@arena_picture_id+"::OnKik";
+	if ($@arena_picture_id == 6969) {
+		donpcevent "#arena_ss_2::OnKik";
+		donpcevent "#arena_ss_3::OnKik";
+		donpcevent "#arena_ss_4::OnKik";
+	}
+	end;
+
+OnTimer55000:
+	mapannounce "prt_are_in","Эмоция : /kis",1,0xFFCE00;
+	end;
+
+OnTimer57000:
+	mapannounce "prt_are_in"," 3 ",1,0xFFCE00;
+	end;
+
+OnTimer58000:
+	mapannounce "prt_are_in"," 2 ",1,0xFFCE00;
+	end;
+
+OnTimer59000:
+	mapannounce "prt_are_in"," 1 ",1,0xFFCE00;
+	end;
+
+OnTimer60000:
+	mapannounce "prt_are_in"," ",1,0xFFCE00;
+	donpcevent "#arena_"+$@arena_picture_id+"::OnKis";
+	if ($@arena_picture_id == 6969) {
+		donpcevent "#arena_ss_2::OnKis";
+		donpcevent "#arena_ss_3::OnKis";
+		donpcevent "#arena_ss_4::OnKis";
+	}
+	end;
+
+OnTimer62000:
+	mapannounce "prt_are_in","Время вышло. Спасибо, что воспользовались моими услугами.",1,0xFFCE00;
+	movenpc "#arena_"+$@arena_picture_id+"",1,1;
+	donpcevent "#arena_1039::OnInit";
+	set $@arena_picture,0;
+	stopnpctimer;
+	end;
+}
+
+sec_in02,72,171,3	script	Picture Manager#arena	802,{
+	set .@i, callfunc("F_GM_NPC",1357,0);
+	if (.@i == -1) {
+		mes "[Управляющий фотографиями]";
+		mes "Команда отменена.";
+		close;
+	} else if (.@i == 0) {
+		mes "[Управляющий фотографиями]";
+		mes "Пароль неверен.";
+		close;
+	} else {
+		mes "[Управляющий фотографиями]";
+		mes "Хочешь обнулить переменную награды за фото?";
+		next;
+		switch(select("Отменить:Да")) {
+		case 1:
+			mes "[Управляющий фотографиями]";
+			mes "Твой запрос отменён.";
+			close;
+		case 2:
+			mes "[Управляющий фотографиями]";
+			mes "Награда за фото обнулена.";
+			set $@arena_picture,0;
+			close;
+		}
+	}
+}
+
+sec_in02,76,176,5	script	Live Broadcast#arena	802,{
+	callfunc "F_GM_NPC";
+	mes "[Прямая трансляция]";
+	mes "Сейчас на карте 50 lvl "+getmapusers("force_1-1")+" человек.";
+	mes "Сейчас на карте 60 lvl "+getmapusers("force_2-1")+" человек.";
+	mes "Сейчас на карте 70 lvl "+getmapusers("force_3-1")+" человек.";
+	mes "Сейчас на карте 80 lvl "+getmapusers("force_4-1")+" человек.";
+	mes "Сейчас на карте пати "+getmapusers("force_1-2")+" человек.";
+	mes "Сейчас в комнате ожидания "+getmapusers("arena_room")+" человек.";
+	close;
+}
+
+function	script	Func_Are_Rew	{
+	.@item_id = getarg(0);
+	.@amount = getarg(1);
+	.@arena_point = getarg(2);
+
+	mes "[Гиву]";
+	mes "Хочешь обменять свои очки арены на "+ getitemname(.@item_id) +"?";
+	mes "^3131FF"+ .@arena_point +" очков арены — это "+ .@amount +" "+ getitemname(.@item_id) +"^000000.";
+	mes "Чтобы отменить, введи 0. А иначе введи, сколько ^3131FFраз^000000 по этим очкам арены ты хочешь потратить.";
+	next;
+	input .@reward;
+	if (.@reward <= 0) {
+		mes "[Гиву]";
+		mes "Твой запрос отменён.";
+		close;
+	} else if (.@reward > 1500) {
+		mes "[Гиву]";
+		mes "Ты превысил максимальную ёмкость.";
+		close;
+	}
+	if (arena_point < (.@reward * .@arena_point)) {
+		mes "[Гиву]";
+		mes "У тебя недостаточно очков арены.";
+		mes "Проверь общее количество твоих очков арены.";
+		close;
+	}
+	arena_point = arena_point - (.@reward * .@arena_point);
+	getitem .@item_id,.@reward * .@amount;
+	mes "[Гиву]";
+	mes "Спасибо, приходи ещё.";
+	close;
+}

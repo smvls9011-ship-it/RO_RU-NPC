@@ -1,0 +1,132 @@
+//===== rAthena Script =======================================
+//= Система аукциона
+//===== By: ==================================================
+//= L0ne_W0lf
+//===== Current Version: =====================================
+//= 1.3
+//===== Compatible With: =====================================
+//= rAthena Project
+//===== Description: =========================================
+//= [Официальная адаптация]
+//= Неписи и варпы, связанные с домом аукционов
+//===== Additional Comments: =================================
+//= 1.0 Первая версия, только заглушки. [L0ne_W0lf]
+//= 1.1 Неписи аукциона Моррока перенесены в Руины Моррока. [L0ne_W0lf]
+//= 1.2 Исправлен варп. Диалог в Руинах/Лайтхальзене изменён. [Kisuka]
+//= 1.3 Теперь дубликаты создаются из плавающих неписей. [L0ne_W0lf]
+//============================================================
+
+// Проводники в аукционный зал
+//============================================================
+moc_ruins,78,173,6	script	Гид аукциона#moc	98,{
+	callfunc "F_AuctionWarper",1;
+}
+
+prontera,218,120,4	script	Гид аукциона#prt	117,{
+	callfunc "F_AuctionWarper",2;
+}
+
+yuno,129,116,0	script	Гид аукциона#yuno	90,{
+	callfunc "F_AuctionWarper",3;
+}
+
+lighthalzen,205,169,6	script	Гид аукциона#lhz	833,{
+	callfunc "F_AuctionWarper",4;
+}
+
+function	script	F_AuctionWarper	{
+	mes "[Гид аукциона]";
+	mes "Приветствую. Хотите";
+	mes "попасть в зал";
+	mes "аукциона?";
+	next;
+	if (select("Да:Нет") == 1) {
+		.@num = getarg(0);
+		if (.@num == 1 || .@num == 4) {
+			mes "[Гид аукциона]";
+			mes "Прекрасно! Что ж,";
+			mes "веселитесь и получайте";
+			mes "удовольствие от аукциона~";
+		} else {
+			mes "[Гид аукциона]";
+			mes "Приятного аукциона.";
+		}
+		close2;
+		switch(.@num) {
+		case 1:
+			warp "auction_01",179,53; end;
+		case 2:
+			warp "auction_01",21,43; end;
+		case 3:
+			warp "auction_02",151,23; end;
+		case 4:
+			warp "auction_02",43,24; end;
+		}
+	}
+	mes "[Гид аукциона]";
+	mes "Что ж, хорошо.";
+	mes "До встречи.";
+	mes "Если передумаете,";
+	mes "пожалуйста, заходите";
+	mes "и наслаждайтесь аукционами~";
+	close;
+}
+
+// Указатели
+//============================================================
+-	script	Указатель#dum::AuctionSign	-1,{
+	mes "[Информация]";
+	mes "Указатель варпа на аукцион";
+	close;
+}
+
+moc_ruins,76,176,6	duplicate(AuctionSign)	Указатель#moc	837
+prontera,216,120,4	duplicate(AuctionSign)	Указатель#prt	837
+yuno,131,116,0	duplicate(AuctionSign)	Указатель#yuno	837
+lighthalzen,207,169,6	duplicate(AuctionSign)	Указатель#lhz	837
+
+// Варпы
+//============================================================
+auction_01,180,49,0	warp	auction_entrance_moc	1,1,moc_ruins,78,171
+auction_01,22,37,0	warp	auction_entrance_prt	1,1,prontera,214,120
+auction_02,151,17,0	warp	auction_enterance_juno	1,1,yuno,132,119
+auction_02,43,17,0	warp	auction_enterance_lhz	1,1,lighthalzen,209,169
+
+// Неписи дома аукциона
+//============================================================
+-	script	Маклер аукциона#dum::AuctionBroker	-1,{
+	mes "[Маклер аукциона]";
+	mes "Добро пожаловать в зал аукциона.";
+	mes "Не желаете взглянуть на товары?";
+	next;
+	if (select("Да:Нет") == 1) {
+		mes "[Маклер аукциона]";
+		mes "Очень хорошо.";
+		mes "Взгляните и посмотрите,";
+		mes "что предлагается~";
+		OpenAuction;
+		close;
+	}
+	mes "[Маклер аукциона]";
+	mes "Что ж, хорошо.";
+	mes "Если передумаете,";
+	mes "приходите и";
+	mes "посмотрите";
+	mes "аукционы~";
+	close;
+}
+
+auction_01,182,68,6	duplicate(AuctionBroker)	Маклер аукциона#moc1	98
+auction_01,182,75,0	duplicate(AuctionBroker)	Маклер аукциона#moc2	99
+auction_01,177,75,2	duplicate(AuctionBroker)	Маклер аукциона#moc3	98
+auction_01,177,68,4	duplicate(AuctionBroker)	Маклер аукциона#moc4	99
+auction_01,21,74,4	duplicate(AuctionBroker)	Маклер аукциона#prt1	117
+auction_01,27,78,4	duplicate(AuctionBroker)	Маклер аукциона#prt2	116
+auction_01,16,78,4	duplicate(AuctionBroker)	Маклер аукциона#prt3	115
+auction_02,158,47,6	duplicate(AuctionBroker)	Маклер аукциона#yuno1	90
+auction_02,145,47,2	duplicate(AuctionBroker)	Маклер аукциона#yuno2	90
+auction_02,151,54,0	duplicate(AuctionBroker)	Маклер аукциона#yuno3	90
+auction_02,152,41,4	duplicate(AuctionBroker)	Маклер аукциона#yuno4	90
+auction_02,57,46,2	duplicate(AuctionBroker)	Маклер аукциона#lhz1	874
+auction_02,31,46,6	duplicate(AuctionBroker)	Маклер аукциона#lhz2	874
+auction_02,43,65,4	duplicate(AuctionBroker)	Маклер аукциона#lhz3	833
