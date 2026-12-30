@@ -1,0 +1,361 @@
+//===== rAthena Script =======================================
+//= Kagerou/Oboro Equipment Quests
+//===== By: ==================================================
+//= Euphy
+//===== Current Version: =====================================
+//= 1.1
+//===== Compatible With: =====================================
+//= rAthena Project
+//===== Description: =========================================
+//= [Official Conversion]
+//= Квесты на оружие и броню Кагеро/Оборо.
+//===== Additional Comments: =================================
+//= 1.0 First version. [Euphy]
+//= 1.1 Little clean-up. [Capuche]
+//============================================================
+
+// Armor and Weapon NPCs :: kaboro_gearmix
+//============================================================
+que_ng,21,72,6	script	Master Armor Craftsman	4_M_RASWORD,{
+	mes "[Гё]";
+	mes "Как бы ты определил победу?";
+	mes "Сразить врага...";
+	mes "Однако самое главное —";
+	mes "самому никогда не пасть!";
+	next;
+	mes "[Гё]";
+	mes "Ради этого нужно лучше беречь себя.";
+	mes "Нельзя защищать «других», если ты мешаешь защите «себя».";
+	next;
+	if(select("Соединить броню.:Закончить разговор.") == 2) {
+		mes "[Гё]";
+		mes "Осмотрительность — тоже важная добродетель в бою.";
+		close;
+	}
+	switch(select("Wolf Armguard[1]:Crescent Armguard[1]:Ninja Scale Armor[1]:Tenebris Latitantes[1]:Уйти.")) {
+	case 1:
+		mes "[Гё]";
+		mes "Wolf Armguard... Достоинство настоящего зверя.";
+		next;
+		callsub L_Select,2172;
+		if (countitem(2171) > 0 && countitem(6252) > 9) {  //custom translation
+			delitem 2171,1; //Fox_Armguard
+			delitem 6252,10; //Wolf_Blood
+			getitem 2172,1; //Wolf_Armguard
+			mes "[Гё]";
+			mes "Чувствуешь природу волка?";
+			mes "Дикую и одновременно чарующую...";
+			close;
+		}
+		break;
+	case 2:
+		mes "[Гё]";
+		mes "Crescent Armguard... Красота и сила... и ни то, ни другое не уступает другому.";
+		next;
+		callsub L_Select,2173;
+		if (countitem(2171) > 0 && countitem(7321) > 99) {  //custom translation
+			delitem 2171,1; //Fox_Armguard
+			delitem 7321,100; //Fragment_Of_Crystal
+			getitem 2173,1; //Crescent_Armguard
+			mes "[Гё]";
+			mes "Какая красота...";
+			mes "Словно всё тело переполняет магия.";
+			close;
+		}
+		break;
+	case 3:
+		mes "[Гё]";
+		mes "Ninja Scale Armor... Говорят, её когда-то носил легендарный ниндзя.";
+		next;
+		callsub L_Select,15054;
+		if (countitem(7451) > 29 && countitem(7562) > 29 && countitem(6091) > 29) {  //custom translation
+			delitem 7451,30; //Scale_Of_Red_Dragon
+			delitem 7562,30; //Ice_Scale
+			delitem 6091,30; //Dark_Red_Scale
+			getitem 15054,1; //Ninja_Scale_Armor
+			mes "[Гё]";
+			mes "Это поистине легендарная броня...";
+			mes "Хотя я и не верю в легенды...";
+			close;
+		}
+		break;
+	case 4:
+		mes "[Гё]";
+		mes "Доспех Короля Тени... Он был создан, чтобы защищать других.";
+		next;
+		callsub L_Select,15055;
+		if (countitem(15056) > 0 && countitem(6089) > 9) {  //custom translation
+			delitem 15056,1; //Special_Ninja_Suit_
+			delitem 6089,10; //Piece_Of_Darkness
+			getitem 15055,1; //Tenebris_Latitantes
+			mes "[Гё]";
+			mes "Ну как?";
+			mes "Не кажется ли тебе, что броня словно раздвоилась?";
+			close;
+		}
+		break;
+	case 5:
+		close;
+	}
+	mes "[Гё]";
+	mes "У тебя недостаточно ингредиентов.";
+	mes "Присмотрись ещё раз...";
+	close;
+
+L_Select:
+	.@string1$ = "Проверить ингредиенты.";
+	.@string2$ = "Проверить свойства.";
+	while(1) {
+		switch(select(.@string1$,.@string2$,"Соединить.","Уйти.")) {
+		case 1:
+			.@string1$ = "";
+			callsub L_Ingredients, getarg(0);
+			break;
+		case 2:
+			.@string2$ = "";
+			callsub L_Stats, getarg(0);
+			break;
+		case 3:
+			callsub L_Combine;
+			return;
+		case 4:
+			mes "[Гё]";
+			mes "Похоже, тебе нужно время на раздумья.";
+			close;
+		}
+	}
+
+L_Ingredients:
+	mes "[Гё]";
+	switch (getarg(0)) {
+	case 2172:	//Wolf_Armguard
+		mes "Чтобы сделать ^ff0000Wolf Armguard, нужны 1 Fox Armguard и 10 Wolf Blood^000000.";
+		mes "Чувствуешь? Пульсацию волчьей крови...";
+		break;
+	case 2173:	//Crescent_Armguard
+		mes "Чтобы сделать ^ff0000Crescent Armguard, нужны 1 Fox Armguard и 100 Crystal Fragments^000000.";
+		mes "На нём будет выгравирован полумесяц, прекрасный и чистый, как кристалл.";
+		break;
+	case 15054:	//Ninja_Scale_Armor
+		mes "Чтобы сделать ^ff0000Ninja Scale Armor, нужны 30 Fire Dragon Scales, 30 Ice Scales и 30 Darkred Scale Pieces^000000.";
+		mes "Чувствуешь его легендарную силу.";
+		break;
+	case 15055:	//Tenebris_Latitantes
+		mes "Чтобы сделать ^ff0000Tenebris Latitantes, нужен Special Ninja Suit с гнездом и 10 Dark Pieces^000000.";
+		mes "Его тьма стирает само существование...";
+		break;
+	}
+	next;
+	return;
+
+L_Stats:
+	mes "[" + getitemname(getarg(0)) + "]";
+	switch (getarg(0)) {
+	case 2172:	//Wolf_Armguard
+		mes "Шанс получить на 5 сек. ATK+100, FLEE -50 при ближней атаке.";
+		mes "Тип: щит, защита 45, гнёзд: 1";
+		mes "Требуется уровень 100, только ниндзя.";
+		break;
+	case 2173:	//Crescent_Armguard
+		mes "Снижает задержку после умений на 2% за каждый уровень улучшения.";
+		mes "Тип: щит, защита 70, гнёзд: 1";
+		mes "Требуется уровень 100, только ниндзя.";
+		break;
+	case 15054:	//Ninja_Scale_Armor
+		mes "MHP+15%, MSP-30%";
+		mes "Тип: броня, защита 90, гнёзд: 1";
+		mes "Требуется уровень 100, только ниндзя.";
+		break;
+	case 15055:	//Tenebris_Latitantes
+		mes "Шанс активировать Иллюзию - Тень 1 ур. при получении ближней атаки.";
+		mes "Тип: броня, защита 60, гнёзд: 1";
+		mes "Требуется уровень 100, только ниндзя.";
+		break;
+	}
+	next;
+	return;
+
+L_Combine:
+	mes "[Гё]";
+	mes "Убедись, что ^ff0000нужные ингредиенты и снаряжение при тебе^000000.";
+	mes "Потом плакать будет поздно.";
+	next;
+	switch(select("Соединить.:Уйти.")) {
+	case 1:
+		if (checkweight(1201,1) == 0 || MaxWeight - Weight < 2000) {
+			mes "- Подожди-ка!! -";
+			mes "- Ты не можешь получить предметы -";
+			mes "- потому что несёшь слишком много. -";
+			mes "- Попробуй снова -";
+			mes "- после того как облегчишь ношу. -";
+			close;
+		}
+		return;
+	case 2:
+		mes "[Гё]";
+		mes "Похоже, тебе нужно время на раздумья.";
+		close;
+	}
+	end;
+}
+
+que_ng,23,70,3	script	Master Weapon Craftsman	4_DST_SOLDIER,{
+	mes "[Ки]";
+	mes "Нападение — лучшее средство защиты.";
+	mes "Мощное оружие сделает тебя по-настоящему цельным.";
+	next;
+	mes "[Ки]";
+	mes "Конечно, лучше иметь под рукой нечто особенное.";
+	next;
+	if(select("Соединить оружие.:Закончить разговор.") == 2) {
+		mes "[Ки]";
+		mes "Чрезмерная осторожность порой бывает смертельна.";
+		close;
+	}
+	switch(select("Raksasa Dagger[1]:Mikatsuki[1]:Huuma Swirling Petal[2]:Уйти.")) {
+	case 1:
+		mes "[Ки]";
+		mes "Raksasa Dagger доступен лишь после долгой выучки.";
+		next;
+		callsub L_Select,13076;
+		if (countitem(13013) > 0 && countitem(718) > 0) {  //custom translation
+			delitem 13013,1; //Murasame_
+			delitem 718,1; //Dark_Red_Jewel
+			getitem 13076,1; //Raksasa_Dagger
+			mes "[Ки]";
+			mes "Ах...";
+			mes "Какой прекрасный блеск...";
+			close;
+		}
+		mes "[Ки]";
+		mes "Хмм... У тебя недостаточно материалов для Raksasa Dagger.";
+		break;
+	case 2:
+		mes "[Ки]";
+		mes "Mikatsuki... Прекрасный изгиб, словно серп луны...";
+		mes "Таких мастеров немного.";
+		next;
+		callsub L_Select,13078;
+		if (countitem(13015) > 0 && countitem(727) > 0) {  //custom translation
+			delitem 13015,1; //Hakujin_
+			delitem 727,1; //White_Jewel
+			getitem 13078,1; //Mikatsuki
+			mes "[Ки]";
+			mes "Поистине прекрасно...";
+			mes "Мне так повезло, что я смог увидеть такой великолепный кинжал.";
+			close;
+		}
+		mes "[Ки]";
+		mes "Хмм... У тебя недостаточно материалов для Mikatsuki.";
+		break;
+	case 3:
+		mes "[Ки]";
+		mes "Huuma Swirling Petal... А ты видел, как кружатся лепестки?";
+		next;
+		callsub L_Select,13313;
+		if (countitem(13304) > 0 && countitem(7156) > 99) {  //custom translation
+			delitem 13304,1; //Huuma_Calm_Mind
+			delitem 7156,100; //Broken_Shuriken
+			getitem 13313,1; //Huuma_Swirling_Petal
+			mes "[Ки]";
+			mes "Летящие... лепестки!!";
+			close;
+		}
+		mes "[Ки]";
+		mes "Хмм... У тебя недостаточно материалов для Huuma Swirling Petal.";
+		break;
+	case 4:
+		close;
+	}
+	mes "Почему бы не проверить ещё раз?";
+	mes "Некоторые просто не могут расстаться с тем, что держат в руках.";
+	close;
+
+L_Select:
+	.@string1$ = "Проверить ингредиенты.";
+	.@string2$ = "Проверить свойства.";
+	while(1) {
+		switch(select(.@string1$,.@string2$,"Соединить.","Уйти.")) {
+		case 1:
+			.@string1$ = "";
+			callsub L_Ingredients, getarg(0);
+			break;
+		case 2:
+			.@string2$ = "";
+			callsub L_Stats, getarg(0);
+			break;
+		case 3:
+			callsub L_Combine;
+			return;
+		case 4:
+			mes "[Ки]";
+			mes "Думай хорошенько~~";
+			close;
+		}
+	}
+
+L_Ingredients:
+	mes "[Ки]";
+	switch (getarg(0)) {
+	case 13076:	//Raksasa_Dagger
+		mes "Для ^ff0000Raksasa Dagger нужен Murasame с 2 гнёздами и 1 Garnet^000000.";
+		mes "Именно гранат придаёт Raksasa Dagger его особый цвет.";
+		break;
+	case 13078:	//Mikatsuki
+		mes "Для ^ff0000Mikatsuki нужен Hakujin с гнездом и опал^000000.";
+		mes "Опал и даёт то самое полупрозрачное свечение.";
+		break;
+	case 13313:	//Huuma_Swirling_Petal
+		mes "Для ^ff0000Huuma Swirling Petal нужны один Huuma Calm Mind и 100 Broken Shurikens^000000.";
+		mes "Может показаться, что сюрикенов слишком много... Но без них не добиться красивого порхающего эффекта.";
+		break;
+	}
+	next;
+	return;
+
+L_Stats:
+	mes "[" + getitemname(getarg(0)) + "]";
+	switch (getarg(0)) {
+	case 13076:	//Raksasa_Dagger
+		mes "INT+3, MATK+100.";
+		mes "Тип: кинжал, атака 120, гнёзд: 1";
+		mes "Требуется уровень 110, только ниндзя.";
+		break;
+	case 13078:	//Mikatsuki
+		mes "MATK + 120, при использовании умений задержка применения и расход SP снижены на 5%.";
+		mes "Тип: кинжал, атака 50, оружие 4 ур., гнёзд: 1";
+		mes "Требуется уровень 100, только ниндзя.";
+		break;
+	case 13313:	//Huuma_Swirling_Petal
+		mes "MATK + 50, урон умения Huuma Swirling Petal увеличен на 20%.";
+		mes "Тип: сюрикен, атака 150";
+		mes "Оружие 3 ур., гнёзд: 2";
+		mes "Требуется уровень 110, только ниндзя.";
+		break;
+	}
+	next;
+	return;
+
+L_Combine:
+	mes "[Ки]";
+	mes "Убедись, что ^ff0000нужные ингредиенты и снаряжение при тебе^000000.";
+	mes "После соединения пути назад не будет.";
+	next;
+	switch(select("Соединить.:Уйти.")) {
+	case 1:
+		if (checkweight(1201,1) == 0 || MaxWeight - Weight < 2000) {
+			mes "- Подожди-ка!! -";
+			mes "- Ты не можешь получить предметы -";
+			mes "- потому что несёшь слишком много. -";
+			mes "- Попробуй снова -";
+			mes "- после того как облегчишь ношу. -";
+			close;
+		}
+		return;
+	case 2:
+		mes "[Ки]";
+		mes "Думай хорошенько~~";
+		close;
+	}
+	end;
+}

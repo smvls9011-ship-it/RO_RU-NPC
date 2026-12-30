@@ -1,0 +1,243 @@
+//===== rAthena Script =======================================
+//= Cute Pet Manager
+//===== By: ==================================================
+//= Z3R0
+//===== Current Version: =====================================
+//= 1.1
+//===== Compatible With: =====================================
+//= rAthena Project
+//===== Description: =========================================
+//= [Official Conversion]
+//= Обмен добытых предметов на укрощения
+//===== Additional Comments: =================================
+//= 1.0 First / Optimized Version
+//= 1.1 Little clean-up & added a delitem. [Capuche]
+//============================================================
+
+// 1st NPC
+-	script	CPM1	-1,{
+	
+	set .@npc$, "[Менеджер питомцев]";
+	
+	setarray .@tame_id[0],619,620,622,623,624,627,628,629,630;
+	setarray .@tame_amount[0],3,3,3,3,3,3,3,3,3;
+	setarray .@hunt_id[0],909,909,705,916,935,919,919,940,921;
+	setarray .@hunt_amount[0],500,600,500,500,500,500,600,500,500;
+	setarray .@mob_id[0],1002,1113,1063,1049,1011,1167,1107,1052,1014;
+	set .@tame_gets, 3;
+
+	if (cpm_one == .@tame_gets) {
+		mes "[Менеджер питомцев]";
+		mes "Вы уже обменяли";
+		mes .@tame_amount + " раз на предмет укрощения.";
+		mes "Больше вы не можете обменять.";
+		next;
+		
+		mes "[Менеджер питомцев]";
+		mes "Помимо меня, есть и другие";
+		mes "менеджеры питомцев. Если хотите";
+		mes "приручить других питомцев, советую";
+		mes "сходить и посмотреть к ним.";
+		close;
+	}
+	
+	callfunc "cute_pet_manager",.@tame_id,.@tame_amount,.@hunt_id,.@hunt_amount,.@mob_id,cpm_one,.@tame_gets,.@hunt_id2,.@hunt_amount2;
+
+}
+
+// 2nd NPC
+-	script	CPM2	-1,{
+	
+	set .@npc$, "[Менеджер питомцев]";
+	
+	setarray .@tame_id[0],621,625,632,631,633,634,635,636,659,637,639,640;
+	setarray .@tame_amount[0],2,2,2,2,2,2,2,2,2,2,2,2;
+	setarray .@hunt_id[0],938,935,925,7033,945,942,931,901,1094,1021,936,1035;
+	setarray .@hunt_amount[0],500,600,500,300,500,500,500,500,500,500,500,500;
+	setarray .@mob_id[0],1031,1042,1019,1077,1056,1057,1023,1026,1188,1110,1029;
+	set .@tame_gets, 2;
+
+	if (cpm_two == .@tame_gets) {
+		mes "[Менеджер питомцев]";
+		mes "Вы уже обменяли";
+		mes .@tame_amount + " раз на предмет укрощения.";
+		mes "Больше вы не можете обменять.";
+		next;
+		
+		mes "[Менеджер питомцев]";
+		mes "Помимо меня, есть и другие";
+		mes "менеджеры питомцев. Если хотите";
+		mes "приручить других питомцев, советую";
+		mes "сходить и посмотреть к ним.";
+		close;
+	}
+	
+	callfunc "cute_pet_manager",.@tame_id,.@tame_amount,.@hunt_id,.@hunt_amount,.@mob_id,cpm_two,.@tame_gets,.@hunt_id2,.@hunt_amount2;
+
+}
+
+// 3rd NPC
+-	script	CPM3	-1,{
+	
+	set .@npc$, "[Менеджер питомцев]";
+	
+	setarray .@tame_id[0],638,626,641,661,660,642;
+	setarray .@tame_amount[0],1,1,1,1,1,1;
+	setarray .@hunt_id[0],1020,943,1038,7047,1970,923;
+	setarray .@hunt_amount[0],600,600,600,500,1,100;
+	setarray .@hunt_id2[0],0,0,0,0,7017,0;
+	setarray .@hunt_amount2[0],0,0,0,0,20,0;
+	setarray .@mob_id[0],1170,1035,1109,1275,1200,1101;
+	set .@tame_gets, 1;
+
+	if (cpm_three == .@tame_gets) {
+		mes "[Менеджер питомцев]";
+		mes "Вы уже обменяли";
+		mes .@tame_amount + " раз на предмет укрощения.";
+		mes "Больше вы не можете обменять.";
+		next;
+		
+		mes "[Менеджер питомцев]";
+		mes "Помимо меня, есть и другие";
+		mes "менеджеры питомцев. Если хотите";
+		mes "приручить других питомцев, советую";
+		mes "сходить и посмотреть к ним.";
+		close;
+	}
+	
+	callfunc "cute_pet_manager",.@tame_id,.@tame_amount,.@hunt_id,.@hunt_amount,.@mob_id,cpm_three,.@tame_gets,.@hunt_id2,.@hunt_amount2;
+
+}
+
+function	script	cute_pet_manager	{
+	// getarg(0) -> массив .@tame_id
+	// getarg(1) -> массив .@tame_amount
+	// getarg(2) -> массив .@hunt_id
+	// getarg(3) -> массив .@hunt_amount
+	// getarg(4) -> массив .@mob_id
+	// getarg(5) -> переменная попыток
+	// getarg(6) -> переменная .@tame_gets
+	// getarg(7) -> массив .@hunt_id2
+	// getarg(8) -> массив .@hunt_amount2
+
+	mes "[Менеджер питомцев]";
+	mes "Здравствуйте~! Я менеджер питомцев,";
+	mes "ответственный за связи с общественностью";
+	mes "в новой улучшенной системе питомцев.";
+	next;
+	
+	mes "[Менеджер питомцев]";
+	mes "Если у вас есть вопросы по системе";
+	mes "питомцев, я здесь, чтобы вам помочь.";
+	mes "Скажите, какой предмет";
+	mes "укрощения вам нужен,";
+	mes "и я расскажу, каких монстров";
+	mes "можно им приручить.";
+	next;
+	
+	mes "[Менеджер питомцев]";
+	mes "Также я объясню, какие материалы";
+	mes "нужно принести, чтобы";
+	mes "получить предмет укрощения.";
+	next;
+	
+	mes "[Менеджер питомцев]";
+	mes "Если вы уже принесли материалы";
+	mes "на обмен, я сразу же";
+	mes "обменяю их на предмет укрощения.";
+	next;
+	
+	mes "[Менеджер питомцев]";
+	mes "Однако обмен предметов";
+	mes "укрощения ограничен.";
+	mes "Вы можете получить предметы";
+	mes "укрощения лишь " + getarg(6) + " раз(а). Так что";
+	mes "учтите, сколько раз вы уже обменяли.";
+	next;
+	
+	mes "[Менеджер питомцев]";
+	mes "Итак, какой предмет укрощения вы хотите?";
+	mes "Выберите один из списка.";
+	next;
+	
+	// Create Menu System
+	set .@size, getarraysize(getarg(0));
+	for (set .@a, 0; .@a < .@size; set .@a, .@a + 1)
+		set .@menu$, .@menu$ + (.@menu$ == "" ? "" : ":") + getitemname(getelementofarray(getarg(0), .@a));
+	
+	// Query Player Choice
+	set .@choice, select(.@menu$) - 1;
+
+	// Store Variables (Less Lookup)
+	set .@tame_id, getelementofarray(getarg(0), .@choice);
+	set .@tame_amount, getelementofarray(getarg(1), .@choice);
+	set .@hunt_id, getelementofarray(getarg(2), .@choice);
+	set .@hunt_amount, getelementofarray(getarg(3), .@choice);
+	set .@mob_id, getelementofarray(getarg(4), .@choice);
+	set .@hunt_id2, getelementofarray(getarg(7), .@choice);
+	set .@hunt_amount2, getelementofarray(getarg(8), .@choice);
+
+	// dispbottom "Tame ID: " + .@tame_id;
+	// dispbottom "Tame Amount: " + .@tame_amount;
+	// dispbottom "Hunt ID: " + .@hunt_id;
+	// dispbottom "Hunt Name: " + getitemname(.@hunt_id);
+	// dispbottom "Hunt Amount: " + .@hunt_amount;
+	// dispbottom "Mob ID: " + .@mob_id;
+	if (.@hunt_id2) { 
+		// dispbottom "Hunt ID2: " + .@hunt_id2;
+		// dispbottom "Hunt Amount2: " + .@hunt_amount2;
+		set .@hunt2_count, countitem(.@hunt_id2);
+	}
+	if (countitem(.@hunt_id) >= .@hunt_amount && countitem(6083) > 0 && .@hunt2_count >= .@hunt_amount2) {
+		mes "[Менеджер питомцев]";
+		mes "Ах, вы с друзьями собрали все";
+		mes "предметы. Теперь вы можете";
+		mes "обменять их на " + getitemname(.@tame_id) + ".";
+		mes "Хотите обменять со мной?";
+		next;
+		if  (select("Обменять:Не обменивать") == 2) { 
+			mes "[Менеджер питомцев]";
+			mes "Не хотите? Ну что ж, вы ещё вернётесь.";
+			close;
+		}
+		delitem .@hunt_id, .@hunt_amount;
+		delitem 6083, 1;
+		if (.@hunt_id2)
+			delitem .@hunt_id2, .@hunt_amount2;
+		set getarg(5), getarg(5) + 1;
+		getitem .@tame_id, .@tame_amount;
+		
+		mes "[Менеджер питомцев]";
+		mes "Мудрый выбор.";
+		mes "Надеюсь, вы с питомцем поладите.";
+		close;
+	} else {
+		mes "[Менеджер питомцев]";
+		mes "Вы выбрали " + getitemname(.@tame_id) + ".";
+		mes "С её помощью можно приручить";
+		mes "монстров ^FF0000" + strmobinfo(1,.@mob_id) + "^000000.";
+		next;
+		mes "[Менеджер питомцев]";
+		mes "Принесите ^FF0000" + .@hunt_amount + " " + getitemname(.@hunt_id) + "^000000" + (.@hunt_id2 ? ", ^FF0000" + .@hunt_amount2 + " " + getitemname(.@hunt_id2) : "") + " ^000000 и ^FF00001 Dolly Capsule^000000,";
+		mes "и вы сможете обменять их";
+		mes "на " + getitemname(.@tame_id) + ".";
+		close;
+	}
+}
+
+// NPC Duplicates
+prontera,67,212,5	duplicate(CPM1)	Cute Pet Manager#1	4_M_ALCHE_C
+prontera,242,92,3	duplicate(CPM2)	Cute Pet Manager#2	4_M_ALCHE_C
+prontera,179,92,3	duplicate(CPM3)	Cute Pet Manager#3	4_M_ALCHE_C
+
+geffen,180,125,5	duplicate(CPM1)	Cute Pet Manager#4	4_M_ALCHE_C
+geffen,152,66,3	duplicate(CPM2)	Cute Pet Manager#5	4_M_ALCHE_C
+geffen,197,95,3	duplicate(CPM3)	Cute Pet Manager#6	4_M_ALCHE_C
+
+morocc,115,83,5	duplicate(CPM1)	Cute Pet Manager#7	4_M_ALCHE_C
+morocc,218,130,3	duplicate(CPM2)	Cute Pet Manager#8	4_M_ALCHE_C
+morocc,236,225,3	duplicate(CPM3)	Cute Pet Manager#9	4_M_ALCHE_C
+
+payon,109,278,5	duplicate(CPM1)	Cute Pet Manager#10	4_M_ALCHE_C
+payon,157,124,3	duplicate(CPM2)	Cute Pet Manager#11	4_M_ALCHE_C
+payon,85,237,3	duplicate(CPM3)	Cute Pet Manager#12	4_M_ALCHE_C

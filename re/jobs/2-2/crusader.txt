@@ -1,0 +1,65 @@
+//===== rAthena Script =======================================
+//= Квест на крестоносца
+//===== Description: =========================================
+//= [Официальная конвертация]
+//= Квест для классов крестоносца
+//===== Changelogs: ==========================================
+//= 1.0 Локация изменена в ep16.1 [Capuche]
+//============================================================
+
+// Старший крестоносец: 1-е испытание — собрать предметы
+//============================================================
+prt_cas,251,75,1	duplicate(Senior Crusader_)	Старший крестоносец	4_M_CRU_OLD
+
+// Страдающий человек: 2-е испытание — выносливость
+//============================================================
+prt_cas,238,94,5	duplicate(Man in Anguish_)	Страдающий человек	4_M_JOB_KNIGHT1
+
+// Крестоносец: 4-е испытание — очищение
+//============================================================
+prt_cas,261,101,3	duplicate(Patron Knight_)	Крестоносец-покровитель	4_M_CRU
+
+// Сами испытания
+//============================================================
+
+//----------------------------------------------------------------------------
+// Испытание выносливости
+//----------------------------------------------------------------------------
+job_cru,98,105,4	script	 Summoner#cr5	WARPNPC,3,3,{
+	end;
+OnTouch_:
+	set CRUS_Q,6;
+	changequest 3010,3011;
+	warp "prt_cas",238,94;	// координаты неточны
+	end;
+}
+
+//----------------------------------------------------------------------------
+// Испытание очищения
+//----------------------------------------------------------------------------
+job_cru,168,180,4	script	Monster Summon#cr5	WARPNPC,3,3,{
+	end;
+OnInit:
+	disablenpc "Monster Summon#cr5";
+	end;
+
+OnTouch_:
+	warp "prt_cas",238,94;	// координаты неточны
+	donpcevent "Monster Summon#cr0::OnReset";
+	donpcevent "Monster Summon#cr4::OnReset";
+	donpcevent "Monster Summon#cr0::OnEnd";
+	donpcevent "Monster Summon#cr4::OnEnd";
+	donpcevent "Monster Summon#cr5::OnEnd";
+	donpcevent "Monster Summon#cr6::OnStop";
+	donpcevent "Monster Summon#cr6::OnEnd";
+	donpcevent "Waiting Room#cr1::OnStart";
+	end;
+
+OnStart:
+	enablenpc "Monster Summon#cr5";
+	end;
+
+OnEnd:
+	disablenpc "Monster Summon#cr5";
+	end;
+}
